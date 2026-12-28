@@ -1,0 +1,71 @@
+'use client';
+
+import { useState } from 'react';
+import { usePathname } from 'next/navigation';
+import type { AuthUser } from '@/lib/types';
+
+const links: Array<{ href: string; label: string; adminOnly?: boolean; exact?: boolean }> = [
+  { href: '/', label: '榜单首页', exact: true },
+  { href: '/admin', label: '后台管理', adminOnly: true },
+];
+
+export function Nav({ user }: { user: AuthUser | null }) {
+  const pathname = usePathname();
+  const [open, setOpen] = useState(false);
+  const isAdmin = user?.role === 'admin';
+  const visible = links.filter((l) => !l.adminOnly || isAdmin);
+  const isActive = (l: (typeof links)[number]) => (l.exact ? pathname === l.href : pathname === l.href || pathname.startsWith(`${l.href}/`));
+
+  return (
+    <>
+      <nav className="nav">
+        {visible.map((l) => (
+          <a key={l.href} href={l.href} className={isActive(l) ? 'active' : ''}>
+            {l.label}
+          </a>
+        ))}
+        {user ? (
+          <span className="nav-user">
+            <span className="nav-nick">{user.nickname}</span>
+            <button className="nav-logout" onClick={async () => { await fetch('/api/auth/logout', { method: 'POST' }); window.location.reload(); }}>退出</button>
+          </span>
+        ) : (
+          <a href={`/login?next=${encodeURIComponent(pathname)}`} className="nav-login">登录 / 注册</a>
+        )}
+      </nav>
+
+      <div className="mobile-nav">
+        <button
+          className="menu-toggle"
+          aria-label={open ? '关闭菜单' : '打开菜单'}
+          aria-expanded={open}
+          onClick={() => setOpen((v) => !v)}
+        >
+          <span /><span /><span />
+        </button>
+        {open && (
+          <div className="menu-panel">
+            {visible.map((l) => (
+              <a key={l.href} href={l.href} className={`menu-link ${isActive(l) ? 'active' : ''}`} onClick={() => setOpen(false)}>
+                {l.label}
+              </a>
+            ))}
+            <div className="menu-user">
+              {user ? (
+                <>
+                  <span className="nav-nick">{user.nickname}</span>
+                  <button className="nav-logout" onClick={async () => { await fetch('/api/auth/logout', { method: 'POST' }); window.location.reload(); }}>退出</button>
+                </>
+              ) : (
+                <>
+                  <span>登录后可参与盲测</span>
+                  <a href={`/login?next=${encodeURIComponent(pathname)}`} className="nav-login">登录 / 注册</a>
+                </>
+              )}
+            </div>
+          </div>
+        )}
+      </div>
+    </>
+  );
+}

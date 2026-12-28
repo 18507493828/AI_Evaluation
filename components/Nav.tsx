@@ -7,6 +7,7 @@ import type { AuthUser } from '@/lib/types';
 
 const links: Array<{ href: string; label: string; adminOnly?: boolean; exact?: boolean }> = [
   { href: '/', label: '榜单首页', exact: true },
+  { href: '/method', label: '测评方法' },
   { href: '/admin', label: '后台管理', adminOnly: true },
 ];
 
@@ -59,7 +60,6 @@ export function Nav({ user }: { user: AuthUser | null }) {
                 </>
               ) : (
                 <>
-                  <span>登录后可参与盲测</span>
                   <Link href={`/login?next=${encodeURIComponent(pathname)}`} className="nav-login" onClick={() => setOpen(false)}>登录 / 注册</Link>
                 </>
               )}

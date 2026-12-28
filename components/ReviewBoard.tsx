@@ -9,7 +9,7 @@ export function ReviewBoard({ db, defaultReviewer = '' }: { db: EvalDatabase; de
   const [tasks, setTasks] = useState<ReviewTask[]>(db.review_tasks);
   const [activeId, setActiveId] = useState(db.review_tasks.find((t) => t.status === 'pending')?.id || db.review_tasks[0]?.id || '');
   const [winner, setWinner] = useState<'left' | 'right' | 'tie' | null>(null);
-  const [note, setNote] = useState('');
+  const [note, setNote] = useState(db.review_tasks[0]?.note || '');
   const [reviewer, setReviewer] = useState(defaultReviewer);
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState('');
@@ -33,12 +33,12 @@ export function ReviewBoard({ db, defaultReviewer = '' }: { db: EvalDatabase; de
       const res = await fetch('/api/reviews', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ action: 'submit', task_id: active.id, winner, reviewer, note }),
+        body: JSON.stringify({ action: 'submit', task_id: active.id, winner, note }),
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || '提交失败');
       setTasks((prev) => prev.map((t) => (t.id === active.id ? { ...t, status: 'completed', winner, reviewer, note } : t)));
-      setMsg('盲测结果已保存，可查看揭示的来源。');
+      setMsg('已保存');
       const next = tasks.find((t) => t.status === 'pending' && t.id !== active.id);
       if (next) {
         setTimeout(() => {
@@ -58,7 +58,7 @@ export function ReviewBoard({ db, defaultReviewer = '' }: { db: EvalDatabase; de
   return (
     <>
       <div className="stat-grid">
-        <div className="stat"><b>{tasks.length}</b><span>盲测任务总数</span></div>
+        <div className="stat"><b>{tasks.length}</b><span>评测任务总数</span></div>
         <div className="stat"><b>{pending}</b><span>待评测</span></div>
         <div className="stat"><b>{done}</b><span>已完成</span></div>
         <div className="stat"><b>{tasks.length ? Math.round((done / tasks.length) * 100) : 0}%</b><span>完成进度</span></div>
@@ -67,14 +67,13 @@ export function ReviewBoard({ db, defaultReviewer = '' }: { db: EvalDatabase; de
       <div className="grid-2" style={{ alignItems: 'start' }}>
         <div className="card">
           <h3 className="card-title">评测任务</h3>
-          <p className="card-desc">点击任意任务切换，评测期间不显示产品名称</p>
           <div style={{ display: 'grid', gap: 8, maxHeight: 460, overflow: 'auto' }}>
             {tasks.map((t, idx) => {
               const item = itemsById.get(t.dataset_item_id);
               return (
                 <button
                   key={t.id}
-                  onClick={() => { setActiveId(t.id); setWinner(t.winner); setNote(t.note); setMsg(''); }}
+                  onClick={() => { setActiveId(t.id); setWinner(t.winner); setNote(t.note || ''); setMsg(''); }}
                   style={{
                     textAlign: 'left', border: '1px solid var(--line)', borderRadius: 10,
                     padding: '10px 12px', background: t.id === active?.id ? '#eef2ff' : '#fff',
@@ -97,7 +96,7 @@ export function ReviewBoard({ db, defaultReviewer = '' }: { db: EvalDatabase; de
             <>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
                 <h3 className="card-title">{itemsById.get(active.dataset_item_id)?.title || '未命名题目'}</h3>
-                <span className="pill pill-teal">盲测对比</span>
+                <span className="pill pill-teal">开发者测评</span>
               </div>
               <p className="card-desc">{itemsById.get(active.dataset_item_id)?.prompt}</p>
               <div className="grid-2">
@@ -114,17 +113,17 @@ export function ReviewBoard({ db, defaultReviewer = '' }: { db: EvalDatabase; de
                 <button className={`btn ${winner === 'left' ? 'selected' : ''}`} disabled={Boolean(reveal)} onClick={() => setWinner('left')}>A 更好</button>
                 <button className={`btn ${winner === 'tie' ? 'selected' : ''}`} disabled={Boolean(reveal)} onClick={() => setWinner('tie')}>平局</button>
                 <button className={`btn ${winner === 'right' ? 'selected' : ''}`} disabled={Boolean(reveal)} onClick={() => setWinner('right')}>B 更好</button>
-                <button className="btn btn-teal" disabled={!winner || busy || Boolean(reveal)} onClick={submit}>{busy ? '提交中...' : '提交盲测结论'}</button>
+                <button className="btn btn-teal" disabled={!winner || busy || Boolean(reveal)} onClick={submit}>{busy ? '提交中...' : '提交评测结论'}</button>
               </div>
               <div className="field" style={{ marginTop: 14 }}>
                 <label>评语（可选）</label>
-                <textarea disabled={Boolean(reveal)} value={note} onChange={(e) => setNote(e.target.value)} placeholder="记录判断依据，例如完成度、步骤效率、格式规范" />
+                <textarea disabled={Boolean(reveal)} value={note || ''} onChange={(e) => setNote(e.target.value)} />
               </div>
               {msg && <div className="notice notice-success">{msg}</div>}
               {reveal && (
                 <div className="notice notice-info">
-                  <b>来源已揭示</b>：方案 A = {leftSubject?.name || '未知'}；方案 B = {rightSubject?.name || '未知'}；
-                  人工判定 = {active.winner === 'left' ? 'A 更好' : active.winner === 'right' ? 'B 更好' : '平局'}（评测员：{active.reviewer}）
+                  方案 A = {leftSubject ? <a href={`/subject/${leftSubject.id}`} className="subject-name">{leftSubject.name}</a> : '未知'}；方案 B = {rightSubject ? <a href={`/subject/${rightSubject.id}`} className="subject-name">{rightSubject.name}</a> : '未知'}；
+                  {active.winner === 'left' ? 'A 更好' : active.winner === 'right' ? 'B 更好' : '平局'}（{active.reviewer}）
                 </div>
               )}
             </>

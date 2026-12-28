@@ -1,10 +1,13 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import { weightedTotalScore } from './analytics';
 import { executeSql, isMySqlEnabled, queryRows } from './db';
 export { computeLeaderboard } from './analytics';
 import {
   DIMENSIONS_BY_TYPE,
+  defaultSettings,
   type AppSession,
+  type AppSettings,
   type AppUser,
   type AuthUser,
   type EvalDatabase,
@@ -21,6 +24,7 @@ import {
 const DATA_DIR = path.join(process.cwd(), 'data');
 const DEMO_FILE = path.join(DATA_DIR, 'demo-db.json');
 const SEED_FILE = path.join(DATA_DIR, 'seed.json');
+const SETTINGS_FILE = path.join(DATA_DIR, 'settings.json');
 
 let writeChain: Promise<unknown> = Promise.resolve();
 
@@ -36,6 +40,48 @@ function parseJson<T>(value: unknown, fallback: T): T {
 
 export function getMode(): 'mysql' | 'demo' {
   return isMySqlEnabled() ? 'mysql' : 'demo';
+}
+
+function mergeSettings(raw: unknown): AppSettings {
+  const base = defaultSettings();
+  const dw = (raw as AppSettings | undefined)?.dimension_weights;
+  if (!dw || typeof dw !== 'object') return base;
+  for (const type of ['llm', 'agent', 'tool'] as SubjectType[]) {
+    const src = dw[type];
+    if (!src || typeof src !== 'object') continue;
+    for (const [k, v] of Object.entries(src)) {
+      const n = Number(v);
+      if (Number.isFinite(n) && n >= 0) base.dimension_weights[type][k] = n;
+    }
+  }
+  return base;
+}
+
+export async function getSettings(): Promise<AppSettings> {
+  if (isMySqlEnabled()) {
+    const rows = await queryRows<{ v: unknown }>("SELECT v FROM app_setting WHERE k = 'settings' LIMIT 1");
+    const raw = rows[0]?.v;
+    return mergeSettings(typeof raw === 'string' ? parseJson<AppSettings | undefined>(raw, undefined) : (raw as AppSettings | undefined));
+  }
+  try {
+    const raw = await fs.readFile(SETTINGS_FILE, 'utf8');
+    return mergeSettings(JSON.parse(raw));
+  } catch {
+    return defaultSettings();
+  }
+}
+
+export async function saveSettings(settings: AppSettings): Promise<void> {
+  const payload = JSON.stringify(settings);
+  if (isMySqlEnabled()) {
+    await executeSql(
+      'INSERT INTO app_setting (k, v, updated_at) VALUES (?, ?, ?) ON DUPLICATE KEY UPDATE v = VALUES(v), updated_at = VALUES(updated_at)',
+      ['settings', payload, new Date().toISOString().replace('T', ' ').slice(0, 23)]
+    );
+  } else {
+    await fs.mkdir(DATA_DIR, { recursive: true });
+    await fs.writeFile(SETTINGS_FILE, payload, 'utf8');
+  }
 }
 
 async function loadDemoDb(): Promise<EvalDatabase> {
@@ -63,7 +109,9 @@ async function saveDemoDb(db: EvalDatabase): Promise<void> {
 }
 
 export async function loadDatabase(): Promise<EvalDatabase> {
-  if (!isMySqlEnabled()) return loadDemoDb();
+  if (!isMySqlEnabled()) {
+    throw new Error('必须配置数据库环境变量（DB_HOST、DB_NAME、DB_USER）才能运行项目。如需初始化数据库，请运行 npm run db:init');
+  }
 
   const [subjects, datasets, dataset_items, runs, run_items, judgments, scores, review_tasks, feedbacks] =
     await Promise.all([
@@ -93,7 +141,7 @@ export async function loadDatabase(): Promise<EvalDatabase> {
     runs: runs.map((r) => ({ ...r, config_snapshot: parseJson<Record<string, unknown>>(r.config_snapshot, {}) })) as unknown as EvalDatabase['runs'],
     run_items: run_items as unknown as RunItem[],
     judgments: judgments.map((r) => ({ ...r, total_score: Number(r.total_score), confidence: r.confidence === null ? null : Number(r.confidence), scores: scoreMap.get(String(r.id)) || [] })) as unknown as Judgment[],
-    review_tasks: review_tasks as unknown as ReviewTask[],
+    review_tasks: review_tasks.map((r) => ({ ...r, note: r.note ?? '', reviewer: r.reviewer ?? '' })) as unknown as ReviewTask[],
     feedbacks: feedbacks as unknown as SubjectFeedback[],
   };
 }
@@ -177,6 +225,7 @@ export async function createJudgment(input: {
   subject_id: string;
   dataset_item_id: string;
   source_type: SourceType;
+  judge_id?: string;
   judge_name: string;
   scores: JudgmentScore[];
   rationale: string;
@@ -193,17 +242,14 @@ export async function createJudgment(input: {
   const runId = `run-${Date.now().toString(36)}`;
   const runItemId = `ri-${Date.now().toString(36)}`;
   const created_at = new Date().toISOString().replace('T', ' ').slice(0, 23);
-  const weightSum = input.scores.reduce((a, s) => a + (Number(s.weight) || 0), 0);
-  const total = weightSum > 0
-    ? Number((input.scores.reduce((a, s) => a + s.score * (Number(s.weight) || 0), 0) / weightSum).toFixed(2))
-    : Number((input.scores.reduce((a, s) => a + s.score, 0) / (input.scores.length || 1)).toFixed(2));
+  const total = weightedTotalScore(input.scores);
   const judgment: Judgment = {
     id,
     run_item_id: runItemId,
     subject_id: input.subject_id,
     dataset_item_id: input.dataset_item_id,
     source_type: input.source_type,
-    judge_id: input.source_type === 'human' ? 'manual-reviewer' : 'manual-ai-judge',
+    judge_id: input.judge_id || (input.source_type === 'human' ? 'manual-reviewer' : 'manual-ai-judge'),
     judge_name: input.judge_name,
     total_score: total,
     rationale: input.rationale,
@@ -264,6 +310,81 @@ export async function createJudgment(input: {
     });
   }
   return judgment;
+}
+
+/** 覆盖更新已有判分（同一评测者重复评分时更新而非累加） */
+export async function updateJudgment(input: {
+  id: string;
+  judge_name: string;
+  total_score: number;
+  rationale: string;
+  scores: JudgmentScore[];
+}): Promise<void> {
+  // 分数变更视为最新一次评测：刷新 created_at，使周期榜（周/月/季）按最新评分归属当前窗口
+  const touched_at = new Date().toISOString().replace('T', ' ').slice(0, 23);
+  if (isMySqlEnabled()) {
+    await executeSql('UPDATE judgment SET judge_name = ?, total_score = ?, rationale = ?, created_at = ? WHERE id = ?', [
+      input.judge_name,
+      input.total_score,
+      input.rationale,
+      touched_at,
+      input.id,
+    ]);
+    await executeSql('DELETE FROM judgment_score WHERE judgment_id = ?', [input.id]);
+    for (const s of input.scores) {
+      await executeSql('INSERT INTO judgment_score (judgment_id, dimension, score, weight) VALUES (?,?,?,?)', [
+        input.id,
+        s.dimension,
+        s.score,
+        s.weight,
+      ]);
+    }
+  } else {
+    await mutateDemo((db) => {
+      const j = db.judgments.find((x) => x.id === input.id);
+      if (!j) return;
+      j.judge_name = input.judge_name;
+      j.total_score = input.total_score;
+      j.rationale = input.rationale;
+      j.scores = input.scores;
+      j.created_at = touched_at;
+    });
+  }
+}
+
+/**
+ * 清除某对象由「AI 测评重跑」写入的历史判分（judge_id 形如 ai-eval:*）。
+ * 重跑前调用，保证榜单只统计最近一次 AI 测评结果；手工录入的 ai_auto 判分不受影响。
+ */
+export async function clearAutoEvalJudgments(subjectId: string): Promise<number> {
+  if (isMySqlEnabled()) {
+    const rows = await queryRows<{ cnt: number }>(
+      "SELECT COUNT(*) AS cnt FROM judgment WHERE subject_id = ? AND source_type = 'ai_auto' AND judge_id LIKE 'ai-eval:%'",
+      [subjectId]
+    );
+    const count = Number(rows[0]?.cnt ?? 0);
+    if (!count) return 0;
+    await executeSql(
+      "DELETE js FROM judgment_score js JOIN judgment j ON js.judgment_id = j.id WHERE j.subject_id = ? AND j.source_type = 'ai_auto' AND j.judge_id LIKE 'ai-eval:%'",
+      [subjectId]
+    );
+    await executeSql(
+      "DELETE FROM judgment WHERE subject_id = ? AND source_type = 'ai_auto' AND judge_id LIKE 'ai-eval:%'",
+      [subjectId]
+    );
+    return count;
+  }
+  let removed = 0;
+  await mutateDemo((db) => {
+    const stale = new Set(
+      db.judgments
+        .filter((j) => j.subject_id === subjectId && j.source_type === 'ai_auto' && j.judge_id.startsWith('ai-eval:'))
+        .map((j) => j.id)
+    );
+    removed = stale.size;
+    db.judgments = db.judgments.filter((j) => !stale.has(j.id));
+  });
+  return removed;
 }
 
 export async function submitReview(input: {

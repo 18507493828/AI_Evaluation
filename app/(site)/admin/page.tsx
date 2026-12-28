@@ -1,9 +1,9 @@
 import { AdminBoard } from '@/components/AdminBoard';
-import { loadDatabase } from '@/lib/repo';
+import { getSettings, loadDatabase } from '@/lib/repo';
 
 export const dynamic = 'force-dynamic';
 
 export default async function AdminPage() {
-  const db = await loadDatabase();
-  return <AdminBoard db={db} />;
+  const [db, settings] = await Promise.all([loadDatabase(), getSettings()]);
+  return <AdminBoard db={db} settings={settings} />;
 }

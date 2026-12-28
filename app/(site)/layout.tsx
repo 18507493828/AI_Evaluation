@@ -22,8 +22,13 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
       <main className="container">{children}</main>
       <footer className="footer">
         <div className="footer-inner">
-          <span>AI 测评站 · 用同一套标准，看清每款 AI 产品的真实表现</span>
-          <span>Agent · 大模型 · 开源工具</span>
+          <span>AI 测评站</span>
+          <span className="footer-links">
+            <a href="/ranking">完整榜单</a>
+            <a href="/community">社区实评</a>
+            <a href="/compare">对象对比</a>
+            <a href="/reports">分析报告</a>
+          </span>
         </div>
       </footer>
     </>

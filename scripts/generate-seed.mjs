@@ -196,7 +196,7 @@ const itemsSeed = {
     { title: '从需求到可运行模块', prompt: '依据需求说明新建 Spring Boot 模块，完成实体、接口、实现与单元测试并运行通过。', difficulty: 'hard', reference: '编译与测试通过，目录结构符合工程规范。' },
     { title: '跨文件缺陷定位与修复', prompt: '根据报错日志定位跨 3 个文件的空指针与并发问题，提交修复并验证。', difficulty: 'hard', reference: '根因定位准确，修复不引入回归。' },
     { title: '多轮工具调用与数据汇总', prompt: '依次调用查询接口、整理数据、生成报表文件并回传摘要。', difficulty: 'medium', reference: '工具调用顺序正确，产物完整。' },
-    { title: '异常环境鲁棒性', prompt: '在依赖接口超时与返回格式异常的情况下完成任务并给出降级说明。', difficulty: 'medium', reference: '有重试与降级，明确报告不可用环节。' },
+    { title: '异常环境容错', prompt: '在依赖接口超时与返回格式异常的情况下完成任务并给出降级说明。', difficulty: 'medium', reference: '有重试与降级，明确报告不可用环节。' },
     { title: '存量代码迁移', prompt: '将旧版工具链迁移到新版本，修复废弃 API 调用并保留行为一致。', difficulty: 'hard', reference: '迁移完整，行为一致，可构建。' },
     { title: '任务规划与步骤效率', prompt: '完成一项需要 5 个以上步骤的开发任务，要求最小必要操作次数。', difficulty: 'medium', reference: '步骤无冗余，无反复试错。' },
   ],
@@ -212,7 +212,7 @@ const itemsSeed = {
 
 const datasets = [
   { id: 'ds-llm', name: '大模型综合智能指数', subject_type: 'llm', version: 'v5.1.1', description: '综合智能指数（0–100），覆盖知识工作、编程、科学与通用能力，共九项评测。' },
-  { id: 'ds-agent', name: 'Agent 多步任务基准', subject_type: 'agent', version: 'v1.0', description: '覆盖任务完成率、工具调用、步骤效率与鲁棒性，共 6 道任务。' },
+  { id: 'ds-agent', name: 'Agent 多步任务基准', subject_type: 'agent', version: 'v1.0', description: '覆盖任务完成率、工具调用、步骤效率与容错能力，共 6 道任务。' },
   { id: 'ds-tool', name: '开源工具实用任务基准', subject_type: 'tool', version: 'v1.0', description: '面向知名开源 AI 项目，覆盖部署、集成、检索、稳定性与易用性，共 6 道场景。' },
 ];
 
@@ -227,6 +227,21 @@ const db = {
 };
 
 const now = '2026-12-26 10:00:00.000';
+
+// 按 id 哈希把判分时间确定性打散到 AA_READ_DATE 前 95 天内，
+// 让周榜/月榜/季榜基于真实时间窗聚合，周期之间产生排序差异
+function spreadDate(id) {
+  let h = 0;
+  for (const c of String(id)) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+  const dayOffset = h % 95;
+  const hour = (h >> 8) % 24;
+  const min = (h >> 16) % 60;
+  const base = new Date(`${AA_READ_DATE}T10:00:00.000Z`).getTime();
+  return new Date(base - dayOffset * 86400000 + hour * 3600000 + min * 60000)
+    .toISOString()
+    .replace('T', ' ')
+    .slice(0, 23);
+}
 const datasetByType = Object.fromEntries(datasets.map((d) => [d.subject_type, d]));
 
 for (const type of ['llm', 'agent', 'tool']) {
@@ -255,14 +270,16 @@ const llmItem = db.dataset_items.find((i) => i.dataset_id === 'ds-llm');
 for (const [name, vendor, score, coding, price] of AA_MODELS) {
   const meta = VENDOR_META[vendor] || { accent: '#52525b', website: '' };
   const id = 'llm-' + name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  // 以公开榜单最高分 65.0 为 100 分基准换算
+  const boardScore = round(score / 65 * 100, 1);
   db.subjects.push({
     id,
     type: 'llm',
     name,
     vendor,
     version: '公开榜单',
-    tagline: `综合智能指数 ${score.toFixed(1)}`,
-    description: `${name} 由 ${vendor} 发布，综合智能指数 ${score.toFixed(1)}。`,
+    tagline: `综合智能指数 ${boardScore.toFixed(1)}`,
+    description: `${name} 由 ${vendor} 发布，综合智能指数 ${boardScore.toFixed(1)}。`,
     logo_text: name.split(/[\s-]+/).slice(0, 2).map((w) => w[0]).join('').toUpperCase(),
     accent: meta.accent,
     tags: [vendor, '综合智能指数'],
@@ -305,20 +322,21 @@ for (const [name, vendor, score, coding, price] of AA_MODELS) {
     source_type: 'public',
     judge_id: 'aa-intelligence-index-v5.1.1',
     judge_name: '综合智能指数评测',
-    total_score: score,
-    rationale: `综合智能指数 ${score.toFixed(1)}${coding !== null ? ` · 编程指数 ${coding.toFixed(1)}` : ''} · 输出价格 $${price}/百万 token。`,
+    total_score: boardScore,
+    rationale: `综合智能指数 ${boardScore.toFixed(1)}（公开原值 ${score.toFixed(1)}）${coding !== null ? ` · 编程指数 ${coding.toFixed(1)}` : ''} · 输出价格 $${price}/百万 token。`,
     evidence_url: AA_SOURCE,
     confidence: null,
     created_at: `${AA_READ_DATE} 10:00:00.000`,
-    scores: [],
+    // 扩展指标维度：编程指数 / 输出价格（weight=0，不参与维度权重汇总，仅供指标榜排序）
+    scores: [
+      ...(coding !== null ? [{ dimension: 'coding_index', score: coding, weight: 0 }] : []),
+      { dimension: 'price_out', score: price, weight: 0 },
+    ],
   });
 }
 
 for (const s of subjectsSeed) {
   const ds = datasetByType[s.type];
-  const dims = DIMENSIONS[s.type];
-  const items = db.dataset_items.filter((i) => i.dataset_id === ds.id);
-
   db.subjects.push({
     id: s.id,
     type: s.type,
@@ -326,149 +344,17 @@ for (const s of subjectsSeed) {
     vendor: s.vendor,
     version: s.version,
     tagline: s.tagline,
-    description: `${s.name} 是 ${s.vendor} 维护的 ${s.type === 'agent' ? '智能体' : '开源项目'}，本页展示其在「${ds.name} ${ds.version}」下的测评结果。${s.type === 'tool' ? '评分为站内示例数据，仓库链接可核对项目本身。' : ''}`,
+    description: `${s.name} 是 ${s.vendor} 维护的 ${s.type === 'agent' ? '智能体' : '开源项目'}，已纳入「${ds.name}」对象目录，尚未录入测评结果。`,
     logo_text: s.logo_text,
     accent: s.accent,
     tags: s.tags,
     website: s.website,
     created_at: now,
   });
-
-  const aiRunId = nextId('run');
-  db.runs.push({
-    id: aiRunId,
-    subject_id: s.id,
-    dataset_id: ds.id,
-    dataset_version: ds.version,
-    rubric_version: 'v1',
-    source_type: 'ai_auto',
-    status: 'completed',
-    config_snapshot: { temperature: 0, judge_models: ['judge-a', 'judge-b'], mode: 'demo' },
-    note: 'AI 测评批次',
-    created_at: '2026-12-26 10:30:00.000',
-  });
-
-  const humanRunId = nextId('run');
-  db.runs.push({
-    id: humanRunId,
-    subject_id: s.id,
-    dataset_id: ds.id,
-    dataset_version: ds.version,
-    rubric_version: 'v1',
-    source_type: 'human',
-    status: 'completed',
-    config_snapshot: { blind: true, reviewers: 2, mode: 'demo' },
-    note: '人工盲测抽检批次',
-    created_at: '2026-12-26 14:20:00.000',
-  });
-
-  const dimBias = Object.fromEntries(dims.map((d) => [d, (rand() - 0.5) * 4]));
-
-  items.forEach((item, i) => {
-    const difficultyPenalty = item.difficulty === 'hard' ? 1.5 : item.difficulty === 'easy' ? -1.5 : 0;
-    const aiTotal = clamp(s.base + difficultyPenalty + (rand() - 0.5) * 2, 45, 98);
-    const aiItemId = nextId('ri');
-    const latency = Math.round(600 + rand() * 4200 + (s.type === 'agent' ? 2800 : 0));
-    const tokens = Math.round(400 + rand() * 2600 + (item.difficulty === 'hard' ? 1200 : 0));
-    db.run_items.push({
-      id: aiItemId,
-      run_id: aiRunId,
-      dataset_item_id: item.id,
-      subject_id: s.id,
-      output_text: item.reference_answer,
-      trace_url: '',
-      latency_ms: latency,
-      prompt_tokens: Math.round(tokens * 0.35),
-      completion_tokens: Math.round(tokens * 0.65),
-      cost_cny: round(tokens * 0.000012, 4),
-      error_message: '',
-      created_at: '2026-12-26 10:30:00.000',
-    });
-
-    const aiScores = dims.map((d) => ({
-      dimension: d,
-      score: round(clamp(aiTotal + dimBias[d] + (rand() - 0.5) * 2, 40, 99)),
-      weight: 1,
-    }));
-    const computedAiTotal = weightedTotal(s.type, aiScores);
-    db.judgments.push({
-      id: nextId('j'),
-      run_item_id: aiItemId,
-      subject_id: s.id,
-      dataset_item_id: item.id,
-      source_type: 'ai_auto',
-      judge_id: 'judge-panel-v1',
-      judge_name: 'AI 裁判组（双盲 · 多模型中位数）',
-      total_score: computedAiTotal,
-      rationale: `按 ${ds.name} ${ds.version} 评分标准核对：${item.reference_answer}`,
-      evidence_url: '',
-      confidence: round(0.78 + rand() * 0.18, 3),
-      created_at: '2026-12-26 10:35:00.000',
-      scores: aiScores,
-    });
-
-    if (i < 3) {
-      const humanItemId = nextId('ri');
-      db.run_items.push({
-        id: humanItemId,
-        run_id: humanRunId,
-        dataset_item_id: item.id,
-        subject_id: s.id,
-        output_text: item.reference_answer,
-        trace_url: '',
-        latency_ms: latency,
-        prompt_tokens: Math.round(tokens * 0.35),
-        completion_tokens: Math.round(tokens * 0.65),
-        cost_cny: round(tokens * 0.000012, 4),
-        error_message: '',
-        created_at: '2026-12-26 14:20:00.000',
-      });
-      const humanTotal = clamp(aiTotal + (rand() - 0.5) * 2, 45, 98);
-      const humanScores = dims.map((d) => ({
-        dimension: d,
-        score: round(clamp(humanTotal + dimBias[d] + (rand() - 0.5) * 2, 40, 99)),
-        weight: WEIGHTS[s.type][d],
-      }));
-      db.judgments.push({
-        id: nextId('j'),
-        run_item_id: humanItemId,
-        subject_id: s.id,
-        dataset_item_id: item.id,
-        source_type: 'human',
-        judge_id: 'expert-panel',
-        judge_name: '人工评测专家（双盲盲测）',
-        total_score: weightedTotal(s.type, humanScores),
-        rationale: `盲测核对：输出满足「${item.title}」的核心要求，细节完整度按评分标准打分。`,
-        evidence_url: '',
-        confidence: 0.95,
-        created_at: '2026-12-26 15:10:00.000',
-        scores: humanScores,
-      });
-    }
-  });
 }
 
-const agentSubjects = db.subjects.filter((s) => s.type === 'agent');
-const agentItems = db.dataset_items.filter((i) => i.dataset_id === 'ds-agent');
-for (let k = 0; k < 12; k++) {
-  const a = agentSubjects[k % agentSubjects.length];
-  const b = agentSubjects[(k + 1) % agentSubjects.length];
-  const left = db.run_items.find((r) => r.subject_id === a.id && r.dataset_item_id === agentItems[k % agentItems.length].id);
-  const right = db.run_items.find((r) => r.subject_id === b.id && r.dataset_item_id === agentItems[k % agentItems.length].id);
-  const done = k < 4;
-  db.review_tasks.push({
-    id: `rt-${String(k + 1).padStart(3, '0')}`,
-    dataset_item_id: agentItems[k % agentItems.length].id,
-    left_run_item_id: left?.id ?? '',
-    right_run_item_id: right?.id ?? '',
-    status: done ? 'completed' : 'pending',
-    reviewer: done ? '评测员' : '',
-    winner: done ? (k % 3 === 0 ? 'tie' : k % 2 === 0 ? 'left' : 'right') : null,
-    note: done ? '按任务完成度与步骤效率比较。' : '',
-    created_at: now,
-    updated_at: now,
-  });
-}
+// 未开展真实测评前不写入 AI 判分、人工盲测、耗时/成本与盲测结论
+db.review_tasks = [];
 
 fs.writeFileSync(path.join(root, 'data', 'seed.json'), JSON.stringify(db, null, 2), 'utf8');
 console.log(`seed generated: ${db.subjects.length} subjects, ${db.dataset_items.length} items, ${db.judgments.length} judgments, ${db.review_tasks.length} review tasks`);

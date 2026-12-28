@@ -105,11 +105,58 @@ export interface LeaderboardRow {
   subject_id: string;
   source_type: SourceType | 'all';
   total_score: number;
+  /** 当前排序指标的得分；null 表示该指标无数据（排在最后） */
+  metric_score: number | null;
+  /** 相对上一等长窗口的名次变化，正数为上升；周期为「总榜」时恒为 0 */
+  rank_delta: number;
   sample_count: number;
   dimensions: Record<string, number>;
   avg_latency_ms: number;
   avg_cost_cny: number;
   confidence: 'high' | 'medium' | 'low';
+}
+
+export type PeriodKey = 'all' | '7d' | '30d' | '90d';
+
+export const PERIODS: Array<{ key: PeriodKey; label: string; days: number | null }> = [
+  { key: 'all', label: '总榜', days: null },
+  { key: '7d', label: '周榜', days: 7 },
+  { key: '30d', label: '月榜', days: 30 },
+  { key: '90d', label: '季榜', days: 90 },
+];
+
+export const METRIC_OVERALL = 'overall';
+export const METRIC_SENTIMENT = 'sentiment';
+/** 大模型赛道专属指标：编程指数 / 输出价格（写在判分的扩展维度里） */
+export const METRIC_CODING_INDEX = 'coding_index';
+export const METRIC_PRICE_OUT = 'price_out';
+
+export const METRIC_LABELS: Record<string, string> = {
+  [METRIC_OVERALL]: '综合分',
+  [METRIC_SENTIMENT]: '口碑差值',
+  [METRIC_CODING_INDEX]: '编程指数',
+  [METRIC_PRICE_OUT]: '输出价格',
+};
+
+export interface LeaderboardOptions {
+  period?: PeriodKey;
+  /** 'overall' | 维度 key | METRIC_CODING_INDEX | METRIC_PRICE_OUT | METRIC_SENTIMENT */
+  metric?: string;
+  /** 当前赛道的维度权重覆盖（后台可配置），缺省用 DIMENSIONS_BY_TYPE */
+  weights?: Record<string, number>;
+}
+
+/** 后台可配置的榜单权重：每个赛道一组维度权重（合计归一化为 1） */
+export interface AppSettings {
+  dimension_weights: Record<SubjectType, Record<string, number>>;
+}
+
+export function defaultSettings(): AppSettings {
+  const dimension_weights = {} as AppSettings['dimension_weights'];
+  for (const type of ['llm', 'agent', 'tool'] as SubjectType[]) {
+    dimension_weights[type] = Object.fromEntries(DIMENSIONS_BY_TYPE[type].map((d) => [d.key, d.weight]));
+  }
+  return { dimension_weights };
 }
 
 export interface AppUser {
@@ -169,7 +216,7 @@ export const DIMENSION_LABELS: Record<string, string> = {
   completion: '任务完成率',
   efficiency: '步骤效率',
   tool_use: '工具调用',
-  robustness: '鲁棒性',
+  robustness: '容错能力',
   coverage: '功能覆盖',
   quality: '输出质量',
   usability: '易用性',

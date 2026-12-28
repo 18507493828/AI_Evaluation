@@ -1,11 +1,11 @@
-import { Leaderboard } from '@/components/Leaderboard';
-import { loadDatabase } from '@/lib/repo';
+import { HomeBoard } from '@/components/HomeBoard';
+import { getSettings, loadDatabase } from '@/lib/repo';
 import type { EvalDatabase } from '@/lib/types';
 
 export const dynamic = 'force-dynamic';
 
 export default async function HomePage() {
-  const db: EvalDatabase = await loadDatabase();
+  const [db, settings]: [EvalDatabase, Awaited<ReturnType<typeof getSettings>>] = await Promise.all([loadDatabase(), getSettings()]);
   const counts = {
     subjects: db.subjects.length,
     items: db.dataset_items.length,
@@ -14,21 +14,29 @@ export default async function HomePage() {
 
   return (
     <>
-      <section className="hero">
-        <div>
-          <span className="hero-eyebrow">AI 产品评测</span>
-          <h1>看清每款 AI 产品的真实表现</h1>
-          <p>覆盖大模型、Agent 与知名开源工具；三类互不重复，每份成绩都附带评分理由与作答内容，方便你对照判断。</p>
+      <section className="dash-hero">
+        <div className="dash-hero-bg" aria-hidden="true" />
+        <div className="dash-badges">
+          <span className="dash-badge dash-badge-brand">AI 测评</span>
+          <span className="dash-badge">Agent · 大模型 · 开源工具</span>
+          <span className="dash-badge dash-badge-blue">AI 测评 + 开发者测评</span>
         </div>
-        <div className="hero-stats">
-          <div className="hero-stat"><b>{counts.subjects}</b><span>收录产品</span></div>
-          <div className="hero-stat"><b>{counts.items}</b><span>测评题目</span></div>
-          <div className="hero-stat"><b>{counts.judgments}</b><span>测评记录</span></div>
-          <div className="hero-stat"><b>3</b><span>测评赛道</span></div>
+        <h1 className="dash-title">
+          AI 产品<span className="dash-title-accent">排行榜</span>
+        </h1>
+        <div className="dash-actions">
+          <a href="/ranking" className="btn btn-primary btn-lg">查看完整榜单</a>
+          <a href="/review" className="btn btn-lg">我要参与评测</a>
+        </div>
+        <div className="dash-stats">
+          <div className="dash-stat"><div className="dash-stat-k">收录对象</div><div className="dash-stat-v">{counts.subjects}</div></div>
+          <div className="dash-stat"><div className="dash-stat-k">题库题目</div><div className="dash-stat-v">{counts.items}</div></div>
+          <div className="dash-stat"><div className="dash-stat-k">判分记录</div><div className="dash-stat-v">{counts.judgments}</div></div>
+          <div className="dash-stat"><div className="dash-stat-k">测评赛道</div><div className="dash-stat-v">3</div></div>
         </div>
       </section>
 
-      <div id="board"><Leaderboard db={db} /></div>
+      <HomeBoard db={db} settings={settings} />
     </>
   );
 }

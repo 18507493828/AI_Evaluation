@@ -43,7 +43,7 @@ export default async function SubjectPage({ params }: { params: Promise<{ id: st
   const humanHasDims = human.some((j) => j.scores.length > 0);
   const hasDims = aiHasDims || humanHasDims;
   const latencies = judgments.map((j) => runItemsById.get(j.run_item_id)?.latency_ms || 0).filter(Boolean);
-  const costs = judgments.map((j) => runItemsById.get(j.run_item_id)?.cost_cny || 0).filter(Boolean);
+  const costs = judgments.map((j) => Number(runItemsById.get(j.run_item_id)?.cost_cny || 0)).filter(Boolean);
 
   const ratingDims = dimDefs.map((d) => {
     const vals = judgments.flatMap((j) => j.scores.filter((s) => s.dimension === d.key).map((s) => s.score));
@@ -89,18 +89,17 @@ export default async function SubjectPage({ params }: { params: Promise<{ id: st
         </div>
       </div>
 
-      <div className="stat-grid">
-        <div className="stat"><b>{pub.length ? pub[0].total_score.toFixed(1) : ai.length ? avg(ai.map((j) => j.total_score)).toFixed(1) : '-'}</b><span>{pub.length ? '综合智能指数' : 'AI 测评分'}</span></div>
+      <div className={`stat-grid ${costs.length ? '' : 'stat-grid-3'}`}>
+        <div className="stat"><b>{subject.type === 'llm' && human.length ? avg(human.map((j) => j.total_score)).toFixed(1) : pub.length ? [...pub].sort((a, b) => (a.created_at < b.created_at ? 1 : -1))[0].total_score.toFixed(1) : ai.length ? avg(ai.map((j) => j.total_score)).toFixed(1) : '-'}</b><span>{subject.type === 'llm' && human.length ? '综合分' : pub.length ? '综合智能指数' : 'AI 测评分'}</span></div>
         <div className="stat"><b>{human.length ? avg(human.map((j) => j.total_score)).toFixed(1) : '-'}</b><span>开发者测评分</span></div>
         <div className="stat"><b>{latencies.length ? `${(avg(latencies) / 1000).toFixed(1)}s` : '-'}</b><span>平均响应耗时</span></div>
-        <div className="stat"><b>{costs.length ? `¥${avg(costs).toFixed(4)}` : '-'}</b><span>平均单次成本</span></div>
+        {costs.length > 0 && <div className="stat"><b>¥{avg(costs).toFixed(4)}</b><span>平均单次成本</span></div>}
       </div>
 
       {hasDims && (
         <div className="grid-2" style={{ marginTop: 18 }}>
           <div className="card">
             <h3 className="card-title">维度雷达对比</h3>
-            <p className="card-desc">蓝色为 AI 测评，青色为开发者测评，方便对照两种视角的结果</p>
             <RadarChart dimensions={dims} series={radarSeries} />
             <div style={{ display: 'flex', gap: 16, justifyContent: 'center', fontSize: 12, color: 'var(--muted)' }}>
               {aiHasDims && <span><b style={{ color: 'var(--blue)' }}>■</b> AI 测评</span>}
@@ -109,7 +108,6 @@ export default async function SubjectPage({ params }: { params: Promise<{ id: st
           </div>
           <div className="card">
             <h3 className="card-title">维度得分明细</h3>
-            <p className="card-desc">基于{ds?.name}，按各维度权重汇总</p>
             {aiHasDims && (
               <>
                 <h4 style={{ margin: '6px 0', color: 'var(--blue)', fontSize: 13 }}>AI 测评</h4>
@@ -128,7 +126,6 @@ export default async function SubjectPage({ params }: { params: Promise<{ id: st
 
       <div className="card" style={{ marginTop: 18 }}>
         <h3 className="card-title">优点与缺点</h3>
-        <p className="card-desc">站内用户对这款产品的评价</p>
         <SubjectFeedbackForm subjectId={subject.id} loggedIn={!!user} />
         {feedbacks.length > 0 && (
           <div className="feedback-list">
@@ -158,7 +155,6 @@ export default async function SubjectPage({ params }: { params: Promise<{ id: st
 
       <div className="card" style={{ marginTop: 18 }}>
         <h3 className="card-title">评分记录</h3>
-        <p className="card-desc">查看每道题的得分、评分理由与作答内容</p>
         <div className="table-wrap">
           <table>
             <thead>

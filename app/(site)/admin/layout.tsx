@@ -10,8 +10,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
     return (
       <div className="card" style={{ maxWidth: 560, margin: '40px auto', textAlign: 'center' }}>
         <h2 className="card-title">暂无后台管理权限</h2>
-        <p className="card-desc">当前账号「{user.nickname}」可以参与人工盲测与评分录入，后台管理仅对管理员开放。</p>
-        <a className="btn btn-primary" href="/review">前往人工盲测</a>
+        <a className="btn btn-primary" href="/review">前往开发者测评</a>
       </div>
     );
   }

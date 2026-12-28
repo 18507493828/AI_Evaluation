@@ -14,7 +14,6 @@ export function SubjectFeedbackForm({ subjectId, loggedIn }: { subjectId: string
   if (!loggedIn) {
     return (
       <div className="feedback-login">
-        <span>登录后填写优点与缺点</span>
         <a className="btn btn-primary" href={`/login?next=${encodeURIComponent(`/subject/${subjectId}`)}`}>去登录</a>
       </div>
     );
@@ -57,11 +56,11 @@ export function SubjectFeedbackForm({ subjectId, loggedIn }: { subjectId: string
       <div className="feedback-fields">
         <div className="field">
           <label>优点</label>
-          <textarea value={pros} onChange={(e) => setPros(e.target.value)} maxLength={1000} placeholder="这个产品做得好的地方" />
+          <textarea value={pros} onChange={(e) => setPros(e.target.value)} maxLength={1000} />
         </div>
         <div className="field">
           <label>缺点</label>
-          <textarea value={cons} onChange={(e) => setCons(e.target.value)} maxLength={1000} placeholder="这个产品做得不足的地方" />
+          <textarea value={cons} onChange={(e) => setCons(e.target.value)} maxLength={1000} />
         </div>
       </div>
       <button type="button" className="btn btn-primary" disabled={busy} onClick={submit}>

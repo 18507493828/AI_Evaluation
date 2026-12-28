@@ -44,6 +44,7 @@ export function SubjectManager({ db, embedded = false }: { db: EvalDatabase; emb
   const [msg, setMsg] = useState('');
   const [err, setErr] = useState('');
   const [busy, setBusy] = useState(false);
+  const [enriching, setEnriching] = useState(false);
 
   const counts = useMemo(() => ({
     llm: db.subjects.filter((s) => s.type === 'llm').length,
@@ -65,6 +66,39 @@ export function SubjectManager({ db, embedded = false }: { db: EvalDatabase; emb
     setKeyword('');
     setMsg('');
     setErr('');
+  }
+
+  async function enrich() {
+    if (!form.name.trim()) {
+      setErr('请先填写名称，再让 AI 补全信息');
+      return;
+    }
+    setEnriching(true);
+    setMsg('');
+    setErr('');
+    try {
+      const res = await fetch('/api/subjects/enrich', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name: form.name.trim(), type }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || '信息补全失败');
+      setForm((prev) => ({
+        ...prev,
+        vendor: prev.vendor || data.vendor || '',
+        tagline: prev.tagline || data.tagline || '',
+        description: prev.description || data.description || '',
+        website: prev.website || data.website || '',
+        tags: prev.tags || (data.tags || []).join(', '),
+        logo_text: prev.logo_text || data.logo_text || '',
+      }));
+      setMsg('AI 已补全公开资料，已填入的字段保持不变，请核对后再保存。');
+    } catch (e) {
+      setErr(e instanceof Error ? e.message : '信息补全失败');
+    } finally {
+      setEnriching(false);
+    }
   }
 
   async function submit() {
@@ -127,7 +161,6 @@ export function SubjectManager({ db, embedded = false }: { db: EvalDatabase; emb
 
       <div className="card">
         <h3 className="card-title">手动添加{TYPE_LABELS[type]}</h3>
-        <p className="card-desc">填写基本信息后保存；添加后可在「录入评分」中打分，评分录入后才会进入榜单</p>
         <div className="form-row">
           <div className="field"><label>名称 *</label><input value={form.name} onChange={(e) => set('name', e.target.value)} placeholder={PLACEHOLDER[type]} /></div>
           <div className="field"><label>厂商 / 维护方</label><input value={form.vendor} onChange={(e) => set('vendor', e.target.value)} placeholder="例如：某某科技" /></div>
@@ -145,6 +178,12 @@ export function SubjectManager({ db, embedded = false }: { db: EvalDatabase; emb
           <div className="field"><label>标识色</label><input type="color" value={form.accent} onChange={(e) => set('accent', e.target.value)} style={{ padding: 3, height: 40 }} /></div>
         </div>
         <div className="field"><label>简介</label><textarea value={form.description} onChange={(e) => set('description', e.target.value)} placeholder="简要说明产品定位与能力" /></div>
+        <div style={{ display: 'flex', gap: 10, alignItems: 'center', flexWrap: 'wrap' }}>
+          <button type="button" className="btn" disabled={enriching || !form.name.trim()} onClick={enrich}>
+            {enriching ? 'AI 检索中…' : '✨ AI 补全公开资料'}
+          </button>
+          <span style={{ fontSize: 12, color: 'var(--muted)' }}>根据产品名称检索厂商、简介、官网等，已填写的字段不会覆盖</span>
+        </div>
         <button className="btn btn-primary" disabled={busy || !form.name.trim()} onClick={submit}>
           {busy ? '保存中…' : `添加${TYPE_LABELS[type]}`}
         </button>

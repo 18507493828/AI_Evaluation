@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import type { AuthUser } from '@/lib/types';
 
@@ -20,9 +21,9 @@ export function Nav({ user }: { user: AuthUser | null }) {
     <>
       <nav className="nav">
         {visible.map((l) => (
-          <a key={l.href} href={l.href} className={isActive(l) ? 'active' : ''}>
+          <Link key={l.href} href={l.href} className={isActive(l) ? 'active' : ''}>
             {l.label}
-          </a>
+          </Link>
         ))}
         {user ? (
           <span className="nav-user">
@@ -30,7 +31,7 @@ export function Nav({ user }: { user: AuthUser | null }) {
             <button className="nav-logout" onClick={async () => { await fetch('/api/auth/logout', { method: 'POST' }); window.location.reload(); }}>退出</button>
           </span>
         ) : (
-          <a href={`/login?next=${encodeURIComponent(pathname)}`} className="nav-login">登录 / 注册</a>
+          <Link href={`/login?next=${encodeURIComponent(pathname)}`} className="nav-login">登录 / 注册</Link>
         )}
       </nav>
 
@@ -46,9 +47,9 @@ export function Nav({ user }: { user: AuthUser | null }) {
         {open && (
           <div className="menu-panel">
             {visible.map((l) => (
-              <a key={l.href} href={l.href} className={`menu-link ${isActive(l) ? 'active' : ''}`} onClick={() => setOpen(false)}>
+              <Link key={l.href} href={l.href} className={`menu-link ${isActive(l) ? 'active' : ''}`} onClick={() => setOpen(false)}>
                 {l.label}
-              </a>
+              </Link>
             ))}
             <div className="menu-user">
               {user ? (
@@ -59,7 +60,7 @@ export function Nav({ user }: { user: AuthUser | null }) {
               ) : (
                 <>
                   <span>登录后可参与盲测</span>
-                  <a href={`/login?next=${encodeURIComponent(pathname)}`} className="nav-login">登录 / 注册</a>
+                  <Link href={`/login?next=${encodeURIComponent(pathname)}`} className="nav-login" onClick={() => setOpen(false)}>登录 / 注册</Link>
                 </>
               )}
             </div>

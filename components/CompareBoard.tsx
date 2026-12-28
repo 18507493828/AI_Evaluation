@@ -25,7 +25,7 @@ export function CompareBoard({ db }: { db: EvalDatabase }) {
 
   const dims = left ? DIMENSIONS_BY_TYPE[left.type].map((d) => d.key) : [];
   const sourceOptions: Array<SourceType | 'all'> = left?.type === 'llm' ? ['all'] : ['all', 'ai_auto', 'human'];
-  const viewLabels: Record<string, string> = { all: '综合', ai_auto: 'AI 测评', human: '人工测评', hybrid: '人机协同', public: '综合' };
+  const viewLabels: Record<string, string> = { all: '综合', ai_auto: 'AI 测评', human: '开发者测评', hybrid: '人机协同', public: '综合' };
   const effectiveSource = sourceOptions.includes(source) ? source : 'all';
   const leftRow = useMemo(() => (left ? computeLeaderboard(db, left.type, effectiveSource).find((r) => r.subject_id === left.id) : undefined), [db, left, effectiveSource]);
   const rightRow = useMemo(() => (right ? computeLeaderboard(db, right.type, effectiveSource).find((r) => r.subject_id === right.id) : undefined), [db, right, effectiveSource]);

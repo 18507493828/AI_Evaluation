@@ -184,7 +184,7 @@ export const TYPE_LABELS: Record<SubjectType, string> = {
 
 export const SOURCE_LABELS: Record<SourceType | 'all', string> = {
   ai_auto: 'AI 测评',
-  human: '人工测评',
+  human: '开发者测评',
   hybrid: '人机协同',
   public: '公开榜单',
   all: '综合',

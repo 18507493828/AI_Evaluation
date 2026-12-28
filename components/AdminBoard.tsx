@@ -29,7 +29,7 @@ const ADMIN_TABS: Array<{
     label: '录入评分',
     icon: '评',
     menuDesc: '人工 / AI 判分',
-    desc: '按维度打分，综合分自动汇总；支持 AI 测评与人工测评两种来源',
+    desc: '按维度打分，综合分自动汇总；支持 AI 测评与开发者测评两种来源',
     count: (db) => db.judgments.length,
     unit: '条判分',
   },

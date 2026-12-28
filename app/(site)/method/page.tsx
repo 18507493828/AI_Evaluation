@@ -21,13 +21,13 @@ export default async function MethodPage() {
         </div>
         <div className="card">
           <h3 className="card-title">Agent 与开源工具：维度评分</h3>
-          <p className="card-desc">按赛道专属维度与权重汇总，AI 测评与人工测评结果可分别查看</p>
+          <p className="card-desc">按赛道专属维度与权重汇总，AI 测评与开发者测评结果可分别查看</p>
           <div style={{ display: 'grid', gap: 12 }}>
             <div className="notice notice-success" style={{ margin: 0 }}>
               <b>AI 测评</b>：用同一套题目运行各款产品，记录答题质量、响应耗时与单次成本，评分标准统一，便于大批量横向对照。
             </div>
             <div className="notice notice-info" style={{ margin: 0 }}>
-              <b>人工测评</b>：隐去产品名称后由评测员盲测比较，按维度打分或选出更好的一份，避免品牌印象影响判断。
+              <b>开发者测评</b>：隐去产品名称后由评测员盲测比较，按维度打分或选出更好的一份，避免品牌印象影响判断。
             </div>
           </div>
         </div>
@@ -38,7 +38,7 @@ export default async function MethodPage() {
         <ul style={{ paddingLeft: 18, margin: 0, color: 'var(--muted)', lineHeight: 2 }}>
           <li>不同赛道的分数不混算，按赛道分别展示</li>
           <li>综合分按各赛道专属维度权重加权汇总，权重固定</li>
-          <li>AI 测评与人工测评结果可分别查看，也可切换综合结果</li>
+          <li>AI 测评与开发者测评结果可分别查看，也可切换综合结果</li>
           <li>题目或评分标准调整后会标明版本，方便对照不同时期的结果</li>
           <li>各赛道题库与维度定义统一，避免口径差异影响横向比较</li>
         </ul>

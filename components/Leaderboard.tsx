@@ -9,7 +9,7 @@ import { SubjectLogo } from './Ui';
 const VIEW_LABELS: Record<SourceType | 'all', string> = {
   all: '综合',
   ai_auto: 'AI 测评',
-  human: '人工测评',
+  human: '开发者测评',
   hybrid: '人机协同',
   public: '综合',
 };

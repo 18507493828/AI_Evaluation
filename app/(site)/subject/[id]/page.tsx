@@ -62,7 +62,7 @@ export default async function SubjectPage({ params }: { params: Promise<{ id: st
 
   const radarSeries: Array<{ label: string; color: string; values: Record<string, number> }> = [];
   if (aiHasDims) radarSeries.push({ label: 'AI 测评', color: 'var(--blue)', values: aiDims });
-  if (humanHasDims) radarSeries.push({ label: '人工', color: 'var(--teal)', values: humanDims });
+  if (humanHasDims) radarSeries.push({ label: '开发者测评', color: 'var(--teal)', values: humanDims });
 
   return (
     <>
@@ -91,7 +91,7 @@ export default async function SubjectPage({ params }: { params: Promise<{ id: st
 
       <div className="stat-grid">
         <div className="stat"><b>{pub.length ? pub[0].total_score.toFixed(1) : ai.length ? avg(ai.map((j) => j.total_score)).toFixed(1) : '-'}</b><span>{pub.length ? '综合智能指数' : 'AI 测评分'}</span></div>
-        <div className="stat"><b>{human.length ? avg(human.map((j) => j.total_score)).toFixed(1) : '-'}</b><span>人工测评分</span></div>
+        <div className="stat"><b>{human.length ? avg(human.map((j) => j.total_score)).toFixed(1) : '-'}</b><span>开发者测评分</span></div>
         <div className="stat"><b>{latencies.length ? `${(avg(latencies) / 1000).toFixed(1)}s` : '-'}</b><span>平均响应耗时</span></div>
         <div className="stat"><b>{costs.length ? `¥${avg(costs).toFixed(4)}` : '-'}</b><span>平均单次成本</span></div>
       </div>
@@ -100,11 +100,11 @@ export default async function SubjectPage({ params }: { params: Promise<{ id: st
         <div className="grid-2" style={{ marginTop: 18 }}>
           <div className="card">
             <h3 className="card-title">维度雷达对比</h3>
-            <p className="card-desc">蓝色为 AI 测评，青色为人工测评，方便对照两种视角的结果</p>
+            <p className="card-desc">蓝色为 AI 测评，青色为开发者测评，方便对照两种视角的结果</p>
             <RadarChart dimensions={dims} series={radarSeries} />
             <div style={{ display: 'flex', gap: 16, justifyContent: 'center', fontSize: 12, color: 'var(--muted)' }}>
               {aiHasDims && <span><b style={{ color: 'var(--blue)' }}>■</b> AI 测评</span>}
-              {humanHasDims && <span><b style={{ color: 'var(--teal)' }}>■</b> 人工测评</span>}
+              {humanHasDims && <span><b style={{ color: 'var(--teal)' }}>■</b> 开发者测评</span>}
             </div>
           </div>
           <div className="card">
@@ -118,7 +118,7 @@ export default async function SubjectPage({ params }: { params: Promise<{ id: st
             )}
             {humanHasDims && (
               <>
-                <h4 style={{ margin: '18px 0 6px', color: 'var(--teal)', fontSize: 13 }}>人工测评</h4>
+                <h4 style={{ margin: '18px 0 6px', color: 'var(--teal)', fontSize: 13 }}>开发者测评</h4>
                 <DimensionBars dimensions={humanDims} color="var(--teal)" />
               </>
             )}

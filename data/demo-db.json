@@ -801,23 +801,6 @@
       "created_at": "2026-12-26 10:00:00.000"
     },
     {
-      "id": "agent-cursor-agent",
-      "type": "agent",
-      "name": "Cursor Agent",
-      "vendor": "Anysphere",
-      "version": "2026-12",
-      "tagline": "IDE 内多文件协同编辑",
-      "description": "Cursor Agent 是 Anysphere 维护的 智能体，本页展示其在「Agent 多步任务基准 v1.0」下的测评结果。",
-      "logo_text": "CA",
-      "accent": "#111827",
-      "tags": [
-        "IDE",
-        "多文件编辑"
-      ],
-      "website": "https://cursor.com",
-      "created_at": "2026-12-26 10:00:00.000"
-    },
-    {
       "id": "agent-manus",
       "type": "agent",
       "name": "Manus",
@@ -886,24 +869,6 @@
         "代码"
       ],
       "website": "https://github.com/features/copilot",
-      "created_at": "2026-12-26 10:00:00.000"
-    },
-    {
-      "id": "agent-windsurf",
-      "type": "agent",
-      "name": "Windsurf Cascade",
-      "vendor": "Windsurf",
-      "version": "系列",
-      "tagline": "IDE 内上下文感知的流式 Agent",
-      "description": "Windsurf Cascade 是 Windsurf 维护的 智能体，本页展示其在「Agent 多步任务基准 v1.0」下的测评结果。",
-      "logo_text": "WS",
-      "accent": "#06b6d4",
-      "tags": [
-        "IDE",
-        "多步编辑",
-        "上下文"
-      ],
-      "website": "https://windsurf.com",
       "created_at": "2026-12-26 10:00:00.000"
     },
     {
@@ -1033,24 +998,6 @@
       "created_at": "2026-12-26 10:00:00.000"
     },
     {
-      "id": "agent-codebuddy",
-      "type": "agent",
-      "name": "腾讯 CodeBuddy",
-      "vendor": "腾讯",
-      "version": "系列",
-      "tagline": "研发全流程智能体与代码协同",
-      "description": "腾讯 CodeBuddy 是 腾讯 维护的 智能体，本页展示其在「Agent 多步任务基准 v1.0」下的测评结果。",
-      "logo_text": "CB",
-      "accent": "#0052d9",
-      "tags": [
-        "研发协同",
-        "代码",
-        "企业"
-      ],
-      "website": "https://copilot.tencent.com",
-      "created_at": "2026-12-26 10:00:00.000"
-    },
-    {
       "id": "agent-lobsterai",
       "type": "agent",
       "name": "LobsterAI（有道龙虾）",
@@ -1125,11 +1072,11 @@
     {
       "id": "agent-workbuddy",
       "type": "agent",
-      "name": "腾讯 WorkBuddy",
+      "name": "WorkBuddy",
       "vendor": "腾讯",
       "version": "系列",
       "tagline": "全场景桌面端 AI 办公智能体",
-      "description": "腾讯 WorkBuddy 是 腾讯 维护的 智能体，本页展示其在「Agent 多步任务基准 v1.0」下的测评结果。",
+      "description": "WorkBuddy 是 腾讯 维护的 智能体，本页展示其在「Agent 多步任务基准 v1.0」下的测评结果。",
       "logo_text": "WB",
       "accent": "#0052d9",
       "tags": [
@@ -1245,7 +1192,7 @@
         "代码",
         "自主开发"
       ],
-      "website": "https://www.trae.com.cn",
+      "website": "https://www.trae.cn",
       "created_at": "2026-12-26 10:00:00.000"
     },
     {
@@ -1317,7 +1264,7 @@
         "长上下文",
         "代码"
       ],
-      "website": "https://platform.moonshot.cn",
+      "website": "https://platform.kimi.com",
       "created_at": "2026-12-26 10:00:00.000"
     },
     {
@@ -1353,7 +1300,7 @@
         "沙箱",
         "自主开发"
       ],
-      "website": "https://www.all-hands.dev",
+      "website": "https://www.openhands.dev",
       "created_at": "2026-12-26 10:00:00.000"
     },
     {
@@ -1407,7 +1354,7 @@
         "MCP",
         "开发者"
       ],
-      "website": "https://block.github.io/goose/",
+      "website": "https://goose-docs.ai",
       "created_at": "2026-12-26 10:00:00.000"
     },
     {
@@ -1443,7 +1390,7 @@
         "工程任务",
         "PR"
       ],
-      "website": "https://www.factory.ai",
+      "website": "https://factory.com",
       "created_at": "2026-12-26 10:00:00.000"
     },
     {
@@ -1497,7 +1444,7 @@
         "UI 生成",
         "部署"
       ],
-      "website": "https://v0.dev",
+      "website": "https://v0.app",
       "created_at": "2026-12-26 10:00:00.000"
     },
     {
@@ -1597,7 +1544,7 @@
       "vendor": "LangChain",
       "version": "开源",
       "tagline": "LLM 应用编排与链式调用框架",
-      "description": "LangChain 是 LangChain 维护的 开源项目，本页展示其在「开源工具实用任务基准 v1.0」下的测评结果。评分为站内示例数据，仓库链接可核对项目本身。",
+      "description": "LangChain 是 LangChain 维护的开源项目。LLM 应用编排与链式调用框架。构建大模型应用的编排框架，提供模型接入、提示词模板、检索增强、工具调用、状态管理和智能体流程等组件，适合串联多步骤 AI 任务。",
       "logo_text": "LC",
       "accent": "#1c7ed6",
       "tags": [
@@ -1615,7 +1562,7 @@
       "vendor": "LlamaIndex",
       "version": "开源",
       "tagline": "数据接入与 RAG 索引框架",
-      "description": "LlamaIndex 是 LlamaIndex 维护的 开源项目，本页展示其在「开源工具实用任务基准 v1.0」下的测评结果。评分为站内示例数据，仓库链接可核对项目本身。",
+      "description": "LlamaIndex 是 LlamaIndex 维护的开源项目。数据接入与 RAG 索引框架。面向大模型的数据与检索增强框架，提供文档解析、索引构建、检索器和查询引擎，用于把私有数据接入问答、智能体和知识管理应用。",
       "logo_text": "LI",
       "accent": "#7c3aed",
       "tags": [
@@ -1633,7 +1580,7 @@
       "vendor": "Ollama",
       "version": "开源",
       "tagline": "本地一键运行开源大模型",
-      "description": "Ollama 是 Ollama 维护的 开源项目，本页展示其在「开源工具实用任务基准 v1.0」下的测评结果。评分为站内示例数据，仓库链接可核对项目本身。",
+      "description": "Ollama 是 Ollama 维护的开源项目。本地一键运行开源大模型。在本地电脑或服务器运行开源大模型的工具，一条命令完成模型下载、加载和服务，提供 OpenAI 兼容接口与桌面客户端。",
       "logo_text": "OL",
       "accent": "#111827",
       "tags": [
@@ -1651,7 +1598,7 @@
       "vendor": "vLLM Project",
       "version": "开源",
       "tagline": "高吞吐大模型推理与服务框架",
-      "description": "vLLM 是 vLLM Project 维护的 开源项目，本页展示其在「开源工具实用任务基准 v1.0」下的测评结果。评分为站内示例数据，仓库链接可核对项目本身。",
+      "description": "vLLM 是 vLLM Project 维护的开源项目。高吞吐大模型推理与服务框架。高吞吐大模型推理与服务引擎，采用 PagedAttention 等内存管理技术提升 GPU 利用率，支持连续批处理、多模型和 OpenAI 兼容接口。",
       "logo_text": "VL",
       "accent": "#2563eb",
       "tags": [
@@ -1669,7 +1616,7 @@
       "vendor": "Hugging Face",
       "version": "开源",
       "tagline": "模型加载、训练与推理统一库",
-      "description": "Transformers 是 Hugging Face 维护的 开源项目，本页展示其在「开源工具实用任务基准 v1.0」下的测评结果。评分为站内示例数据，仓库链接可核对项目本身。",
+      "description": "Transformers 是 Hugging Face 维护的开源项目。模型加载、训练与推理统一库。Hugging Face 的模型工具库，统一加载和调用文本、图像、音频等多模态预训练模型，支持训练、微调、流水线和推理。",
       "logo_text": "HF",
       "accent": "#f59e0b",
       "tags": [
@@ -1687,7 +1634,7 @@
       "vendor": "ggml",
       "version": "开源",
       "tagline": "C/C++ 轻量本地推理引擎",
-      "description": "llama.cpp 是 ggml 维护的 开源项目，本页展示其在「开源工具实用任务基准 v1.0」下的测评结果。评分为站内示例数据，仓库链接可核对项目本身。",
+      "description": "llama.cpp 是 ggml 维护的开源项目。C/C++ 轻量本地推理引擎。使用 C/C++ 实现的轻量大模型推理引擎，支持 GGUF 模型格式与 CPU、GPU 混合运行，常用于个人电脑和边缘设备上的本地模型部署。",
       "logo_text": "LP",
       "accent": "#0f766e",
       "tags": [
@@ -1705,7 +1652,7 @@
       "vendor": "SGLang Project",
       "version": "开源",
       "tagline": "结构化生成与高性能推理运行时",
-      "description": "SGLang 是 SGLang Project 维护的 开源项目，本页展示其在「开源工具实用任务基准 v1.0」下的测评结果。评分为站内示例数据，仓库链接可核对项目本身。",
+      "description": "SGLang 是 SGLang Project 维护的开源项目。结构化生成与高性能推理运行时。大模型推理与服务运行时，优化结构化生成、批处理和 GPU 利用率，支持 OpenAI 兼容接口与多种主流开源模型。",
       "logo_text": "SG",
       "accent": "#dc2626",
       "tags": [
@@ -1723,7 +1670,7 @@
       "vendor": "PyTorch Foundation",
       "version": "开源",
       "tagline": "深度学习训练与推理基础框架",
-      "description": "PyTorch 是 PyTorch Foundation 维护的 开源项目，本页展示其在「开源工具实用任务基准 v1.0」下的测评结果。评分为站内示例数据，仓库链接可核对项目本身。",
+      "description": "PyTorch 是 PyTorch Foundation 维护的开源项目。深度学习训练与推理基础框架。开源深度学习框架，提供动态计算图、自动求导、GPU 加速和丰富的模型组件，覆盖训练、推理、部署及科学研究。",
       "logo_text": "PT",
       "accent": "#ee4c2c",
       "tags": [
@@ -1741,7 +1688,7 @@
       "vendor": "Comfy Org",
       "version": "开源",
       "tagline": "节点式图像生成工作流",
-      "description": "ComfyUI 是 Comfy Org 维护的 开源项目，本页展示其在「开源工具实用任务基准 v1.0」下的测评结果。评分为站内示例数据，仓库链接可核对项目本身。",
+      "description": "ComfyUI 是 Comfy Org 维护的开源项目。节点式图像生成工作流。基于节点流程的图像与视频生成工具，通过连接模型、采样器、提示词和图像处理节点搭建工作流，适合精细控制生成过程与安装扩展插件。",
       "logo_text": "CU",
       "accent": "#18181b",
       "tags": [
@@ -1759,7 +1706,7 @@
       "vendor": "AUTOMATIC1111",
       "version": "开源",
       "tagline": "本地生图 Web 界面与插件生态",
-      "description": "Stable Diffusion WebUI 是 AUTOMATIC1111 维护的 开源项目，本页展示其在「开源工具实用任务基准 v1.0」下的测评结果。评分为站内示例数据，仓库链接可核对项目本身。",
+      "description": "Stable Diffusion WebUI 是 AUTOMATIC1111 维护的开源项目。本地生图 Web 界面与插件生态。Stable Diffusion 的本地图像生成界面，提供文生图、图生图、局部重绘、放大和模型插件管理，适合在电脑上调试生成参数。",
       "logo_text": "SW",
       "accent": "#7c3aed",
       "tags": [
@@ -1777,7 +1724,7 @@
       "vendor": "Zilliz",
       "version": "开源",
       "tagline": "分布式向量数据库",
-      "description": "Milvus 是 Zilliz 维护的 开源项目，本页展示其在「开源工具实用任务基准 v1.0」下的测评结果。评分为站内示例数据，仓库链接可核对项目本身。",
+      "description": "Milvus 是 Zilliz 维护的开源项目。分布式向量数据库。面向大规模向量数据的开源数据库，支持相似度检索、标量与向量混合查询、分区和分布式部署，常用于 RAG、推荐与图像搜索。",
       "logo_text": "MV",
       "accent": "#0891b2",
       "tags": [
@@ -1795,7 +1742,7 @@
       "vendor": "Qdrant",
       "version": "开源",
       "tagline": "向量检索与混合过滤引擎",
-      "description": "Qdrant 是 Qdrant 维护的 开源项目，本页展示其在「开源工具实用任务基准 v1.0」下的测评结果。评分为站内示例数据，仓库链接可核对项目本身。",
+      "description": "Qdrant 是 Qdrant 维护的开源项目。向量检索与混合过滤引擎。开源向量数据库与检索引擎，支持过滤检索、混合搜索、稀疏向量和多向量表示，提供 Python 等客户端并可容器化部署。",
       "logo_text": "QD",
       "accent": "#dc2626",
       "tags": [
@@ -1813,7 +1760,7 @@
       "vendor": "Chroma",
       "version": "开源",
       "tagline": "轻量嵌入式向量数据库",
-      "description": "Chroma 是 Chroma 维护的 开源项目，本页展示其在「开源工具实用任务基准 v1.0」下的测评结果。评分为站内示例数据，仓库链接可核对项目本身。",
+      "description": "Chroma 是 Chroma 维护的开源项目。轻量嵌入式向量数据库。面向 AI 应用的开源向量数据库，用于存储文本、图片等内容的向量表示，支持相似度检索、元数据过滤和混合检索，可嵌入式使用。",
       "logo_text": "CH",
       "accent": "#16a34a",
       "tags": [
@@ -1831,7 +1778,7 @@
       "vendor": "Meta",
       "version": "开源",
       "tagline": "高效相似度检索与索引库",
-      "description": "FAISS 是 Meta 维护的 开源项目，本页展示其在「开源工具实用任务基准 v1.0」下的测评结果。评分为站内示例数据，仓库链接可核对项目本身。",
+      "description": "FAISS 是 Meta 维护的开源项目。高效相似度检索与索引库。Meta 开源的相似度检索与向量索引库，支持多种向量索引结构和 GPU 加速，常用于推荐、语义检索和图像检索等大规模近邻搜索场景。",
       "logo_text": "FS",
       "accent": "#0668e1",
       "tags": [
@@ -1849,7 +1796,7 @@
       "vendor": "Open WebUI",
       "version": "开源",
       "tagline": "自托管 AI 对话前端",
-      "description": "Open WebUI 是 Open WebUI 维护的 开源项目，本页展示其在「开源工具实用任务基准 v1.0」下的测评结果。评分为站内示例数据，仓库链接可核对项目本身。",
+      "description": "Open WebUI 是 Open WebUI 维护的开源项目。自托管 AI 对话前端。可自托管的 AI 对话与模型管理前端，支持连接 Ollama 等模型服务，提供多用户、知识库、工具调用、提示词和权限管理。",
       "logo_text": "OW",
       "accent": "#111827",
       "tags": [
@@ -1867,7 +1814,7 @@
       "vendor": "LobeHub",
       "version": "开源",
       "tagline": "开源多模型对话与插件客户端",
-      "description": "LobeChat 是 LobeHub 维护的 开源项目，本页展示其在「开源工具实用任务基准 v1.0」下的测评结果。评分为站内示例数据，仓库链接可核对项目本身。",
+      "description": "LobeChat 是 LobeHub 维护的开源项目。开源多模型对话与插件客户端。多模型桌面 AI 工作台，聚合多家在线模型与本地模型，支持知识库、联网搜索、插件、MCP 和智能体功能，提供跨平台客户端。",
       "logo_text": "LB",
       "accent": "#2563eb",
       "tags": [
@@ -1875,7 +1822,7 @@
         "对话客户端",
         "插件"
       ],
-      "website": "https://github.com/lobehub/lobe-chat",
+      "website": "https://github.com/lobehub/lobehub",
       "created_at": "2026-12-26 10:00:00.000"
     },
     {
@@ -1885,7 +1832,7 @@
       "vendor": "InfiniFlow",
       "version": "开源",
       "tagline": "基于深度文档理解的 RAG 引擎",
-      "description": "RAGFlow 是 InfiniFlow 维护的 开源项目，本页展示其在「开源工具实用任务基准 v1.0」下的测评结果。评分为站内示例数据，仓库链接可核对项目本身。",
+      "description": "RAGFlow 是 InfiniFlow 维护的开源项目。基于深度文档理解的 RAG 引擎。面向复杂文档的检索增强生成引擎，结合文档解析、知识索引和检索问答，支持 PDF、Word 等格式及引用溯源，可本地部署。",
       "logo_text": "RF",
       "accent": "#4f46e5",
       "tags": [
@@ -1903,7 +1850,7 @@
       "vendor": "Mintplex Labs",
       "version": "开源",
       "tagline": "本地知识库与文档对话工作台",
-      "description": "AnythingLLM 是 Mintplex Labs 维护的 开源项目，本页展示其在「开源工具实用任务基准 v1.0」下的测评结果。评分为站内示例数据，仓库链接可核对项目本身。",
+      "description": "AnythingLLM 是 Mintplex Labs 维护的开源项目。本地知识库与文档对话工作台。面向团队与个人的一体化 AI 工作台，可将文档、网页和知识库接入大模型，提供对话、检索问答、智能体与 API 服务，支持本地模型和多种云端模型。",
       "logo_text": "AL",
       "accent": "#0d9488",
       "tags": [
@@ -1921,7 +1868,7 @@
       "vendor": "n8n",
       "version": "开源",
       "tagline": "工作流自动化与 AI 节点编排",
-      "description": "n8n 是 n8n 维护的 开源项目，本页展示其在「开源工具实用任务基准 v1.0」下的测评结果。评分为站内示例数据，仓库链接可核对项目本身。",
+      "description": "n8n 是 n8n 维护的开源项目。工作流自动化与 AI 节点编排。开源工作流自动化平台，通过可视化节点连接应用、API、数据库和 AI 模型，支持定时触发、条件分支与人工审核，可自托管运行。",
       "logo_text": "N8",
       "accent": "#ea4b71",
       "tags": [
@@ -1939,7 +1886,7 @@
       "vendor": "Langflow",
       "version": "开源",
       "tagline": "可视化搭建 LLM 应用与流程",
-      "description": "Langflow 是 Langflow 维护的 开源项目，本页展示其在「开源工具实用任务基准 v1.0」下的测评结果。评分为站内示例数据，仓库链接可核对项目本身。",
+      "description": "Langflow 是 Langflow 维护的开源项目。可视化搭建 LLM 应用与流程。LangChain 的可视化开发界面，通过拖拽组件搭建提示词、检索、模型调用和智能体流程，便于快速原型开发、调试与分享。",
       "logo_text": "LF",
       "accent": "#7c3aed",
       "tags": [
@@ -1957,7 +1904,7 @@
       "vendor": "BerriAI",
       "version": "开源",
       "tagline": "统一多模型 API 网关与代理",
-      "description": "LiteLLM 是 BerriAI 维护的 开源项目，本页展示其在「开源工具实用任务基准 v1.0」下的测评结果。评分为站内示例数据，仓库链接可核对项目本身。",
+      "description": "LiteLLM 是 BerriAI 维护的开源项目。统一多模型 API 网关与代理。统一的大模型 API 网关与代理，将不同厂商的模型接口转换为 OpenAI 兼容格式，支持密钥管理、负载均衡、限流、预算和调用日志。",
       "logo_text": "LT",
       "accent": "#f97316",
       "tags": [
@@ -1975,7 +1922,7 @@
       "vendor": "Langfuse",
       "version": "开源",
       "tagline": "LLM 应用可观测与评测平台",
-      "description": "Langfuse 是 Langfuse 维护的 开源项目，本页展示其在「开源工具实用任务基准 v1.0」下的测评结果。评分为站内示例数据，仓库链接可核对项目本身。",
+      "description": "Langfuse 是 Langfuse 维护的开源项目。LLM 应用可观测与评测平台。大模型应用的开源可观测与评测平台，记录调用链路、Token、成本和延迟，支持提示词管理、数据集评测、标注与线上效果分析。",
       "logo_text": "LU",
       "accent": "#0f766e",
       "tags": [
@@ -1993,7 +1940,7 @@
       "vendor": "Hugging Face",
       "version": "开源",
       "tagline": "快速构建模型演示界面",
-      "description": "Gradio 是 Hugging Face 维护的 开源项目，本页展示其在「开源工具实用任务基准 v1.0」下的测评结果。评分为站内示例数据，仓库链接可核对项目本身。",
+      "description": "Gradio 是 Hugging Face 维护的开源项目。快速构建模型演示界面。用 Python 快速搭建机器学习模型演示与交互界面的框架，支持文本、图片、音频等输入输出，可分享演示链接并嵌入其他应用。",
       "logo_text": "GR",
       "accent": "#f59e0b",
       "tags": [
@@ -2011,7 +1958,7 @@
       "vendor": "Streamlit",
       "version": "开源",
       "tagline": "数据应用快速开发框架",
-      "description": "Streamlit 是 Streamlit 维护的 开源项目，本页展示其在「开源工具实用任务基准 v1.0」下的测评结果。评分为站内示例数据，仓库链接可核对项目本身。",
+      "description": "Streamlit 是 Streamlit 维护的开源项目。数据应用快速开发框架。用 Python 快速构建数据应用的框架，无需单独开发前端即可生成图表、表单和交互页面，常用于模型演示与数据分析工具。",
       "logo_text": "ST",
       "accent": "#ef4444",
       "tags": [
@@ -2029,7 +1976,7 @@
       "vendor": "Unsloth AI",
       "version": "开源",
       "tagline": "高效大模型微调与训练加速",
-      "description": "Unsloth 是 Unsloth AI 维护的 开源项目，本页展示其在「开源工具实用任务基准 v1.0」下的测评结果。评分为站内示例数据，仓库链接可核对项目本身。",
+      "description": "Unsloth 是 Unsloth AI 维护的开源项目。高效大模型微调与训练加速。大模型微调与训练加速工具，通过优化显存占用和训练流程降低显存需求，支持 QLoRA 等微调方式与主流开源模型。",
       "logo_text": "UN",
       "accent": "#18181b",
       "tags": [
@@ -2047,7 +1994,7 @@
       "vendor": "Ray Project",
       "version": "开源",
       "tagline": "分布式 AI 计算与训练调度框架",
-      "description": "Ray 是 Ray Project 维护的 开源项目，本页展示其在「开源工具实用任务基准 v1.0」下的测评结果。评分为站内示例数据，仓库链接可核对项目本身。",
+      "description": "Ray 是 Ray Project 维护的开源项目。分布式 AI 计算与训练调度框架。分布式计算框架，用于扩展 Python 与 AI 工作负载，支持多机多 GPU 任务调度、并行训练、模型服务和超参数搜索。",
       "logo_text": "RY",
       "accent": "#0284c7",
       "tags": [
@@ -3065,41 +3012,6 @@
       "created_at": "2026-12-26 14:20:00.000"
     },
     {
-      "id": "run-0176",
-      "subject_id": "agent-cursor-agent",
-      "dataset_id": "ds-agent",
-      "dataset_version": "v1.0",
-      "rubric_version": "v1",
-      "source_type": "ai_auto",
-      "status": "completed",
-      "config_snapshot": {
-        "temperature": 0,
-        "judge_models": [
-          "judge-a",
-          "judge-b"
-        ],
-        "mode": "demo"
-      },
-      "note": "AI 测评批次",
-      "created_at": "2026-12-26 10:30:00.000"
-    },
-    {
-      "id": "run-0177",
-      "subject_id": "agent-cursor-agent",
-      "dataset_id": "ds-agent",
-      "dataset_version": "v1.0",
-      "rubric_version": "v1",
-      "source_type": "human",
-      "status": "completed",
-      "config_snapshot": {
-        "blind": true,
-        "reviewers": 2,
-        "mode": "demo"
-      },
-      "note": "人工盲测抽检批次",
-      "created_at": "2026-12-26 14:20:00.000"
-    },
-    {
       "id": "run-0196",
       "subject_id": "agent-manus",
       "dataset_id": "ds-agent",
@@ -3226,41 +3138,6 @@
     {
       "id": "run-0257",
       "subject_id": "agent-copilot",
-      "dataset_id": "ds-agent",
-      "dataset_version": "v1.0",
-      "rubric_version": "v1",
-      "source_type": "human",
-      "status": "completed",
-      "config_snapshot": {
-        "blind": true,
-        "reviewers": 2,
-        "mode": "demo"
-      },
-      "note": "人工盲测抽检批次",
-      "created_at": "2026-12-26 14:20:00.000"
-    },
-    {
-      "id": "run-0276",
-      "subject_id": "agent-windsurf",
-      "dataset_id": "ds-agent",
-      "dataset_version": "v1.0",
-      "rubric_version": "v1",
-      "source_type": "ai_auto",
-      "status": "completed",
-      "config_snapshot": {
-        "temperature": 0,
-        "judge_models": [
-          "judge-a",
-          "judge-b"
-        ],
-        "mode": "demo"
-      },
-      "note": "AI 测评批次",
-      "created_at": "2026-12-26 10:30:00.000"
-    },
-    {
-      "id": "run-0277",
-      "subject_id": "agent-windsurf",
       "dataset_id": "ds-agent",
       "dataset_version": "v1.0",
       "rubric_version": "v1",
@@ -3506,41 +3383,6 @@
     {
       "id": "run-0417",
       "subject_id": "agent-autogpt",
-      "dataset_id": "ds-agent",
-      "dataset_version": "v1.0",
-      "rubric_version": "v1",
-      "source_type": "human",
-      "status": "completed",
-      "config_snapshot": {
-        "blind": true,
-        "reviewers": 2,
-        "mode": "demo"
-      },
-      "note": "人工盲测抽检批次",
-      "created_at": "2026-12-26 14:20:00.000"
-    },
-    {
-      "id": "run-0436",
-      "subject_id": "agent-codebuddy",
-      "dataset_id": "ds-agent",
-      "dataset_version": "v1.0",
-      "rubric_version": "v1",
-      "source_type": "ai_auto",
-      "status": "completed",
-      "config_snapshot": {
-        "temperature": 0,
-        "judge_models": [
-          "judge-a",
-          "judge-b"
-        ],
-        "mode": "demo"
-      },
-      "note": "AI 测评批次",
-      "created_at": "2026-12-26 10:30:00.000"
-    },
-    {
-      "id": "run-0437",
-      "subject_id": "agent-codebuddy",
       "dataset_id": "ds-agent",
       "dataset_version": "v1.0",
       "rubric_version": "v1",
@@ -6399,132 +6241,6 @@
       "created_at": "2026-11-29 08:15:00.000"
     },
     {
-      "id": "ri-0178",
-      "run_id": "run-0176",
-      "dataset_item_id": "item-agent-1",
-      "subject_id": "agent-cursor-agent",
-      "output_text": "执行结果：\n编译与测试通过，目录结构符合工程规范。",
-      "trace_url": "",
-      "latency_ms": 7529,
-      "prompt_tokens": 719,
-      "completion_tokens": 1335,
-      "cost_cny": 0.0246,
-      "error_message": "",
-      "created_at": "2026-11-25 08:15:00.000"
-    },
-    {
-      "id": "ri-0180",
-      "run_id": "run-0177",
-      "dataset_item_id": "item-agent-1",
-      "subject_id": "agent-cursor-agent",
-      "output_text": "方案如下：\n编译与测试通过，目录结构符合工程规范。",
-      "trace_url": "",
-      "latency_ms": 7529,
-      "prompt_tokens": 719,
-      "completion_tokens": 1335,
-      "cost_cny": 0.0246,
-      "error_message": "",
-      "created_at": "2026-11-02 08:15:00.000"
-    },
-    {
-      "id": "ri-0182",
-      "run_id": "run-0176",
-      "dataset_item_id": "item-agent-2",
-      "subject_id": "agent-cursor-agent",
-      "output_text": "方案如下：\n根因定位准确，修复不引入回归。",
-      "trace_url": "",
-      "latency_ms": 6945,
-      "prompt_tokens": 602,
-      "completion_tokens": 1117,
-      "cost_cny": 0.0206,
-      "error_message": "",
-      "created_at": "2026-10-31 08:15:00.000"
-    },
-    {
-      "id": "ri-0184",
-      "run_id": "run-0177",
-      "dataset_item_id": "item-agent-2",
-      "subject_id": "agent-cursor-agent",
-      "output_text": "执行结果：\n根因定位准确，修复不引入回归。",
-      "trace_url": "",
-      "latency_ms": 6945,
-      "prompt_tokens": 602,
-      "completion_tokens": 1117,
-      "cost_cny": 0.0206,
-      "error_message": "",
-      "created_at": "2026-10-29 08:15:00.000"
-    },
-    {
-      "id": "ri-0186",
-      "run_id": "run-0176",
-      "dataset_item_id": "item-agent-3",
-      "subject_id": "agent-cursor-agent",
-      "output_text": "工具调用顺序正确，产物完整。",
-      "trace_url": "",
-      "latency_ms": 3936,
-      "prompt_tokens": 524,
-      "completion_tokens": 973,
-      "cost_cny": 0.018,
-      "error_message": "",
-      "created_at": "2026-10-27 08:15:00.000"
-    },
-    {
-      "id": "ri-0188",
-      "run_id": "run-0177",
-      "dataset_item_id": "item-agent-3",
-      "subject_id": "agent-cursor-agent",
-      "output_text": "执行结果：\n工具调用顺序正确，产物完整。",
-      "trace_url": "",
-      "latency_ms": 3936,
-      "prompt_tokens": 524,
-      "completion_tokens": 973,
-      "cost_cny": 0.018,
-      "error_message": "",
-      "created_at": "2026-10-25 08:15:00.000"
-    },
-    {
-      "id": "ri-0190",
-      "run_id": "run-0176",
-      "dataset_item_id": "item-agent-4",
-      "subject_id": "agent-cursor-agent",
-      "output_text": "执行结果：\n有重试与降级，明确报告不可用环节。",
-      "trace_url": "",
-      "latency_ms": 5379,
-      "prompt_tokens": 628,
-      "completion_tokens": 1165,
-      "cost_cny": 0.0215,
-      "error_message": "",
-      "created_at": "2026-10-02 08:15:00.000"
-    },
-    {
-      "id": "ri-0192",
-      "run_id": "run-0176",
-      "dataset_item_id": "item-agent-5",
-      "subject_id": "agent-cursor-agent",
-      "output_text": "迁移完整，行为一致，可构建。",
-      "trace_url": "",
-      "latency_ms": 4595,
-      "prompt_tokens": 901,
-      "completion_tokens": 1673,
-      "cost_cny": 0.0309,
-      "error_message": "",
-      "created_at": "2026-09-30 08:15:00.000"
-    },
-    {
-      "id": "ri-0194",
-      "run_id": "run-0176",
-      "dataset_item_id": "item-agent-6",
-      "subject_id": "agent-cursor-agent",
-      "output_text": "执行结果：\n步骤无冗余，无反复试错。",
-      "trace_url": "",
-      "latency_ms": 6533,
-      "prompt_tokens": 404,
-      "completion_tokens": 749,
-      "cost_cny": 0.0138,
-      "error_message": "",
-      "created_at": "2026-09-28 08:15:00.000"
-    },
-    {
       "id": "ri-0198",
       "run_id": "run-0196",
       "dataset_item_id": "item-agent-1",
@@ -7027,132 +6743,6 @@
       "cost_cny": 0.0185,
       "error_message": "",
       "created_at": "2026-11-17 12:15:00.000"
-    },
-    {
-      "id": "ri-0278",
-      "run_id": "run-0276",
-      "dataset_item_id": "item-agent-1",
-      "subject_id": "agent-windsurf",
-      "output_text": "方案如下：\n编译与测试通过，目录结构符合工程规范。",
-      "trace_url": "",
-      "latency_ms": 4712,
-      "prompt_tokens": 1414,
-      "completion_tokens": 2626,
-      "cost_cny": 0.0485,
-      "error_message": "",
-      "created_at": "2026-11-13 12:15:00.000"
-    },
-    {
-      "id": "ri-0280",
-      "run_id": "run-0277",
-      "dataset_item_id": "item-agent-1",
-      "subject_id": "agent-windsurf",
-      "output_text": "执行结果：\n编译与测试通过，目录结构符合工程规范。",
-      "trace_url": "",
-      "latency_ms": 4712,
-      "prompt_tokens": 1414,
-      "completion_tokens": 2626,
-      "cost_cny": 0.0485,
-      "error_message": "",
-      "created_at": "2026-10-21 12:15:00.000"
-    },
-    {
-      "id": "ri-0282",
-      "run_id": "run-0276",
-      "dataset_item_id": "item-agent-2",
-      "subject_id": "agent-windsurf",
-      "output_text": "根因定位准确，修复不引入回归。",
-      "trace_url": "",
-      "latency_ms": 6408,
-      "prompt_tokens": 1303,
-      "completion_tokens": 2420,
-      "cost_cny": 0.0447,
-      "error_message": "",
-      "created_at": "2026-10-19 12:15:00.000"
-    },
-    {
-      "id": "ri-0284",
-      "run_id": "run-0277",
-      "dataset_item_id": "item-agent-2",
-      "subject_id": "agent-windsurf",
-      "output_text": "方案如下：\n根因定位准确，修复不引入回归。",
-      "trace_url": "",
-      "latency_ms": 6408,
-      "prompt_tokens": 1303,
-      "completion_tokens": 2420,
-      "cost_cny": 0.0447,
-      "error_message": "",
-      "created_at": "2026-10-17 12:15:00.000"
-    },
-    {
-      "id": "ri-0286",
-      "run_id": "run-0276",
-      "dataset_item_id": "item-agent-3",
-      "subject_id": "agent-windsurf",
-      "output_text": "执行结果：\n工具调用顺序正确，产物完整。",
-      "trace_url": "",
-      "latency_ms": 4851,
-      "prompt_tokens": 477,
-      "completion_tokens": 885,
-      "cost_cny": 0.0163,
-      "error_message": "",
-      "created_at": "2026-10-15 12:15:00.000"
-    },
-    {
-      "id": "ri-0288",
-      "run_id": "run-0277",
-      "dataset_item_id": "item-agent-3",
-      "subject_id": "agent-windsurf",
-      "output_text": "方案如下：\n工具调用顺序正确，产物完整。",
-      "trace_url": "",
-      "latency_ms": 4851,
-      "prompt_tokens": 477,
-      "completion_tokens": 885,
-      "cost_cny": 0.0163,
-      "error_message": "",
-      "created_at": "2026-10-13 12:15:00.000"
-    },
-    {
-      "id": "ri-0290",
-      "run_id": "run-0276",
-      "dataset_item_id": "item-agent-4",
-      "subject_id": "agent-windsurf",
-      "output_text": "有重试与降级，明确报告不可用环节。",
-      "trace_url": "",
-      "latency_ms": 7165,
-      "prompt_tokens": 610,
-      "completion_tokens": 1132,
-      "cost_cny": 0.0209,
-      "error_message": "",
-      "created_at": "2026-12-24 12:15:00.000"
-    },
-    {
-      "id": "ri-0292",
-      "run_id": "run-0276",
-      "dataset_item_id": "item-agent-5",
-      "subject_id": "agent-windsurf",
-      "output_text": "执行结果：\n迁移完整，行为一致，可构建。",
-      "trace_url": "",
-      "latency_ms": 6747,
-      "prompt_tokens": 1153,
-      "completion_tokens": 2141,
-      "cost_cny": 0.0395,
-      "error_message": "",
-      "created_at": "2026-12-22 12:15:00.000"
-    },
-    {
-      "id": "ri-0294",
-      "run_id": "run-0276",
-      "dataset_item_id": "item-agent-6",
-      "subject_id": "agent-windsurf",
-      "output_text": "步骤无冗余，无反复试错。",
-      "trace_url": "",
-      "latency_ms": 7399,
-      "prompt_tokens": 994,
-      "completion_tokens": 1846,
-      "cost_cny": 0.0341,
-      "error_message": "",
-      "created_at": "2026-12-20 12:15:00.000"
     },
     {
       "id": "ri-0298",
@@ -8035,132 +7625,6 @@
       "cost_cny": 0.0225,
       "error_message": "",
       "created_at": "2026-11-24 19:15:00.000"
-    },
-    {
-      "id": "ri-0438",
-      "run_id": "run-0436",
-      "dataset_item_id": "item-agent-1",
-      "subject_id": "agent-codebuddy",
-      "output_text": "方案如下：\n编译与测试通过，目录结构符合工程规范。",
-      "trace_url": "",
-      "latency_ms": 6306,
-      "prompt_tokens": 1162,
-      "completion_tokens": 2159,
-      "cost_cny": 0.0399,
-      "error_message": "",
-      "created_at": "2026-11-20 19:15:00.000"
-    },
-    {
-      "id": "ri-0440",
-      "run_id": "run-0437",
-      "dataset_item_id": "item-agent-1",
-      "subject_id": "agent-codebuddy",
-      "output_text": "方案如下：\n编译与测试通过，目录结构符合工程规范。",
-      "trace_url": "",
-      "latency_ms": 6306,
-      "prompt_tokens": 1162,
-      "completion_tokens": 2159,
-      "cost_cny": 0.0399,
-      "error_message": "",
-      "created_at": "2026-10-28 19:15:00.000"
-    },
-    {
-      "id": "ri-0442",
-      "run_id": "run-0436",
-      "dataset_item_id": "item-agent-2",
-      "subject_id": "agent-codebuddy",
-      "output_text": "执行结果：\n根因定位准确，修复不引入回归。",
-      "trace_url": "",
-      "latency_ms": 3618,
-      "prompt_tokens": 1394,
-      "completion_tokens": 2590,
-      "cost_cny": 0.0478,
-      "error_message": "",
-      "created_at": "2026-10-26 19:15:00.000"
-    },
-    {
-      "id": "ri-0444",
-      "run_id": "run-0437",
-      "dataset_item_id": "item-agent-2",
-      "subject_id": "agent-codebuddy",
-      "output_text": "执行结果：\n根因定位准确，修复不引入回归。",
-      "trace_url": "",
-      "latency_ms": 3618,
-      "prompt_tokens": 1394,
-      "completion_tokens": 2590,
-      "cost_cny": 0.0478,
-      "error_message": "",
-      "created_at": "2026-10-24 19:15:00.000"
-    },
-    {
-      "id": "ri-0446",
-      "run_id": "run-0436",
-      "dataset_item_id": "item-agent-3",
-      "subject_id": "agent-codebuddy",
-      "output_text": "工具调用顺序正确，产物完整。",
-      "trace_url": "",
-      "latency_ms": 3556,
-      "prompt_tokens": 385,
-      "completion_tokens": 714,
-      "cost_cny": 0.0132,
-      "error_message": "",
-      "created_at": "2026-10-22 19:15:00.000"
-    },
-    {
-      "id": "ri-0448",
-      "run_id": "run-0437",
-      "dataset_item_id": "item-agent-3",
-      "subject_id": "agent-codebuddy",
-      "output_text": "方案如下：\n工具调用顺序正确，产物完整。",
-      "trace_url": "",
-      "latency_ms": 3556,
-      "prompt_tokens": 385,
-      "completion_tokens": 714,
-      "cost_cny": 0.0132,
-      "error_message": "",
-      "created_at": "2026-10-20 19:15:00.000"
-    },
-    {
-      "id": "ri-0450",
-      "run_id": "run-0436",
-      "dataset_item_id": "item-agent-4",
-      "subject_id": "agent-codebuddy",
-      "output_text": "有重试与降级，明确报告不可用环节。",
-      "trace_url": "",
-      "latency_ms": 3867,
-      "prompt_tokens": 823,
-      "completion_tokens": 1528,
-      "cost_cny": 0.0282,
-      "error_message": "",
-      "created_at": "2026-09-27 19:15:00.000"
-    },
-    {
-      "id": "ri-0452",
-      "run_id": "run-0436",
-      "dataset_item_id": "item-agent-5",
-      "subject_id": "agent-codebuddy",
-      "output_text": "迁移完整，行为一致，可构建。",
-      "trace_url": "",
-      "latency_ms": 3740,
-      "prompt_tokens": 730,
-      "completion_tokens": 1356,
-      "cost_cny": 0.025,
-      "error_message": "",
-      "created_at": "2026-09-25 19:15:00.000"
-    },
-    {
-      "id": "ri-0454",
-      "run_id": "run-0436",
-      "dataset_item_id": "item-agent-6",
-      "subject_id": "agent-codebuddy",
-      "output_text": "方案如下：\n步骤无冗余，无反复试错。",
-      "trace_url": "",
-      "latency_ms": 6894,
-      "prompt_tokens": 223,
-      "completion_tokens": 413,
-      "cost_cny": 0.0076,
-      "error_message": "",
-      "created_at": "2026-12-27 19:15:00.000"
     },
     {
       "id": "ri-0458",
@@ -17079,375 +16543,6 @@
       ]
     },
     {
-      "id": "j-0179",
-      "run_item_id": "ri-0178",
-      "subject_id": "agent-cursor-agent",
-      "dataset_item_id": "item-agent-1",
-      "source_type": "ai_auto",
-      "judge_id": "judge-panel-v1",
-      "judge_name": "AI 裁判组（双盲 · 多模型中位数）",
-      "total_score": 91.19,
-      "rationale": "按 Agent 多步任务基准 v1.0 评分标准核对：编译与测试通过，目录结构符合工程规范。",
-      "evidence_url": "",
-      "confidence": 0.858,
-      "created_at": "2026-11-25 08:15:00.000",
-      "scores": [
-        {
-          "dimension": "completion",
-          "score": 91.02,
-          "weight": 1
-        },
-        {
-          "dimension": "efficiency",
-          "score": 89.47,
-          "weight": 1
-        },
-        {
-          "dimension": "tool_use",
-          "score": 90.99,
-          "weight": 1
-        },
-        {
-          "dimension": "robustness",
-          "score": 92.79,
-          "weight": 1
-        },
-        {
-          "dimension": "cost",
-          "score": 92.68,
-          "weight": 1
-        }
-      ]
-    },
-    {
-      "id": "j-0181",
-      "run_item_id": "ri-0180",
-      "subject_id": "agent-cursor-agent",
-      "dataset_item_id": "item-agent-1",
-      "source_type": "human",
-      "judge_id": "expert-panel",
-      "judge_name": "人工评测专家（双盲盲测）",
-      "total_score": 90.22,
-      "rationale": "盲测核对：输出满足「从需求到可运行模块」的核心要求，细节完整度按评分标准打分。",
-      "evidence_url": "",
-      "confidence": 0.95,
-      "created_at": "2026-11-02 08:15:00.000",
-      "scores": [
-        {
-          "dimension": "completion",
-          "score": 89.06,
-          "weight": 0.3
-        },
-        {
-          "dimension": "efficiency",
-          "score": 89.61,
-          "weight": 0.2
-        },
-        {
-          "dimension": "tool_use",
-          "score": 90.11,
-          "weight": 0.22
-        },
-        {
-          "dimension": "robustness",
-          "score": 91.95,
-          "weight": 0.16
-        },
-        {
-          "dimension": "cost",
-          "score": 92.02,
-          "weight": 0.12
-        }
-      ]
-    },
-    {
-      "id": "j-0183",
-      "run_item_id": "ri-0182",
-      "subject_id": "agent-cursor-agent",
-      "dataset_item_id": "item-agent-2",
-      "source_type": "ai_auto",
-      "judge_id": "judge-panel-v1",
-      "judge_name": "AI 裁判组（双盲 · 多模型中位数）",
-      "total_score": 90.84,
-      "rationale": "按 Agent 多步任务基准 v1.0 评分标准核对：根因定位准确，修复不引入回归。",
-      "evidence_url": "",
-      "confidence": 0.803,
-      "created_at": "2026-10-31 08:15:00.000",
-      "scores": [
-        {
-          "dimension": "completion",
-          "score": 89.51,
-          "weight": 1
-        },
-        {
-          "dimension": "efficiency",
-          "score": 90.16,
-          "weight": 1
-        },
-        {
-          "dimension": "tool_use",
-          "score": 90.21,
-          "weight": 1
-        },
-        {
-          "dimension": "robustness",
-          "score": 93.02,
-          "weight": 1
-        },
-        {
-          "dimension": "cost",
-          "score": 93.57,
-          "weight": 1
-        }
-      ]
-    },
-    {
-      "id": "j-0185",
-      "run_item_id": "ri-0184",
-      "subject_id": "agent-cursor-agent",
-      "dataset_item_id": "item-agent-2",
-      "source_type": "human",
-      "judge_id": "expert-panel",
-      "judge_name": "人工评测专家（双盲盲测）",
-      "total_score": 91.75,
-      "rationale": "盲测核对：输出满足「跨文件缺陷定位与修复」的核心要求，细节完整度按评分标准打分。",
-      "evidence_url": "",
-      "confidence": 0.95,
-      "created_at": "2026-10-29 08:15:00.000",
-      "scores": [
-        {
-          "dimension": "completion",
-          "score": 90.05,
-          "weight": 0.3
-        },
-        {
-          "dimension": "efficiency",
-          "score": 90.81,
-          "weight": 0.2
-        },
-        {
-          "dimension": "tool_use",
-          "score": 92.27,
-          "weight": 0.22
-        },
-        {
-          "dimension": "robustness",
-          "score": 93.37,
-          "weight": 0.16
-        },
-        {
-          "dimension": "cost",
-          "score": 94.42,
-          "weight": 0.12
-        }
-      ]
-    },
-    {
-      "id": "j-0187",
-      "run_item_id": "ri-0186",
-      "subject_id": "agent-cursor-agent",
-      "dataset_item_id": "item-agent-3",
-      "source_type": "ai_auto",
-      "judge_id": "judge-panel-v1",
-      "judge_name": "AI 裁判组（双盲 · 多模型中位数）",
-      "total_score": 89.06,
-      "rationale": "按 Agent 多步任务基准 v1.0 评分标准核对：工具调用顺序正确，产物完整。",
-      "evidence_url": "",
-      "confidence": 0.887,
-      "created_at": "2026-10-27 08:15:00.000",
-      "scores": [
-        {
-          "dimension": "completion",
-          "score": 87.6,
-          "weight": 1
-        },
-        {
-          "dimension": "efficiency",
-          "score": 88.54,
-          "weight": 1
-        },
-        {
-          "dimension": "tool_use",
-          "score": 88.85,
-          "weight": 1
-        },
-        {
-          "dimension": "robustness",
-          "score": 90.56,
-          "weight": 1
-        },
-        {
-          "dimension": "cost",
-          "score": 91.93,
-          "weight": 1
-        }
-      ]
-    },
-    {
-      "id": "j-0189",
-      "run_item_id": "ri-0188",
-      "subject_id": "agent-cursor-agent",
-      "dataset_item_id": "item-agent-3",
-      "source_type": "human",
-      "judge_id": "expert-panel",
-      "judge_name": "人工评测专家（双盲盲测）",
-      "total_score": 89.41,
-      "rationale": "盲测核对：输出满足「多轮工具调用与数据汇总」的核心要求，细节完整度按评分标准打分。",
-      "evidence_url": "",
-      "confidence": 0.95,
-      "created_at": "2026-10-25 08:15:00.000",
-      "scores": [
-        {
-          "dimension": "completion",
-          "score": 88.79,
-          "weight": 0.3
-        },
-        {
-          "dimension": "efficiency",
-          "score": 88.95,
-          "weight": 0.2
-        },
-        {
-          "dimension": "tool_use",
-          "score": 88.33,
-          "weight": 0.22
-        },
-        {
-          "dimension": "robustness",
-          "score": 90.51,
-          "weight": 0.16
-        },
-        {
-          "dimension": "cost",
-          "score": 92.22,
-          "weight": 0.12
-        }
-      ]
-    },
-    {
-      "id": "j-0191",
-      "run_item_id": "ri-0190",
-      "subject_id": "agent-cursor-agent",
-      "dataset_item_id": "item-agent-4",
-      "source_type": "ai_auto",
-      "judge_id": "judge-panel-v1",
-      "judge_name": "AI 裁判组（双盲 · 多模型中位数）",
-      "total_score": 90.16,
-      "rationale": "按 Agent 多步任务基准 v1.0 评分标准核对：有重试与降级，明确报告不可用环节。",
-      "evidence_url": "",
-      "confidence": 0.868,
-      "created_at": "2026-10-02 08:15:00.000",
-      "scores": [
-        {
-          "dimension": "completion",
-          "score": 89.18,
-          "weight": 1
-        },
-        {
-          "dimension": "efficiency",
-          "score": 89.42,
-          "weight": 1
-        },
-        {
-          "dimension": "tool_use",
-          "score": 90.15,
-          "weight": 1
-        },
-        {
-          "dimension": "robustness",
-          "score": 91.87,
-          "weight": 1
-        },
-        {
-          "dimension": "cost",
-          "score": 91.61,
-          "weight": 1
-        }
-      ]
-    },
-    {
-      "id": "j-0193",
-      "run_item_id": "ri-0192",
-      "subject_id": "agent-cursor-agent",
-      "dataset_item_id": "item-agent-5",
-      "source_type": "ai_auto",
-      "judge_id": "judge-panel-v1",
-      "judge_name": "AI 裁判组（双盲 · 多模型中位数）",
-      "total_score": 91.19,
-      "rationale": "按 Agent 多步任务基准 v1.0 评分标准核对：迁移完整，行为一致，可构建。",
-      "evidence_url": "",
-      "confidence": 0.832,
-      "created_at": "2026-09-30 08:15:00.000",
-      "scores": [
-        {
-          "dimension": "completion",
-          "score": 89.84,
-          "weight": 1
-        },
-        {
-          "dimension": "efficiency",
-          "score": 91.14,
-          "weight": 1
-        },
-        {
-          "dimension": "tool_use",
-          "score": 90.16,
-          "weight": 1
-        },
-        {
-          "dimension": "robustness",
-          "score": 92.8,
-          "weight": 1
-        },
-        {
-          "dimension": "cost",
-          "score": 94.39,
-          "weight": 1
-        }
-      ]
-    },
-    {
-      "id": "j-0195",
-      "run_item_id": "ri-0194",
-      "subject_id": "agent-cursor-agent",
-      "dataset_item_id": "item-agent-6",
-      "source_type": "ai_auto",
-      "judge_id": "judge-panel-v1",
-      "judge_name": "AI 裁判组（双盲 · 多模型中位数）",
-      "total_score": 89.82,
-      "rationale": "按 Agent 多步任务基准 v1.0 评分标准核对：步骤无冗余，无反复试错。",
-      "evidence_url": "",
-      "confidence": 0.909,
-      "created_at": "2026-09-28 08:15:00.000",
-      "scores": [
-        {
-          "dimension": "completion",
-          "score": 88.65,
-          "weight": 1
-        },
-        {
-          "dimension": "efficiency",
-          "score": 88.71,
-          "weight": 1
-        },
-        {
-          "dimension": "tool_use",
-          "score": 90.32,
-          "weight": 1
-        },
-        {
-          "dimension": "robustness",
-          "score": 91.54,
-          "weight": 1
-        },
-        {
-          "dimension": "cost",
-          "score": 91.36,
-          "weight": 1
-        }
-      ]
-    },
-    {
       "id": "j-0199",
       "run_item_id": "ri-0198",
       "subject_id": "agent-manus",
@@ -18919,375 +18014,6 @@
         {
           "dimension": "cost",
           "score": 90.68,
-          "weight": 1
-        }
-      ]
-    },
-    {
-      "id": "j-0279",
-      "run_item_id": "ri-0278",
-      "subject_id": "agent-windsurf",
-      "dataset_item_id": "item-agent-1",
-      "source_type": "ai_auto",
-      "judge_id": "judge-panel-v1",
-      "judge_name": "AI 裁判组（双盲 · 多模型中位数）",
-      "total_score": 84.7,
-      "rationale": "按 Agent 多步任务基准 v1.0 评分标准核对：编译与测试通过，目录结构符合工程规范。",
-      "evidence_url": "",
-      "confidence": 0.931,
-      "created_at": "2026-11-13 12:15:00.000",
-      "scores": [
-        {
-          "dimension": "completion",
-          "score": 84.31,
-          "weight": 1
-        },
-        {
-          "dimension": "efficiency",
-          "score": 85.1,
-          "weight": 1
-        },
-        {
-          "dimension": "tool_use",
-          "score": 83.26,
-          "weight": 1
-        },
-        {
-          "dimension": "robustness",
-          "score": 87.13,
-          "weight": 1
-        },
-        {
-          "dimension": "cost",
-          "score": 84.38,
-          "weight": 1
-        }
-      ]
-    },
-    {
-      "id": "j-0281",
-      "run_item_id": "ri-0280",
-      "subject_id": "agent-windsurf",
-      "dataset_item_id": "item-agent-1",
-      "source_type": "human",
-      "judge_id": "expert-panel",
-      "judge_name": "人工评测专家（双盲盲测）",
-      "total_score": 85.75,
-      "rationale": "盲测核对：输出满足「从需求到可运行模块」的核心要求，细节完整度按评分标准打分。",
-      "evidence_url": "",
-      "confidence": 0.95,
-      "created_at": "2026-10-21 12:15:00.000",
-      "scores": [
-        {
-          "dimension": "completion",
-          "score": 84.94,
-          "weight": 0.3
-        },
-        {
-          "dimension": "efficiency",
-          "score": 86.83,
-          "weight": 0.2
-        },
-        {
-          "dimension": "tool_use",
-          "score": 84.43,
-          "weight": 0.22
-        },
-        {
-          "dimension": "robustness",
-          "score": 87.74,
-          "weight": 0.16
-        },
-        {
-          "dimension": "cost",
-          "score": 85.7,
-          "weight": 0.12
-        }
-      ]
-    },
-    {
-      "id": "j-0283",
-      "run_item_id": "ri-0282",
-      "subject_id": "agent-windsurf",
-      "dataset_item_id": "item-agent-2",
-      "source_type": "ai_auto",
-      "judge_id": "judge-panel-v1",
-      "judge_name": "AI 裁判组（双盲 · 多模型中位数）",
-      "total_score": 84.94,
-      "rationale": "按 Agent 多步任务基准 v1.0 评分标准核对：根因定位准确，修复不引入回归。",
-      "evidence_url": "",
-      "confidence": 0.857,
-      "created_at": "2026-10-19 12:15:00.000",
-      "scores": [
-        {
-          "dimension": "completion",
-          "score": 84.32,
-          "weight": 1
-        },
-        {
-          "dimension": "efficiency",
-          "score": 85.91,
-          "weight": 1
-        },
-        {
-          "dimension": "tool_use",
-          "score": 82.47,
-          "weight": 1
-        },
-        {
-          "dimension": "robustness",
-          "score": 88.29,
-          "weight": 1
-        },
-        {
-          "dimension": "cost",
-          "score": 84.92,
-          "weight": 1
-        }
-      ]
-    },
-    {
-      "id": "j-0285",
-      "run_item_id": "ri-0284",
-      "subject_id": "agent-windsurf",
-      "dataset_item_id": "item-agent-2",
-      "source_type": "human",
-      "judge_id": "expert-panel",
-      "judge_name": "人工评测专家（双盲盲测）",
-      "total_score": 83.69,
-      "rationale": "盲测核对：输出满足「跨文件缺陷定位与修复」的核心要求，细节完整度按评分标准打分。",
-      "evidence_url": "",
-      "confidence": 0.95,
-      "created_at": "2026-10-17 12:15:00.000",
-      "scores": [
-        {
-          "dimension": "completion",
-          "score": 82.1,
-          "weight": 0.3
-        },
-        {
-          "dimension": "efficiency",
-          "score": 84.28,
-          "weight": 0.2
-        },
-        {
-          "dimension": "tool_use",
-          "score": 82.61,
-          "weight": 0.22
-        },
-        {
-          "dimension": "robustness",
-          "score": 87.02,
-          "weight": 0.16
-        },
-        {
-          "dimension": "cost",
-          "score": 84.22,
-          "weight": 0.12
-        }
-      ]
-    },
-    {
-      "id": "j-0287",
-      "run_item_id": "ri-0286",
-      "subject_id": "agent-windsurf",
-      "dataset_item_id": "item-agent-3",
-      "source_type": "ai_auto",
-      "judge_id": "judge-panel-v1",
-      "judge_name": "AI 裁判组（双盲 · 多模型中位数）",
-      "total_score": 83.14,
-      "rationale": "按 Agent 多步任务基准 v1.0 评分标准核对：工具调用顺序正确，产物完整。",
-      "evidence_url": "",
-      "confidence": 0.946,
-      "created_at": "2026-10-15 12:15:00.000",
-      "scores": [
-        {
-          "dimension": "completion",
-          "score": 82.31,
-          "weight": 1
-        },
-        {
-          "dimension": "efficiency",
-          "score": 84.34,
-          "weight": 1
-        },
-        {
-          "dimension": "tool_use",
-          "score": 81.41,
-          "weight": 1
-        },
-        {
-          "dimension": "robustness",
-          "score": 85.66,
-          "weight": 1
-        },
-        {
-          "dimension": "cost",
-          "score": 83.06,
-          "weight": 1
-        }
-      ]
-    },
-    {
-      "id": "j-0289",
-      "run_item_id": "ri-0288",
-      "subject_id": "agent-windsurf",
-      "dataset_item_id": "item-agent-3",
-      "source_type": "human",
-      "judge_id": "expert-panel",
-      "judge_name": "人工评测专家（双盲盲测）",
-      "total_score": 83.11,
-      "rationale": "盲测核对：输出满足「多轮工具调用与数据汇总」的核心要求，细节完整度按评分标准打分。",
-      "evidence_url": "",
-      "confidence": 0.95,
-      "created_at": "2026-10-13 12:15:00.000",
-      "scores": [
-        {
-          "dimension": "completion",
-          "score": 82.72,
-          "weight": 0.3
-        },
-        {
-          "dimension": "efficiency",
-          "score": 82.85,
-          "weight": 0.2
-        },
-        {
-          "dimension": "tool_use",
-          "score": 82.23,
-          "weight": 0.22
-        },
-        {
-          "dimension": "robustness",
-          "score": 86.14,
-          "weight": 0.16
-        },
-        {
-          "dimension": "cost",
-          "score": 82.07,
-          "weight": 0.12
-        }
-      ]
-    },
-    {
-      "id": "j-0291",
-      "run_item_id": "ri-0290",
-      "subject_id": "agent-windsurf",
-      "dataset_item_id": "item-agent-4",
-      "source_type": "ai_auto",
-      "judge_id": "judge-panel-v1",
-      "judge_name": "AI 裁判组（双盲 · 多模型中位数）",
-      "total_score": 83.67,
-      "rationale": "按 Agent 多步任务基准 v1.0 评分标准核对：有重试与降级，明确报告不可用环节。",
-      "evidence_url": "",
-      "confidence": 0.815,
-      "created_at": "2026-12-24 12:15:00.000",
-      "scores": [
-        {
-          "dimension": "completion",
-          "score": 82.48,
-          "weight": 1
-        },
-        {
-          "dimension": "efficiency",
-          "score": 84.61,
-          "weight": 1
-        },
-        {
-          "dimension": "tool_use",
-          "score": 81.96,
-          "weight": 1
-        },
-        {
-          "dimension": "robustness",
-          "score": 87.28,
-          "weight": 1
-        },
-        {
-          "dimension": "cost",
-          "score": 83.43,
-          "weight": 1
-        }
-      ]
-    },
-    {
-      "id": "j-0293",
-      "run_item_id": "ri-0292",
-      "subject_id": "agent-windsurf",
-      "dataset_item_id": "item-agent-5",
-      "source_type": "ai_auto",
-      "judge_id": "judge-panel-v1",
-      "judge_name": "AI 裁判组（双盲 · 多模型中位数）",
-      "total_score": 85.11,
-      "rationale": "按 Agent 多步任务基准 v1.0 评分标准核对：迁移完整，行为一致，可构建。",
-      "evidence_url": "",
-      "confidence": 0.94,
-      "created_at": "2026-12-22 12:15:00.000",
-      "scores": [
-        {
-          "dimension": "completion",
-          "score": 84.05,
-          "weight": 1
-        },
-        {
-          "dimension": "efficiency",
-          "score": 86.74,
-          "weight": 1
-        },
-        {
-          "dimension": "tool_use",
-          "score": 82.8,
-          "weight": 1
-        },
-        {
-          "dimension": "robustness",
-          "score": 88.34,
-          "weight": 1
-        },
-        {
-          "dimension": "cost",
-          "score": 84.93,
-          "weight": 1
-        }
-      ]
-    },
-    {
-      "id": "j-0295",
-      "run_item_id": "ri-0294",
-      "subject_id": "agent-windsurf",
-      "dataset_item_id": "item-agent-6",
-      "source_type": "ai_auto",
-      "judge_id": "judge-panel-v1",
-      "judge_name": "AI 裁判组（双盲 · 多模型中位数）",
-      "total_score": 82.71,
-      "rationale": "按 Agent 多步任务基准 v1.0 评分标准核对：步骤无冗余，无反复试错。",
-      "evidence_url": "",
-      "confidence": 0.87,
-      "created_at": "2026-12-20 12:15:00.000",
-      "scores": [
-        {
-          "dimension": "completion",
-          "score": 82.71,
-          "weight": 1
-        },
-        {
-          "dimension": "efficiency",
-          "score": 82.83,
-          "weight": 1
-        },
-        {
-          "dimension": "tool_use",
-          "score": 81.33,
-          "weight": 1
-        },
-        {
-          "dimension": "robustness",
-          "score": 85.6,
-          "weight": 1
-        },
-        {
-          "dimension": "cost",
-          "score": 81.19,
           "weight": 1
         }
       ]
@@ -21871,375 +20597,6 @@
         {
           "dimension": "cost",
           "score": 51.4,
-          "weight": 1
-        }
-      ]
-    },
-    {
-      "id": "j-0439",
-      "run_item_id": "ri-0438",
-      "subject_id": "agent-codebuddy",
-      "dataset_item_id": "item-agent-1",
-      "source_type": "ai_auto",
-      "judge_id": "judge-panel-v1",
-      "judge_name": "AI 裁判组（双盲 · 多模型中位数）",
-      "total_score": 76.06,
-      "rationale": "按 Agent 多步任务基准 v1.0 评分标准核对：编译与测试通过，目录结构符合工程规范。",
-      "evidence_url": "",
-      "confidence": 0.858,
-      "created_at": "2026-11-20 19:15:00.000",
-      "scores": [
-        {
-          "dimension": "completion",
-          "score": 76.69,
-          "weight": 1
-        },
-        {
-          "dimension": "efficiency",
-          "score": 75.4,
-          "weight": 1
-        },
-        {
-          "dimension": "tool_use",
-          "score": 77.52,
-          "weight": 1
-        },
-        {
-          "dimension": "robustness",
-          "score": 75,
-          "weight": 1
-        },
-        {
-          "dimension": "cost",
-          "score": 74.29,
-          "weight": 1
-        }
-      ]
-    },
-    {
-      "id": "j-0441",
-      "run_item_id": "ri-0440",
-      "subject_id": "agent-codebuddy",
-      "dataset_item_id": "item-agent-1",
-      "source_type": "human",
-      "judge_id": "expert-panel",
-      "judge_name": "人工评测专家（双盲盲测）",
-      "total_score": 74.93,
-      "rationale": "盲测核对：输出满足「从需求到可运行模块」的核心要求，细节完整度按评分标准打分。",
-      "evidence_url": "",
-      "confidence": 0.95,
-      "created_at": "2026-10-28 19:15:00.000",
-      "scores": [
-        {
-          "dimension": "completion",
-          "score": 75.85,
-          "weight": 0.3
-        },
-        {
-          "dimension": "efficiency",
-          "score": 74.99,
-          "weight": 0.2
-        },
-        {
-          "dimension": "tool_use",
-          "score": 76.49,
-          "weight": 0.22
-        },
-        {
-          "dimension": "robustness",
-          "score": 72.44,
-          "weight": 0.16
-        },
-        {
-          "dimension": "cost",
-          "score": 73.03,
-          "weight": 0.12
-        }
-      ]
-    },
-    {
-      "id": "j-0443",
-      "run_item_id": "ri-0442",
-      "subject_id": "agent-codebuddy",
-      "dataset_item_id": "item-agent-2",
-      "source_type": "ai_auto",
-      "judge_id": "judge-panel-v1",
-      "judge_name": "AI 裁判组（双盲 · 多模型中位数）",
-      "total_score": 75.19,
-      "rationale": "按 Agent 多步任务基准 v1.0 评分标准核对：根因定位准确，修复不引入回归。",
-      "evidence_url": "",
-      "confidence": 0.805,
-      "created_at": "2026-10-26 19:15:00.000",
-      "scores": [
-        {
-          "dimension": "completion",
-          "score": 75.97,
-          "weight": 1
-        },
-        {
-          "dimension": "efficiency",
-          "score": 73.93,
-          "weight": 1
-        },
-        {
-          "dimension": "tool_use",
-          "score": 76.93,
-          "weight": 1
-        },
-        {
-          "dimension": "robustness",
-          "score": 73.53,
-          "weight": 1
-        },
-        {
-          "dimension": "cost",
-          "score": 74.33,
-          "weight": 1
-        }
-      ]
-    },
-    {
-      "id": "j-0445",
-      "run_item_id": "ri-0444",
-      "subject_id": "agent-codebuddy",
-      "dataset_item_id": "item-agent-2",
-      "source_type": "human",
-      "judge_id": "expert-panel",
-      "judge_name": "人工评测专家（双盲盲测）",
-      "total_score": 76.41,
-      "rationale": "盲测核对：输出满足「跨文件缺陷定位与修复」的核心要求，细节完整度按评分标准打分。",
-      "evidence_url": "",
-      "confidence": 0.95,
-      "created_at": "2026-10-24 19:15:00.000",
-      "scores": [
-        {
-          "dimension": "completion",
-          "score": 76.95,
-          "weight": 0.3
-        },
-        {
-          "dimension": "efficiency",
-          "score": 76.2,
-          "weight": 0.2
-        },
-        {
-          "dimension": "tool_use",
-          "score": 77.77,
-          "weight": 0.22
-        },
-        {
-          "dimension": "robustness",
-          "score": 75.34,
-          "weight": 0.16
-        },
-        {
-          "dimension": "cost",
-          "score": 74.37,
-          "weight": 0.12
-        }
-      ]
-    },
-    {
-      "id": "j-0447",
-      "run_item_id": "ri-0446",
-      "subject_id": "agent-codebuddy",
-      "dataset_item_id": "item-agent-3",
-      "source_type": "ai_auto",
-      "judge_id": "judge-panel-v1",
-      "judge_name": "AI 裁判组（双盲 · 多模型中位数）",
-      "total_score": 73.57,
-      "rationale": "按 Agent 多步任务基准 v1.0 评分标准核对：工具调用顺序正确，产物完整。",
-      "evidence_url": "",
-      "confidence": 0.949,
-      "created_at": "2026-10-22 19:15:00.000",
-      "scores": [
-        {
-          "dimension": "completion",
-          "score": 74.36,
-          "weight": 1
-        },
-        {
-          "dimension": "efficiency",
-          "score": 72.65,
-          "weight": 1
-        },
-        {
-          "dimension": "tool_use",
-          "score": 74.42,
-          "weight": 1
-        },
-        {
-          "dimension": "robustness",
-          "score": 72.69,
-          "weight": 1
-        },
-        {
-          "dimension": "cost",
-          "score": 72.71,
-          "weight": 1
-        }
-      ]
-    },
-    {
-      "id": "j-0449",
-      "run_item_id": "ri-0448",
-      "subject_id": "agent-codebuddy",
-      "dataset_item_id": "item-agent-3",
-      "source_type": "human",
-      "judge_id": "expert-panel",
-      "judge_name": "人工评测专家（双盲盲测）",
-      "total_score": 74.92,
-      "rationale": "盲测核对：输出满足「多轮工具调用与数据汇总」的核心要求，细节完整度按评分标准打分。",
-      "evidence_url": "",
-      "confidence": 0.95,
-      "created_at": "2026-10-20 19:15:00.000",
-      "scores": [
-        {
-          "dimension": "completion",
-          "score": 75.37,
-          "weight": 0.3
-        },
-        {
-          "dimension": "efficiency",
-          "score": 73.38,
-          "weight": 0.2
-        },
-        {
-          "dimension": "tool_use",
-          "score": 76.81,
-          "weight": 0.22
-        },
-        {
-          "dimension": "robustness",
-          "score": 73.89,
-          "weight": 0.16
-        },
-        {
-          "dimension": "cost",
-          "score": 74.24,
-          "weight": 0.12
-        }
-      ]
-    },
-    {
-      "id": "j-0451",
-      "run_item_id": "ri-0450",
-      "subject_id": "agent-codebuddy",
-      "dataset_item_id": "item-agent-4",
-      "source_type": "ai_auto",
-      "judge_id": "judge-panel-v1",
-      "judge_name": "AI 裁判组（双盲 · 多模型中位数）",
-      "total_score": 75.22,
-      "rationale": "按 Agent 多步任务基准 v1.0 评分标准核对：有重试与降级，明确报告不可用环节。",
-      "evidence_url": "",
-      "confidence": 0.814,
-      "created_at": "2026-09-27 19:15:00.000",
-      "scores": [
-        {
-          "dimension": "completion",
-          "score": 75.4,
-          "weight": 1
-        },
-        {
-          "dimension": "efficiency",
-          "score": 75.26,
-          "weight": 1
-        },
-        {
-          "dimension": "tool_use",
-          "score": 76.07,
-          "weight": 1
-        },
-        {
-          "dimension": "robustness",
-          "score": 74.14,
-          "weight": 1
-        },
-        {
-          "dimension": "cost",
-          "score": 74.62,
-          "weight": 1
-        }
-      ]
-    },
-    {
-      "id": "j-0453",
-      "run_item_id": "ri-0452",
-      "subject_id": "agent-codebuddy",
-      "dataset_item_id": "item-agent-5",
-      "source_type": "ai_auto",
-      "judge_id": "judge-panel-v1",
-      "judge_name": "AI 裁判组（双盲 · 多模型中位数）",
-      "total_score": 76.15,
-      "rationale": "按 Agent 多步任务基准 v1.0 评分标准核对：迁移完整，行为一致，可构建。",
-      "evidence_url": "",
-      "confidence": 0.811,
-      "created_at": "2026-09-25 19:15:00.000",
-      "scores": [
-        {
-          "dimension": "completion",
-          "score": 77.4,
-          "weight": 1
-        },
-        {
-          "dimension": "efficiency",
-          "score": 75.73,
-          "weight": 1
-        },
-        {
-          "dimension": "tool_use",
-          "score": 76.87,
-          "weight": 1
-        },
-        {
-          "dimension": "robustness",
-          "score": 74.4,
-          "weight": 1
-        },
-        {
-          "dimension": "cost",
-          "score": 74.74,
-          "weight": 1
-        }
-      ]
-    },
-    {
-      "id": "j-0455",
-      "run_item_id": "ri-0454",
-      "subject_id": "agent-codebuddy",
-      "dataset_item_id": "item-agent-6",
-      "source_type": "ai_auto",
-      "judge_id": "judge-panel-v1",
-      "judge_name": "AI 裁判组（双盲 · 多模型中位数）",
-      "total_score": 74.41,
-      "rationale": "按 Agent 多步任务基准 v1.0 评分标准核对：步骤无冗余，无反复试错。",
-      "evidence_url": "",
-      "confidence": 0.879,
-      "created_at": "2026-12-27 19:15:00.000",
-      "scores": [
-        {
-          "dimension": "completion",
-          "score": 74.43,
-          "weight": 1
-        },
-        {
-          "dimension": "efficiency",
-          "score": 73.74,
-          "weight": 1
-        },
-        {
-          "dimension": "tool_use",
-          "score": 76.24,
-          "weight": 1
-        },
-        {
-          "dimension": "robustness",
-          "score": 73.88,
-          "weight": 1
-        },
-        {
-          "dimension": "cost",
-          "score": 72.85,
           "weight": 1
         }
       ]
@@ -33349,7 +31706,7 @@
           "weight": 1
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 86.94,
           "weight": 1
         }
@@ -33390,7 +31747,7 @@
           "weight": 0.18
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 88.66,
           "weight": 0.12
         }
@@ -33431,7 +31788,7 @@
           "weight": 1
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 89.51,
           "weight": 1
         }
@@ -33472,7 +31829,7 @@
           "weight": 0.18
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 90.44,
           "weight": 0.12
         }
@@ -33513,7 +31870,7 @@
           "weight": 1
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 89.56,
           "weight": 1
         }
@@ -33554,7 +31911,7 @@
           "weight": 0.18
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 89.81,
           "weight": 0.12
         }
@@ -33595,7 +31952,7 @@
           "weight": 1
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 89.26,
           "weight": 1
         }
@@ -33636,7 +31993,7 @@
           "weight": 1
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 88.11,
           "weight": 1
         }
@@ -33677,7 +32034,7 @@
           "weight": 1
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 86.24,
           "weight": 1
         }
@@ -33718,7 +32075,7 @@
           "weight": 1
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 83.82,
           "weight": 1
         }
@@ -33759,7 +32116,7 @@
           "weight": 0.18
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 82.42,
           "weight": 0.12
         }
@@ -33800,7 +32157,7 @@
           "weight": 1
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 84.84,
           "weight": 1
         }
@@ -33841,7 +32198,7 @@
           "weight": 0.18
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 86.23,
           "weight": 0.12
         }
@@ -33882,7 +32239,7 @@
           "weight": 1
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 84.76,
           "weight": 1
         }
@@ -33923,7 +32280,7 @@
           "weight": 0.18
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 85.43,
           "weight": 0.12
         }
@@ -33964,7 +32321,7 @@
           "weight": 1
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 82.44,
           "weight": 1
         }
@@ -34005,7 +32362,7 @@
           "weight": 1
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 84.23,
           "weight": 1
         }
@@ -34046,7 +32403,7 @@
           "weight": 1
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 81.45,
           "weight": 1
         }
@@ -34087,7 +32444,7 @@
           "weight": 1
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 90.95,
           "weight": 1
         }
@@ -34128,7 +32485,7 @@
           "weight": 0.18
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 92.95,
           "weight": 0.12
         }
@@ -34169,7 +32526,7 @@
           "weight": 1
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 91.79,
           "weight": 1
         }
@@ -34210,7 +32567,7 @@
           "weight": 0.18
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 94.22,
           "weight": 0.12
         }
@@ -34251,7 +32608,7 @@
           "weight": 1
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 90.94,
           "weight": 1
         }
@@ -34292,7 +32649,7 @@
           "weight": 0.18
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 90.79,
           "weight": 0.12
         }
@@ -34333,7 +32690,7 @@
           "weight": 1
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 92.12,
           "weight": 1
         }
@@ -34374,7 +32731,7 @@
           "weight": 1
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 93.7,
           "weight": 1
         }
@@ -34415,7 +32772,7 @@
           "weight": 1
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 89.3,
           "weight": 1
         }
@@ -34456,7 +32813,7 @@
           "weight": 1
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 88.95,
           "weight": 1
         }
@@ -34497,7 +32854,7 @@
           "weight": 0.18
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 89.78,
           "weight": 0.12
         }
@@ -34538,7 +32895,7 @@
           "weight": 1
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 92.49,
           "weight": 1
         }
@@ -34579,7 +32936,7 @@
           "weight": 0.18
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 93.08,
           "weight": 0.12
         }
@@ -34620,7 +32977,7 @@
           "weight": 1
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 93.83,
           "weight": 1
         }
@@ -34661,7 +33018,7 @@
           "weight": 0.18
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 92.39,
           "weight": 0.12
         }
@@ -34702,7 +33059,7 @@
           "weight": 1
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 89.88,
           "weight": 1
         }
@@ -34743,7 +33100,7 @@
           "weight": 1
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 93.06,
           "weight": 1
         }
@@ -34784,7 +33141,7 @@
           "weight": 1
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 89.39,
           "weight": 1
         }
@@ -34825,7 +33182,7 @@
           "weight": 1
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 88.9,
           "weight": 1
         }
@@ -34866,7 +33223,7 @@
           "weight": 0.18
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 89.24,
           "weight": 0.12
         }
@@ -34907,7 +33264,7 @@
           "weight": 1
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 88.98,
           "weight": 1
         }
@@ -34948,7 +33305,7 @@
           "weight": 0.18
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 90.52,
           "weight": 0.12
         }
@@ -34989,7 +33346,7 @@
           "weight": 1
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 90.88,
           "weight": 1
         }
@@ -35030,7 +33387,7 @@
           "weight": 0.18
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 88.72,
           "weight": 0.12
         }
@@ -35071,7 +33428,7 @@
           "weight": 1
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 88.36,
           "weight": 1
         }
@@ -35112,7 +33469,7 @@
           "weight": 1
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 91.15,
           "weight": 1
         }
@@ -35153,7 +33510,7 @@
           "weight": 1
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 87.56,
           "weight": 1
         }
@@ -35194,7 +33551,7 @@
           "weight": 1
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 87.2,
           "weight": 1
         }
@@ -35235,7 +33592,7 @@
           "weight": 0.18
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 87.55,
           "weight": 0.12
         }
@@ -35276,7 +33633,7 @@
           "weight": 1
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 88.77,
           "weight": 1
         }
@@ -35317,7 +33674,7 @@
           "weight": 0.18
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 88.02,
           "weight": 0.12
         }
@@ -35358,7 +33715,7 @@
           "weight": 1
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 88.43,
           "weight": 1
         }
@@ -35399,7 +33756,7 @@
           "weight": 0.18
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 89.12,
           "weight": 0.12
         }
@@ -35440,7 +33797,7 @@
           "weight": 1
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 88.45,
           "weight": 1
         }
@@ -35481,7 +33838,7 @@
           "weight": 1
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 89.74,
           "weight": 1
         }
@@ -35522,7 +33879,7 @@
           "weight": 1
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 86.48,
           "weight": 1
         }
@@ -35563,7 +33920,7 @@
           "weight": 1
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 79.13,
           "weight": 1
         }
@@ -35604,7 +33961,7 @@
           "weight": 0.18
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 78.15,
           "weight": 0.12
         }
@@ -35645,7 +34002,7 @@
           "weight": 1
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 79.61,
           "weight": 1
         }
@@ -35686,7 +34043,7 @@
           "weight": 0.18
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 80.53,
           "weight": 0.12
         }
@@ -35727,7 +34084,7 @@
           "weight": 1
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 79.77,
           "weight": 1
         }
@@ -35768,7 +34125,7 @@
           "weight": 0.18
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 79.79,
           "weight": 0.12
         }
@@ -35809,7 +34166,7 @@
           "weight": 1
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 79.93,
           "weight": 1
         }
@@ -35850,7 +34207,7 @@
           "weight": 1
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 81.15,
           "weight": 1
         }
@@ -35891,7 +34248,7 @@
           "weight": 1
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 78.18,
           "weight": 1
         }
@@ -35932,7 +34289,7 @@
           "weight": 1
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 89.52,
           "weight": 1
         }
@@ -35973,7 +34330,7 @@
           "weight": 0.18
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 88.25,
           "weight": 0.12
         }
@@ -36014,7 +34371,7 @@
           "weight": 1
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 90.42,
           "weight": 1
         }
@@ -36055,7 +34412,7 @@
           "weight": 0.18
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 88.15,
           "weight": 0.12
         }
@@ -36096,7 +34453,7 @@
           "weight": 1
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 90.18,
           "weight": 1
         }
@@ -36137,7 +34494,7 @@
           "weight": 0.18
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 89,
           "weight": 0.12
         }
@@ -36178,7 +34535,7 @@
           "weight": 1
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 88.86,
           "weight": 1
         }
@@ -36219,7 +34576,7 @@
           "weight": 1
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 91.66,
           "weight": 1
         }
@@ -36260,7 +34617,7 @@
           "weight": 1
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 88.03,
           "weight": 1
         }
@@ -36301,7 +34658,7 @@
           "weight": 1
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 82.17,
           "weight": 1
         }
@@ -36342,7 +34699,7 @@
           "weight": 0.18
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 80.35,
           "weight": 0.12
         }
@@ -36383,7 +34740,7 @@
           "weight": 1
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 82.71,
           "weight": 1
         }
@@ -36424,7 +34781,7 @@
           "weight": 0.18
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 82.27,
           "weight": 0.12
         }
@@ -36465,7 +34822,7 @@
           "weight": 1
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 83.72,
           "weight": 1
         }
@@ -36506,7 +34863,7 @@
           "weight": 0.18
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 83.69,
           "weight": 0.12
         }
@@ -36547,7 +34904,7 @@
           "weight": 1
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 81.67,
           "weight": 1
         }
@@ -36588,7 +34945,7 @@
           "weight": 1
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 84.1,
           "weight": 1
         }
@@ -36629,7 +34986,7 @@
           "weight": 1
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 81.27,
           "weight": 1
         }
@@ -36670,7 +35027,7 @@
           "weight": 1
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 78.95,
           "weight": 1
         }
@@ -36711,7 +35068,7 @@
           "weight": 0.18
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 78.78,
           "weight": 0.12
         }
@@ -36752,7 +35109,7 @@
           "weight": 1
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 79.29,
           "weight": 1
         }
@@ -36793,7 +35150,7 @@
           "weight": 0.18
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 79.73,
           "weight": 0.12
         }
@@ -36834,7 +35191,7 @@
           "weight": 1
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 82.07,
           "weight": 1
         }
@@ -36875,7 +35232,7 @@
           "weight": 0.18
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 82.62,
           "weight": 0.12
         }
@@ -36916,7 +35273,7 @@
           "weight": 1
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 79.24,
           "weight": 1
         }
@@ -36957,7 +35314,7 @@
           "weight": 1
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 82.42,
           "weight": 1
         }
@@ -36998,7 +35355,7 @@
           "weight": 1
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 78.7,
           "weight": 1
         }
@@ -37039,7 +35396,7 @@
           "weight": 1
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 82.82,
           "weight": 1
         }
@@ -37080,7 +35437,7 @@
           "weight": 0.18
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 83.21,
           "weight": 0.12
         }
@@ -37121,7 +35478,7 @@
           "weight": 1
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 84.73,
           "weight": 1
         }
@@ -37162,7 +35519,7 @@
           "weight": 0.18
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 83.51,
           "weight": 0.12
         }
@@ -37203,7 +35560,7 @@
           "weight": 1
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 85.08,
           "weight": 1
         }
@@ -37244,7 +35601,7 @@
           "weight": 0.18
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 83.89,
           "weight": 0.12
         }
@@ -37285,7 +35642,7 @@
           "weight": 1
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 83.16,
           "weight": 1
         }
@@ -37326,7 +35683,7 @@
           "weight": 1
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 85.54,
           "weight": 1
         }
@@ -37367,7 +35724,7 @@
           "weight": 1
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 81.39,
           "weight": 1
         }
@@ -37408,7 +35765,7 @@
           "weight": 1
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 82.63,
           "weight": 1
         }
@@ -37449,7 +35806,7 @@
           "weight": 0.18
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 80.22,
           "weight": 0.12
         }
@@ -37490,7 +35847,7 @@
           "weight": 1
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 82.72,
           "weight": 1
         }
@@ -37531,7 +35888,7 @@
           "weight": 0.18
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 82.49,
           "weight": 0.12
         }
@@ -37572,7 +35929,7 @@
           "weight": 1
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 82.51,
           "weight": 1
         }
@@ -37613,7 +35970,7 @@
           "weight": 0.18
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 82.18,
           "weight": 0.12
         }
@@ -37654,7 +36011,7 @@
           "weight": 1
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 81,
           "weight": 1
         }
@@ -37695,7 +36052,7 @@
           "weight": 1
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 81.83,
           "weight": 1
         }
@@ -37736,7 +36093,7 @@
           "weight": 1
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 80.23,
           "weight": 1
         }
@@ -37777,7 +36134,7 @@
           "weight": 1
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 75.91,
           "weight": 1
         }
@@ -37818,7 +36175,7 @@
           "weight": 0.18
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 77.56,
           "weight": 0.12
         }
@@ -37859,7 +36216,7 @@
           "weight": 1
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 76.37,
           "weight": 1
         }
@@ -37900,7 +36257,7 @@
           "weight": 0.18
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 79.15,
           "weight": 0.12
         }
@@ -37941,7 +36298,7 @@
           "weight": 1
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 76.72,
           "weight": 1
         }
@@ -37982,7 +36339,7 @@
           "weight": 0.18
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 75.8,
           "weight": 0.12
         }
@@ -38023,7 +36380,7 @@
           "weight": 1
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 75.52,
           "weight": 1
         }
@@ -38064,7 +36421,7 @@
           "weight": 1
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 77.45,
           "weight": 1
         }
@@ -38105,7 +36462,7 @@
           "weight": 1
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 75.68,
           "weight": 1
         }
@@ -38146,7 +36503,7 @@
           "weight": 1
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 82.3,
           "weight": 1
         }
@@ -38187,7 +36544,7 @@
           "weight": 0.18
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 80.13,
           "weight": 0.12
         }
@@ -38228,7 +36585,7 @@
           "weight": 1
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 82.05,
           "weight": 1
         }
@@ -38269,7 +36626,7 @@
           "weight": 0.18
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 82.88,
           "weight": 0.12
         }
@@ -38310,7 +36667,7 @@
           "weight": 1
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 82.17,
           "weight": 1
         }
@@ -38351,7 +36708,7 @@
           "weight": 0.18
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 81.79,
           "weight": 0.12
         }
@@ -38392,7 +36749,7 @@
           "weight": 1
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 80.7,
           "weight": 1
         }
@@ -38433,7 +36790,7 @@
           "weight": 1
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 83.43,
           "weight": 1
         }
@@ -38474,7 +36831,7 @@
           "weight": 1
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 79.75,
           "weight": 1
         }
@@ -38515,7 +36872,7 @@
           "weight": 1
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 85.71,
           "weight": 1
         }
@@ -38556,7 +36913,7 @@
           "weight": 0.18
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 84.5,
           "weight": 0.12
         }
@@ -38597,7 +36954,7 @@
           "weight": 1
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 89.54,
           "weight": 1
         }
@@ -38638,7 +36995,7 @@
           "weight": 0.18
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 90.75,
           "weight": 0.12
         }
@@ -38679,7 +37036,7 @@
           "weight": 1
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 88.13,
           "weight": 1
         }
@@ -38720,7 +37077,7 @@
           "weight": 0.18
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 88.26,
           "weight": 0.12
         }
@@ -38761,7 +37118,7 @@
           "weight": 1
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 87.77,
           "weight": 1
         }
@@ -38802,7 +37159,7 @@
           "weight": 1
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 88.36,
           "weight": 1
         }
@@ -38843,7 +37200,7 @@
           "weight": 1
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 86.88,
           "weight": 1
         }
@@ -38884,7 +37241,7 @@
           "weight": 1
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 76.42,
           "weight": 1
         }
@@ -38925,7 +37282,7 @@
           "weight": 0.18
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 75.24,
           "weight": 0.12
         }
@@ -38966,7 +37323,7 @@
           "weight": 1
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 79.05,
           "weight": 1
         }
@@ -39007,7 +37364,7 @@
           "weight": 0.18
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 79.55,
           "weight": 0.12
         }
@@ -39048,7 +37405,7 @@
           "weight": 1
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 77.1,
           "weight": 1
         }
@@ -39089,7 +37446,7 @@
           "weight": 0.18
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 77.44,
           "weight": 0.12
         }
@@ -39130,7 +37487,7 @@
           "weight": 1
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 77.63,
           "weight": 1
         }
@@ -39171,7 +37528,7 @@
           "weight": 1
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 79.53,
           "weight": 1
         }
@@ -39212,7 +37569,7 @@
           "weight": 1
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 77.56,
           "weight": 1
         }
@@ -39253,7 +37610,7 @@
           "weight": 1
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 83.46,
           "weight": 1
         }
@@ -39294,7 +37651,7 @@
           "weight": 0.18
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 84.99,
           "weight": 0.12
         }
@@ -39335,7 +37692,7 @@
           "weight": 1
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 84.43,
           "weight": 1
         }
@@ -39376,7 +37733,7 @@
           "weight": 0.18
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 84.57,
           "weight": 0.12
         }
@@ -39417,7 +37774,7 @@
           "weight": 1
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 84.8,
           "weight": 1
         }
@@ -39458,7 +37815,7 @@
           "weight": 0.18
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 84.17,
           "weight": 0.12
         }
@@ -39499,7 +37856,7 @@
           "weight": 1
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 82.87,
           "weight": 1
         }
@@ -39540,7 +37897,7 @@
           "weight": 1
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 85.45,
           "weight": 1
         }
@@ -39581,7 +37938,7 @@
           "weight": 1
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 82.07,
           "weight": 1
         }
@@ -39622,7 +37979,7 @@
           "weight": 1
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 79.66,
           "weight": 1
         }
@@ -39663,7 +38020,7 @@
           "weight": 0.18
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 79.32,
           "weight": 0.12
         }
@@ -39704,7 +38061,7 @@
           "weight": 1
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 80.65,
           "weight": 1
         }
@@ -39745,7 +38102,7 @@
           "weight": 0.18
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 79.6,
           "weight": 0.12
         }
@@ -39786,7 +38143,7 @@
           "weight": 1
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 80.31,
           "weight": 1
         }
@@ -39827,7 +38184,7 @@
           "weight": 0.18
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 79.45,
           "weight": 0.12
         }
@@ -39868,7 +38225,7 @@
           "weight": 1
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 77.36,
           "weight": 1
         }
@@ -39909,7 +38266,7 @@
           "weight": 1
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 81.36,
           "weight": 1
         }
@@ -39950,7 +38307,7 @@
           "weight": 1
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 77.62,
           "weight": 1
         }
@@ -39991,7 +38348,7 @@
           "weight": 1
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 88.45,
           "weight": 1
         }
@@ -40032,7 +38389,7 @@
           "weight": 0.18
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 89.65,
           "weight": 0.12
         }
@@ -40073,7 +38430,7 @@
           "weight": 1
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 89.85,
           "weight": 1
         }
@@ -40114,7 +38471,7 @@
           "weight": 0.18
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 91.03,
           "weight": 0.12
         }
@@ -40155,7 +38512,7 @@
           "weight": 1
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 89.21,
           "weight": 1
         }
@@ -40196,7 +38553,7 @@
           "weight": 0.18
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 91.61,
           "weight": 0.12
         }
@@ -40237,7 +38594,7 @@
           "weight": 1
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 88.18,
           "weight": 1
         }
@@ -40278,7 +38635,7 @@
           "weight": 1
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 89.47,
           "weight": 1
         }
@@ -40319,7 +38676,7 @@
           "weight": 1
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 86.35,
           "weight": 1
         }
@@ -40360,7 +38717,7 @@
           "weight": 1
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 79.37,
           "weight": 1
         }
@@ -40401,7 +38758,7 @@
           "weight": 0.18
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 79.85,
           "weight": 0.12
         }
@@ -40442,7 +38799,7 @@
           "weight": 1
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 79.55,
           "weight": 1
         }
@@ -40483,7 +38840,7 @@
           "weight": 0.18
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 78.99,
           "weight": 0.12
         }
@@ -40524,7 +38881,7 @@
           "weight": 1
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 78.57,
           "weight": 1
         }
@@ -40565,7 +38922,7 @@
           "weight": 0.18
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 78.96,
           "weight": 0.12
         }
@@ -40606,7 +38963,7 @@
           "weight": 1
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 78.03,
           "weight": 1
         }
@@ -40647,7 +39004,7 @@
           "weight": 1
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 79.65,
           "weight": 1
         }
@@ -40688,7 +39045,7 @@
           "weight": 1
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 75.75,
           "weight": 1
         }
@@ -40729,7 +39086,7 @@
           "weight": 1
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 82.76,
           "weight": 1
         }
@@ -40770,7 +39127,7 @@
           "weight": 0.18
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 81.36,
           "weight": 0.12
         }
@@ -40811,7 +39168,7 @@
           "weight": 1
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 83.4,
           "weight": 1
         }
@@ -40852,7 +39209,7 @@
           "weight": 0.18
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 83.82,
           "weight": 0.12
         }
@@ -40893,7 +39250,7 @@
           "weight": 1
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 85.21,
           "weight": 1
         }
@@ -40934,7 +39291,7 @@
           "weight": 0.18
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 82.87,
           "weight": 0.12
         }
@@ -40975,7 +39332,7 @@
           "weight": 1
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 83.86,
           "weight": 1
         }
@@ -41016,7 +39373,7 @@
           "weight": 1
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 83.64,
           "weight": 1
         }
@@ -41057,7 +39414,7 @@
           "weight": 1
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 82.71,
           "weight": 1
         }
@@ -41098,7 +39455,7 @@
           "weight": 1
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 79.72,
           "weight": 1
         }
@@ -41139,7 +39496,7 @@
           "weight": 0.18
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 79.11,
           "weight": 0.12
         }
@@ -41180,7 +39537,7 @@
           "weight": 1
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 82.19,
           "weight": 1
         }
@@ -41221,7 +39578,7 @@
           "weight": 0.18
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 81.28,
           "weight": 0.12
         }
@@ -41262,7 +39619,7 @@
           "weight": 1
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 84.07,
           "weight": 1
         }
@@ -41303,7 +39660,7 @@
           "weight": 0.18
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 84.38,
           "weight": 0.12
         }
@@ -41344,7 +39701,7 @@
           "weight": 1
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 82.01,
           "weight": 1
         }
@@ -41385,7 +39742,7 @@
           "weight": 1
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 83.61,
           "weight": 1
         }
@@ -41426,7 +39783,7 @@
           "weight": 1
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 79.33,
           "weight": 1
         }
@@ -41467,7 +39824,7 @@
           "weight": 1
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 79.26,
           "weight": 1
         }
@@ -41508,7 +39865,7 @@
           "weight": 0.18
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 77.99,
           "weight": 0.12
         }
@@ -41549,7 +39906,7 @@
           "weight": 1
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 81.47,
           "weight": 1
         }
@@ -41590,7 +39947,7 @@
           "weight": 0.18
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 80.67,
           "weight": 0.12
         }
@@ -41631,7 +39988,7 @@
           "weight": 1
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 80.25,
           "weight": 1
         }
@@ -41672,7 +40029,7 @@
           "weight": 0.18
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 80.71,
           "weight": 0.12
         }
@@ -41713,7 +40070,7 @@
           "weight": 1
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 79.49,
           "weight": 1
         }
@@ -41754,7 +40111,7 @@
           "weight": 1
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 80.5,
           "weight": 1
         }
@@ -41795,7 +40152,7 @@
           "weight": 1
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 78.65,
           "weight": 1
         }
@@ -41836,7 +40193,7 @@
           "weight": 1
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 81.64,
           "weight": 1
         }
@@ -41877,7 +40234,7 @@
           "weight": 0.18
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 82.79,
           "weight": 0.12
         }
@@ -41918,7 +40275,7 @@
           "weight": 1
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 83.85,
           "weight": 1
         }
@@ -41959,7 +40316,7 @@
           "weight": 0.18
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 82.17,
           "weight": 0.12
         }
@@ -42000,7 +40357,7 @@
           "weight": 1
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 83.25,
           "weight": 1
         }
@@ -42041,7 +40398,7 @@
           "weight": 0.18
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 84.31,
           "weight": 0.12
         }
@@ -42082,7 +40439,7 @@
           "weight": 1
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 81.56,
           "weight": 1
         }
@@ -42123,7 +40480,7 @@
           "weight": 1
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 83.81,
           "weight": 1
         }
@@ -42164,7 +40521,7 @@
           "weight": 1
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 80.19,
           "weight": 1
         }
@@ -42205,7 +40562,7 @@
           "weight": 1
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 77.36,
           "weight": 1
         }
@@ -42246,7 +40603,7 @@
           "weight": 0.18
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 77.52,
           "weight": 0.12
         }
@@ -42287,7 +40644,7 @@
           "weight": 1
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 79.3,
           "weight": 1
         }
@@ -42328,7 +40685,7 @@
           "weight": 0.18
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 79.96,
           "weight": 0.12
         }
@@ -42369,7 +40726,7 @@
           "weight": 1
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 79.16,
           "weight": 1
         }
@@ -42410,7 +40767,7 @@
           "weight": 0.18
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 79.6,
           "weight": 0.12
         }
@@ -42451,7 +40808,7 @@
           "weight": 1
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 79.76,
           "weight": 1
         }
@@ -42492,7 +40849,7 @@
           "weight": 1
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 78.43,
           "weight": 1
         }
@@ -42533,7 +40890,7 @@
           "weight": 1
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 78.36,
           "weight": 1
         }
@@ -42574,7 +40931,7 @@
           "weight": 1
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 82.61,
           "weight": 1
         }
@@ -42615,7 +40972,7 @@
           "weight": 0.18
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 80.25,
           "weight": 0.12
         }
@@ -42656,7 +41013,7 @@
           "weight": 1
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 83.11,
           "weight": 1
         }
@@ -42697,7 +41054,7 @@
           "weight": 0.18
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 85.2,
           "weight": 0.12
         }
@@ -42738,7 +41095,7 @@
           "weight": 1
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 82.32,
           "weight": 1
         }
@@ -42779,7 +41136,7 @@
           "weight": 0.18
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 83.4,
           "weight": 0.12
         }
@@ -42820,7 +41177,7 @@
           "weight": 1
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 83.11,
           "weight": 1
         }
@@ -42861,7 +41218,7 @@
           "weight": 1
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 82.92,
           "weight": 1
         }
@@ -42902,7 +41259,7 @@
           "weight": 1
         },
         {
-          "dimension": "cost",
+          "dimension": "ecosystem",
           "score": 78.97,
           "weight": 1
         }
@@ -42918,30 +41275,6 @@
       "status": "completed",
       "reviewer": "评测员",
       "winner": "tie",
-      "note": "按任务完成度与步骤效率比较。",
-      "created_at": "2026-12-26 10:00:00.000",
-      "updated_at": "2026-12-26 10:00:00.000"
-    },
-    {
-      "id": "rt-002",
-      "dataset_item_id": "item-agent-2",
-      "left_run_item_id": "ri-0162",
-      "right_run_item_id": "ri-0182",
-      "status": "completed",
-      "reviewer": "评测员",
-      "winner": "right",
-      "note": "按任务完成度与步骤效率比较。",
-      "created_at": "2026-12-26 10:00:00.000",
-      "updated_at": "2026-12-26 10:00:00.000"
-    },
-    {
-      "id": "rt-003",
-      "dataset_item_id": "item-agent-3",
-      "left_run_item_id": "ri-0186",
-      "right_run_item_id": "ri-0206",
-      "status": "completed",
-      "reviewer": "评测员",
-      "winner": "left",
       "note": "按任务完成度与步骤效率比较。",
       "created_at": "2026-12-26 10:00:00.000",
       "updated_at": "2026-12-26 10:00:00.000"
@@ -42975,30 +41308,6 @@
       "dataset_item_id": "item-agent-6",
       "left_run_item_id": "ri-0254",
       "right_run_item_id": "ri-0274",
-      "status": "pending",
-      "reviewer": "",
-      "winner": null,
-      "note": "",
-      "created_at": "2026-12-26 10:00:00.000",
-      "updated_at": "2026-12-26 10:00:00.000"
-    },
-    {
-      "id": "rt-007",
-      "dataset_item_id": "item-agent-1",
-      "left_run_item_id": "ri-0258",
-      "right_run_item_id": "ri-0278",
-      "status": "pending",
-      "reviewer": "",
-      "winner": null,
-      "note": "",
-      "created_at": "2026-12-26 10:00:00.000",
-      "updated_at": "2026-12-26 10:00:00.000"
-    },
-    {
-      "id": "rt-008",
-      "dataset_item_id": "item-agent-2",
-      "left_run_item_id": "ri-0282",
-      "right_run_item_id": "ri-0302",
       "status": "pending",
       "reviewer": "",
       "winner": null,

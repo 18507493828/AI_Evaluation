@@ -15,6 +15,7 @@ import {
   type SubjectType,
 } from '@/lib/types';
 import { SubjectLogo } from './Ui';
+import { ToolRepoCompact } from './ToolRepoMeta';
 
 const VIEW_LABELS: Record<SourceType | 'all', string> = {
   all: '综合',
@@ -24,10 +25,12 @@ const VIEW_LABELS: Record<SourceType | 'all', string> = {
   public: '公开榜单',
 };
 
+export const BOARD_PAGE_SIZE = 50;
+
 const TRACKS: Array<{ type: SubjectType; icon: string; desc: string }> = [
   { type: 'agent', icon: 'A', desc: '任务完成率、步骤效率、工具调用、容错能力、性价比' },
   { type: 'llm', icon: 'LM', desc: '准确性、推理能力、代码能力、指令遵循、中文能力' },
-  { type: 'tool', icon: 'T', desc: '功能覆盖、输出质量、易用性、稳定性、性价比' },
+  { type: 'tool', icon: 'T', desc: '功能覆盖、输出质量、易用性、稳定性、生态与维护' },
 ];
 
 export function metricOptionsFor(type: SubjectType): Array<{ key: string; label: string }> {
@@ -65,8 +68,34 @@ export function Leaderboard({
   const [metric, setMetric] = useState<string>(initialMetric ?? DIMENSIONS_BY_TYPE[initialType ?? 'agent'][0].key);
   const [innerPeriod, setInnerPeriod] = useState<PeriodKey>(initialPeriod ?? 'all');
   const [keyword, setKeyword] = useState('');
+  const [page, setPage] = useState(1);
   const period = controlledPeriod ?? innerPeriod;
   const setPeriod = onPeriodChange ?? setInnerPeriod;
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const fromUrl = params.get('type');
+    const saved = window.sessionStorage.getItem('eval-board-type');
+    const restored = fromUrl === 'llm' || fromUrl === 'agent' || fromUrl === 'tool'
+      ? fromUrl
+      : saved === 'llm' || saved === 'agent' || saved === 'tool' ? saved : null;
+    if (restored && restored !== type) {
+      setType(restored);
+      setMetric(DIMENSIONS_BY_TYPE[restored][0].key);
+      setPage(1);
+    }
+    const onPopState = () => {
+      const current = new URLSearchParams(window.location.search).get('type');
+      const next = current === 'llm' || current === 'agent' || current === 'tool' ? current : initialType ?? 'agent';
+      setType(next);
+      setMetric(DIMENSIONS_BY_TYPE[next][0].key);
+      setPage(1);
+    };
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+    // 首次挂载与浏览器前进/后退时恢复赛道
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const sourceOptions: Array<SourceType | 'all'> = ['all', 'ai_auto', 'human'];
   useEffect(() => {
@@ -82,9 +111,10 @@ export function Leaderboard({
     setType(t);
     setMetric(DIMENSIONS_BY_TYPE[t][0].key);
     if (typeof window !== 'undefined') {
+      window.sessionStorage.setItem('eval-board-type', t);
       const url = new URL(window.location.href);
       url.searchParams.set('type', t);
-      window.history.replaceState(null, '', `${url.pathname}${url.search}${url.hash}`);
+      window.history.pushState(null, '', `${url.pathname}${url.search}${url.hash}`);
     }
   };
 
@@ -101,6 +131,27 @@ export function Leaderboard({
   const metricLabel = metricOptions.find((m) => m.key === metric)?.label || metricOptions[0]?.label || '';
   const periodLabel = PERIODS.find((p) => p.key === period)?.label || '';
   const showDelta = period !== 'all';
+
+  useEffect(() => {
+    setPage(1);
+  }, [type, source, period, metric, keyword]);
+
+  const totalPages = Math.max(1, Math.ceil(filtered.length / BOARD_PAGE_SIZE));
+  const safePage = Math.min(page, totalPages);
+  const offset = (safePage - 1) * BOARD_PAGE_SIZE;
+  const paged = filtered.slice(offset, offset + BOARD_PAGE_SIZE);
+  const pageNumbers: number[] = [];
+  for (let p = 1; p <= totalPages; p++) {
+    if (p === 1 || p === totalPages || Math.abs(p - safePage) <= 2) pageNumbers.push(p);
+  }
+  const goPage = (p: number) => {
+    const next = Math.min(Math.max(1, p), totalPages);
+    setPage(next);
+    if (typeof window !== 'undefined') {
+      const el = document.querySelector('.board-table')?.closest('.table-wrap');
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
 
   return (
     <>
@@ -182,17 +233,18 @@ export function Leaderboard({
               <tr>
                 <th style={{ width: 46 }}>#</th>
                 <th>被测对象</th>
-                {dims.map((d) => <th key={d.key}>{DIMENSION_LABELS[d.key] || d.key}</th>)}
+                {dims.map((d) => <th key={d.key} className="board-num">{DIMENSION_LABELS[d.key] || d.key}</th>)}
               </tr>
             </thead>
             <tbody>
-              {filtered.map((r, idx) => {
+              {paged.map((r, idx) => {
                 const s = subjectsById.get(r.subject_id)!;
                 const delta = r.rank_delta;
+                const rankNo = offset + idx;
                 return (
                   <tr key={r.subject_id} className="row-link" onClick={(e) => { if ((e.target as HTMLElement).closest('a')) return; router.push(`/subject/${s.id}`); }}>
                     <td data-label="">
-                      <span className={`rank ${idx === 0 ? 'r1' : idx === 1 ? 'r2' : idx === 2 ? 'r3' : ''}`}>{idx + 1}</span>
+                      <span className={`rank ${rankNo === 0 ? 'r1' : rankNo === 1 ? 'r2' : rankNo === 2 ? 'r3' : ''}`}>{rankNo + 1}</span>
                       {showDelta && delta !== 0 && (
                         <span className={`rank-delta ${delta > 0 ? 'up' : 'down'}`} title={delta > 0 ? `上升 ${delta} 名` : `下降 ${-delta} 名`}>
                           {delta > 0 ? `↑${delta}` : `↓${-delta}`}
@@ -205,11 +257,12 @@ export function Leaderboard({
                         <div>
                           <a href={`/subject/${s.id}`} className="subject-name">{s.name}</a>
                           <span className="subject-vendor">{s.vendor} · {s.version}</span>
+                          {s.type === 'tool' && <ToolRepoCompact subject={s} judgments={db.judgments.filter((j) => j.subject_id === s.id)} />}
                         </div>
                       </div>
                     </td>
                     {dims.map((d) => (
-                      <td key={d.key} data-label={DIMENSION_LABELS[d.key] || d.key} style={d.key === metric ? { color: 'var(--accent)' } : undefined}>
+                      <td key={d.key} data-label={DIMENSION_LABELS[d.key] || d.key} className="board-num" style={d.key === metric ? { color: 'var(--accent)' } : undefined}>
                         <b>{r.dimensions[d.key]?.toFixed(1) ?? '-'}</b>
                       </td>
                     ))}
@@ -219,6 +272,38 @@ export function Leaderboard({
               {!filtered.length && <tr><td colSpan={2 + dims.length} style={{ textAlign: 'center', color: 'var(--muted)', padding: 28 }}>暂无符合条件的测评数据</td></tr>}
             </tbody>
           </table>
+        </div>
+
+        <div className="board-pager">
+          <span className="picker-count">
+            共 {filtered.length} 个对象 · 每页 {BOARD_PAGE_SIZE} 条 · 第 {safePage} / {totalPages} 页
+          </span>
+          {totalPages > 1 && (
+            <div className="picker-pager">
+              <button type="button" className="pager-btn" disabled={safePage <= 1} onClick={() => goPage(safePage - 1)}>
+                上一页
+              </button>
+              {pageNumbers.map((p, i) => {
+                const prev = pageNumbers[i - 1];
+                const gap = prev && p - prev > 1;
+                return (
+                  <span key={p} style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
+                    {gap && <span className="pager-gap">…</span>}
+                    <button
+                      type="button"
+                      className={`pager-num ${p === safePage ? 'active' : ''}`}
+                      onClick={() => goPage(p)}
+                    >
+                      {p}
+                    </button>
+                  </span>
+                );
+              })}
+              <button type="button" className="pager-btn" disabled={safePage >= totalPages} onClick={() => goPage(safePage + 1)}>
+                下一页
+              </button>
+            </div>
+          )}
         </div>
       </section>
     </>

@@ -22,7 +22,7 @@ const conn = await mysql.createConnection({
 
 const DIMS = {
   agent: { completion: 0.30, efficiency: 0.20, tool_use: 0.22, robustness: 0.16, cost: 0.12 },
-  tool: { coverage: 0.24, quality: 0.26, usability: 0.20, stability: 0.18, cost: 0.12 },
+  tool: { coverage: 0.24, quality: 0.26, usability: 0.20, stability: 0.18, ecosystem: 0.12 },
   llm: { accuracy: 0.28, reasoning: 0.22, coding: 0.20, instruction: 0.17, chinese: 0.13 },
 };
 const PROMPT_KEY = {
@@ -61,10 +61,8 @@ const AGENTS = [
   { id: 'agent-codex', base: [68.2, 76, 74, 69, 72], ms: 48000, cny: 5.40, style: '云端沙箱并行任务代理', pro: '并行跑多任务与沙箱隔离做得好，适合批量修复与测试补充；', con: '本地私有仓库联调不如 CLI 直接，任务结果需人工复核合并。' },
   { id: 'agent-antigravity', base: [64.5, 68, 72, 66, 75], ms: 52000, cny: 4.60, style: '多模型命令行代理', pro: '命令执行与日志解读清晰，单次评测成本在头部产品中较低；', con: '超长上下文下的文件索引偶有遗漏。' },
   { id: 'agent-devin', base: [66, 62, 73, 68, 52], ms: 95000, cny: 14.50, style: '端到端自主软件工程代理', pro: '具备独立环境、浏览器与计划看板，能把需求拆成可跟踪步骤；', con: '单次任务耗时与费用明显高于 CLI 类工具，简单改动不划算。' },
-  { id: 'agent-cursor-agent', base: [69, 76, 75, 71, 66], ms: 38000, cny: 6.20, style: '编辑器内置多文件代理', pro: '代码库索引与diff 预览直观，接受/回退粒度控制方便；', con: '大规模迁移时索引刷新需要等待，规则配置依赖项目约定。' },
   { id: 'agent-trae', base: [65, 74, 70, 66, 78], ms: 34000, cny: 3.80, style: '中文 IDE 智能体', pro: '中文需求描述与注释理解准确，内置Builder 模式上手快；', con: '复杂后端联调场景的工具链适配仍在补齐。' },
   { id: 'agent-qoder', base: [64, 72, 69, 65, 76], ms: 36000, cny: 3.60, style: '仓库级问答与编码代理', pro: '大型仓库检索与跨文件引用定位表现稳定，国内网络访问方便；', con: '长链路自动执行时的回滚提示不够醒目。' },
-  { id: 'agent-windsurf', base: [63, 71, 68, 64, 70], ms: 41000, cny: 5.10, style: 'Cascade 流式编辑代理', pro: '编辑历史与工作区记忆连贯，适合持续迭代同一模块；', con: '切换分支后记忆状态需手动清理，偶发重复读取文件。' },
   { id: 'agent-amp', base: [66, 73, 72, 67, 64], ms: 46000, cny: 6.80, style: '源码检索增强编码代理', pro: '依托代码搜索索引定位符号精准，补丁提交前会自检测试；', con: '自定义工具接入文档较少，扩展成本高。' },
   { id: 'agent-factory-droid', base: [67, 72, 74, 68, 63], ms: 50000, cny: 7.50, style: '企业并行工程代理', pro: '多任务并行与 CI 结果回传整合较好，步骤日志可审计；', con: '沙箱配置需要前期接入，个人小项目显得偏重。' },
   { id: 'agent-aider', base: [61, 66, 64, 62, 82], ms: 29000, cny: 2.40, style: '结对编程命令行工具', pro: '与 git 工作流结合紧密，变更可逐条 diff 审核，费用低；', con: '多步骤自动化编排能力有限，仍需人工驱动节奏。' },
@@ -74,7 +72,6 @@ const AGENTS = [
   { id: 'agent-gemini-cli', base: [63, 70, 68, 64, 80], ms: 36000, cny: 2.60, style: '终端原生多模态代理', pro: '长上下文读取与日志/截图理解顺畅，命令执行反馈直接；', con: '对非 Google 生态仓库的索引需要额外配置。' },
   { id: 'agent-qwen-code', base: [61, 68, 66, 62, 85], ms: 34000, cny: 1.60, style: '开源终端编码代理', pro: '中文指令与国内代码托管平台适配好，单次调用成本很低；', con: '超大仓库的跨模块推理深度略逊于闭源头部。' },
   { id: 'agent-kimi-code', base: [60, 66, 65, 61, 82], ms: 35000, cny: 2.10, style: '长上下文编码代理', pro: '长文档与多文件上下文承载能力较好，中文解释清晰；', con: '工具调用并行度有限，步骤效率中等。' },
-  { id: 'agent-codebuddy', base: [62, 70, 67, 64, 80], ms: 33000, cny: 2.30, style: '企业级 IDE 编程助手', pro: '与腾讯代码托管及内部规范集成顺畅，企业私有化部署方便；', con: '跨语言大仓库重构的自动验证覆盖仍可扩展。' },
   { id: 'agent-workbuddy', base: [63, 71, 69, 65, 79], ms: 35000, cny: 2.50, style: '通用任务与编码协同代理', pro: '多步骤任务拆解与文件产出完整，中文场景响应自然；', con: '高度定制化的工程流水线仍需人工补充规则。' },
   { id: 'agent-manus', base: [59, 61, 68, 58, 55], ms: 88000, cny: 11.20, style: '通用浏览器与桌面任务代理', pro: '能操作浏览器与生成文档/表格，非编码类任务覆盖面广；', con: '代码类任务耗时较长，执行过程透明度有待提升。' },
   { id: 'agent-v0', base: [57, 74, 60, 60, 66], ms: 26000, cny: 4.40, style: '前端界面生成代理', pro: '从描述到可预览页面速度快，组件与样式还原度高；', con: '后端服务与数据库集成需手动补齐，不适合全栈交付。' },
@@ -390,7 +387,7 @@ for (const [a, b] of pairs) {
 await conn.query(`DELETE FROM rubric`);
 const rubrics = [
   ['rub-agent-v1', 'Agent 双盲任务评分标准', 'agent', 'v1', { completion: 0.30, efficiency: 0.20, tool_use: 0.22, robustness: 0.16, cost: 0.12 }, '以公开基准完成率为锚点，结合任务步骤效率、工具调用、异常恢复与单次成本评分。'],
-  ['rub-tool-v1', '开源工具维度评分标准', 'tool', 'v1', { coverage: 0.24, quality: 0.26, usability: 0.20, stability: 0.18, cost: 0.12 }, '以仓库规模与活跃度为参考，结合功能覆盖、输出质量、易用性、稳定性与部署成本评分。'],
+  ['rub-tool-v2', '开源工具维度评分标准', 'tool', 'v2', { coverage: 0.24, quality: 0.26, usability: 0.20, stability: 0.18, ecosystem: 0.12 }, '结合功能覆盖、输出质量、易用性、稳定性、社区活跃度、更新维护与扩展生态评分。'],
   ['rub-llm-v1', '大模型开发者维度评分标准', 'llm', 'v1', { accuracy: 0.28, reasoning: 0.22, coding: 0.20, instruction: 0.17, chinese: 0.13 }, '综合分以公开智能指数为准，站内维度评分用于开发者视角与口碑差值对照。'],
 ];
 for (const r of rubrics) {

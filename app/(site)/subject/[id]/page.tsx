@@ -3,6 +3,7 @@ import { RadarChart } from '@/components/RadarChart';
 import { DimensionBars, SubjectLogo } from '@/components/Ui';
 import { SubjectRatingPanel } from '@/components/SubjectRatingPanel';
 import { SubjectFeedbackForm } from '@/components/SubjectFeedbackForm';
+import { ToolRepoCard } from '@/components/ToolRepoMeta';
 import { getCurrentUser } from '@/lib/auth';
 import { loadDatabase } from '@/lib/repo';
 import { DIMENSION_LABELS, DIMENSIONS_BY_TYPE, TYPE_LABELS, type Judgment } from '@/lib/types';
@@ -84,10 +85,12 @@ export default async function SubjectPage({ params }: { params: Promise<{ id: st
             datasetItemId={datasetItem?.id || null}
             dims={ratingDims}
           />
-          <a className="btn" href={`/compare?left=${subject.id}`}>加入对比</a>
+          <a className="btn" href={`/compare?track=${subject.type}&left=${subject.id}`}>加入对比</a>
           {subject.website && <a className="btn btn-primary" href={subject.website} target="_blank" rel="noreferrer">{subject.type === 'tool' ? '访问仓库' : '访问官网'}</a>}
         </div>
       </div>
+
+      {subject.type === 'tool' && <ToolRepoCard subject={subject} judgments={judgments} />}
 
       <div className={`stat-grid ${costs.length ? '' : 'stat-grid-3'}`}>
         <div className="stat"><b>{subject.type === 'llm' && human.length ? avg(human.map((j) => j.total_score)).toFixed(1) : pub.length ? [...pub].sort((a, b) => (a.created_at < b.created_at ? 1 : -1))[0].total_score.toFixed(1) : ai.length ? avg(ai.map((j) => j.total_score)).toFixed(1) : '-'}</b><span>{subject.type === 'llm' && human.length ? '综合分' : pub.length ? '综合智能指数' : 'AI 测评分'}</span></div>

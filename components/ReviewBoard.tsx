@@ -5,6 +5,11 @@ import type { EvalDatabase, ReviewTask } from '@/lib/types';
 
 const DIFFICULTY_LABELS: Record<string, string> = { easy: '简单', medium: '中等', hard: '困难' };
 
+function cleanOutput(text?: string) {
+  if (!text) return '';
+  return text.replace(/^【公开榜单数据摘录】\r?\n(产品：[^\n]*\n)?(来源：[^\n]*\n)?/, '');
+}
+
 export function ReviewBoard({ db, defaultReviewer = '' }: { db: EvalDatabase; defaultReviewer?: string }) {
   const [tasks, setTasks] = useState<ReviewTask[]>(db.review_tasks);
   const [activeId, setActiveId] = useState(db.review_tasks.find((t) => t.status === 'pending')?.id || db.review_tasks[0]?.id || '');
@@ -102,11 +107,11 @@ export function ReviewBoard({ db, defaultReviewer = '' }: { db: EvalDatabase; de
               <div className="grid-2">
                 <div className="blind-card">
                   <h4>方案 A</h4>
-                  <div className="blind-output">{runById.get(active.left_run_item_id)?.output_text || '暂无输出'}</div>
+                  <div className="blind-output">{cleanOutput(runById.get(active.left_run_item_id)?.output_text) || '暂无输出'}</div>
                 </div>
                 <div className="blind-card">
                   <h4>方案 B</h4>
-                  <div className="blind-output">{runById.get(active.right_run_item_id)?.output_text || '暂无输出'}</div>
+                  <div className="blind-output">{cleanOutput(runById.get(active.right_run_item_id)?.output_text) || '暂无输出'}</div>
                 </div>
               </div>
               <div className="blind-actions">

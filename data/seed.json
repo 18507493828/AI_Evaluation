@@ -801,23 +801,6 @@
       "created_at": "2026-12-26 10:00:00.000"
     },
     {
-      "id": "agent-cursor-agent",
-      "type": "agent",
-      "name": "Cursor Agent",
-      "vendor": "Anysphere",
-      "version": "2026-12",
-      "tagline": "IDE 内多文件协同编辑",
-      "description": "Cursor Agent 是 Anysphere 维护的 智能体，已纳入「Agent 多步任务基准」对象目录，尚未录入测评结果。",
-      "logo_text": "CA",
-      "accent": "#111827",
-      "tags": [
-        "IDE",
-        "多文件编辑"
-      ],
-      "website": "https://cursor.com",
-      "created_at": "2026-12-26 10:00:00.000"
-    },
-    {
       "id": "agent-manus",
       "type": "agent",
       "name": "Manus",
@@ -886,24 +869,6 @@
         "代码"
       ],
       "website": "https://github.com/features/copilot",
-      "created_at": "2026-12-26 10:00:00.000"
-    },
-    {
-      "id": "agent-windsurf",
-      "type": "agent",
-      "name": "Windsurf Cascade",
-      "vendor": "Windsurf",
-      "version": "系列",
-      "tagline": "IDE 内上下文感知的流式 Agent",
-      "description": "Windsurf Cascade 是 Windsurf 维护的 智能体，已纳入「Agent 多步任务基准」对象目录，尚未录入测评结果。",
-      "logo_text": "WS",
-      "accent": "#06b6d4",
-      "tags": [
-        "IDE",
-        "多步编辑",
-        "上下文"
-      ],
-      "website": "https://windsurf.com",
       "created_at": "2026-12-26 10:00:00.000"
     },
     {
@@ -1033,24 +998,6 @@
       "created_at": "2026-12-26 10:00:00.000"
     },
     {
-      "id": "agent-codebuddy",
-      "type": "agent",
-      "name": "腾讯 CodeBuddy",
-      "vendor": "腾讯",
-      "version": "系列",
-      "tagline": "研发全流程智能体与代码协同",
-      "description": "腾讯 CodeBuddy 是 腾讯 维护的 智能体，已纳入「Agent 多步任务基准」对象目录，尚未录入测评结果。",
-      "logo_text": "CB",
-      "accent": "#0052d9",
-      "tags": [
-        "研发协同",
-        "代码",
-        "企业"
-      ],
-      "website": "https://copilot.tencent.com",
-      "created_at": "2026-12-26 10:00:00.000"
-    },
-    {
       "id": "agent-lobsterai",
       "type": "agent",
       "name": "LobsterAI（有道龙虾）",
@@ -1125,11 +1072,11 @@
     {
       "id": "agent-workbuddy",
       "type": "agent",
-      "name": "腾讯 WorkBuddy",
+      "name": "WorkBuddy",
       "vendor": "腾讯",
       "version": "系列",
       "tagline": "全场景桌面端 AI 办公智能体",
-      "description": "腾讯 WorkBuddy 是 腾讯 维护的 智能体，已纳入「Agent 多步任务基准」对象目录，尚未录入测评结果。",
+      "description": "WorkBuddy 是 腾讯 维护的 智能体，已纳入「Agent 多步任务基准」对象目录，尚未录入测评结果。",
       "logo_text": "WB",
       "accent": "#0052d9",
       "tags": [
@@ -1245,7 +1192,7 @@
         "代码",
         "自主开发"
       ],
-      "website": "https://www.trae.com.cn",
+      "website": "https://www.trae.cn",
       "created_at": "2026-12-26 10:00:00.000"
     },
     {
@@ -1317,7 +1264,7 @@
         "长上下文",
         "代码"
       ],
-      "website": "https://platform.moonshot.cn",
+      "website": "https://platform.kimi.com",
       "created_at": "2026-12-26 10:00:00.000"
     },
     {
@@ -1353,7 +1300,7 @@
         "沙箱",
         "自主开发"
       ],
-      "website": "https://www.all-hands.dev",
+      "website": "https://www.openhands.dev",
       "created_at": "2026-12-26 10:00:00.000"
     },
     {
@@ -1407,7 +1354,7 @@
         "MCP",
         "开发者"
       ],
-      "website": "https://block.github.io/goose/",
+      "website": "https://goose-docs.ai",
       "created_at": "2026-12-26 10:00:00.000"
     },
     {
@@ -1443,7 +1390,7 @@
         "工程任务",
         "PR"
       ],
-      "website": "https://www.factory.ai",
+      "website": "https://factory.com",
       "created_at": "2026-12-26 10:00:00.000"
     },
     {
@@ -1497,7 +1444,7 @@
         "UI 生成",
         "部署"
       ],
-      "website": "https://v0.dev",
+      "website": "https://v0.app",
       "created_at": "2026-12-26 10:00:00.000"
     },
     {
@@ -1597,7 +1544,7 @@
       "vendor": "LangChain",
       "version": "开源",
       "tagline": "LLM 应用编排与链式调用框架",
-      "description": "LangChain 是 LangChain 维护的 开源项目，已纳入「开源工具实用任务基准」对象目录，尚未录入测评结果。",
+      "description": "LangChain 是 LangChain 维护的开源项目。LLM 应用编排与链式调用框架。构建大模型应用的编排框架，提供模型接入、提示词模板、检索增强、工具调用、状态管理和智能体流程等组件，适合串联多步骤 AI 任务。",
       "logo_text": "LC",
       "accent": "#1c7ed6",
       "tags": [
@@ -1615,7 +1562,7 @@
       "vendor": "LlamaIndex",
       "version": "开源",
       "tagline": "数据接入与 RAG 索引框架",
-      "description": "LlamaIndex 是 LlamaIndex 维护的 开源项目，已纳入「开源工具实用任务基准」对象目录，尚未录入测评结果。",
+      "description": "LlamaIndex 是 LlamaIndex 维护的开源项目。数据接入与 RAG 索引框架。面向大模型的数据与检索增强框架，提供文档解析、索引构建、检索器和查询引擎，用于把私有数据接入问答、智能体和知识管理应用。",
       "logo_text": "LI",
       "accent": "#7c3aed",
       "tags": [
@@ -1633,7 +1580,7 @@
       "vendor": "Ollama",
       "version": "开源",
       "tagline": "本地一键运行开源大模型",
-      "description": "Ollama 是 Ollama 维护的 开源项目，已纳入「开源工具实用任务基准」对象目录，尚未录入测评结果。",
+      "description": "Ollama 是 Ollama 维护的开源项目。本地一键运行开源大模型。在本地电脑或服务器运行开源大模型的工具，一条命令完成模型下载、加载和服务，提供 OpenAI 兼容接口与桌面客户端。",
       "logo_text": "OL",
       "accent": "#111827",
       "tags": [
@@ -1651,7 +1598,7 @@
       "vendor": "vLLM Project",
       "version": "开源",
       "tagline": "高吞吐大模型推理与服务框架",
-      "description": "vLLM 是 vLLM Project 维护的 开源项目，已纳入「开源工具实用任务基准」对象目录，尚未录入测评结果。",
+      "description": "vLLM 是 vLLM Project 维护的开源项目。高吞吐大模型推理与服务框架。高吞吐大模型推理与服务引擎，采用 PagedAttention 等内存管理技术提升 GPU 利用率，支持连续批处理、多模型和 OpenAI 兼容接口。",
       "logo_text": "VL",
       "accent": "#2563eb",
       "tags": [
@@ -1669,7 +1616,7 @@
       "vendor": "Hugging Face",
       "version": "开源",
       "tagline": "模型加载、训练与推理统一库",
-      "description": "Transformers 是 Hugging Face 维护的 开源项目，已纳入「开源工具实用任务基准」对象目录，尚未录入测评结果。",
+      "description": "Transformers 是 Hugging Face 维护的开源项目。模型加载、训练与推理统一库。Hugging Face 的模型工具库，统一加载和调用文本、图像、音频等多模态预训练模型，支持训练、微调、流水线和推理。",
       "logo_text": "HF",
       "accent": "#f59e0b",
       "tags": [
@@ -1687,7 +1634,7 @@
       "vendor": "ggml",
       "version": "开源",
       "tagline": "C/C++ 轻量本地推理引擎",
-      "description": "llama.cpp 是 ggml 维护的 开源项目，已纳入「开源工具实用任务基准」对象目录，尚未录入测评结果。",
+      "description": "llama.cpp 是 ggml 维护的开源项目。C/C++ 轻量本地推理引擎。使用 C/C++ 实现的轻量大模型推理引擎，支持 GGUF 模型格式与 CPU、GPU 混合运行，常用于个人电脑和边缘设备上的本地模型部署。",
       "logo_text": "LP",
       "accent": "#0f766e",
       "tags": [
@@ -1705,7 +1652,7 @@
       "vendor": "SGLang Project",
       "version": "开源",
       "tagline": "结构化生成与高性能推理运行时",
-      "description": "SGLang 是 SGLang Project 维护的 开源项目，已纳入「开源工具实用任务基准」对象目录，尚未录入测评结果。",
+      "description": "SGLang 是 SGLang Project 维护的开源项目。结构化生成与高性能推理运行时。大模型推理与服务运行时，优化结构化生成、批处理和 GPU 利用率，支持 OpenAI 兼容接口与多种主流开源模型。",
       "logo_text": "SG",
       "accent": "#dc2626",
       "tags": [
@@ -1723,7 +1670,7 @@
       "vendor": "PyTorch Foundation",
       "version": "开源",
       "tagline": "深度学习训练与推理基础框架",
-      "description": "PyTorch 是 PyTorch Foundation 维护的 开源项目，已纳入「开源工具实用任务基准」对象目录，尚未录入测评结果。",
+      "description": "PyTorch 是 PyTorch Foundation 维护的开源项目。深度学习训练与推理基础框架。开源深度学习框架，提供动态计算图、自动求导、GPU 加速和丰富的模型组件，覆盖训练、推理、部署及科学研究。",
       "logo_text": "PT",
       "accent": "#ee4c2c",
       "tags": [
@@ -1741,7 +1688,7 @@
       "vendor": "Comfy Org",
       "version": "开源",
       "tagline": "节点式图像生成工作流",
-      "description": "ComfyUI 是 Comfy Org 维护的 开源项目，已纳入「开源工具实用任务基准」对象目录，尚未录入测评结果。",
+      "description": "ComfyUI 是 Comfy Org 维护的开源项目。节点式图像生成工作流。基于节点流程的图像与视频生成工具，通过连接模型、采样器、提示词和图像处理节点搭建工作流，适合精细控制生成过程与安装扩展插件。",
       "logo_text": "CU",
       "accent": "#18181b",
       "tags": [
@@ -1759,7 +1706,7 @@
       "vendor": "AUTOMATIC1111",
       "version": "开源",
       "tagline": "本地生图 Web 界面与插件生态",
-      "description": "Stable Diffusion WebUI 是 AUTOMATIC1111 维护的 开源项目，已纳入「开源工具实用任务基准」对象目录，尚未录入测评结果。",
+      "description": "Stable Diffusion WebUI 是 AUTOMATIC1111 维护的开源项目。本地生图 Web 界面与插件生态。Stable Diffusion 的本地图像生成界面，提供文生图、图生图、局部重绘、放大和模型插件管理，适合在电脑上调试生成参数。",
       "logo_text": "SW",
       "accent": "#7c3aed",
       "tags": [
@@ -1777,7 +1724,7 @@
       "vendor": "Zilliz",
       "version": "开源",
       "tagline": "分布式向量数据库",
-      "description": "Milvus 是 Zilliz 维护的 开源项目，已纳入「开源工具实用任务基准」对象目录，尚未录入测评结果。",
+      "description": "Milvus 是 Zilliz 维护的开源项目。分布式向量数据库。面向大规模向量数据的开源数据库，支持相似度检索、标量与向量混合查询、分区和分布式部署，常用于 RAG、推荐与图像搜索。",
       "logo_text": "MV",
       "accent": "#0891b2",
       "tags": [
@@ -1795,7 +1742,7 @@
       "vendor": "Qdrant",
       "version": "开源",
       "tagline": "向量检索与混合过滤引擎",
-      "description": "Qdrant 是 Qdrant 维护的 开源项目，已纳入「开源工具实用任务基准」对象目录，尚未录入测评结果。",
+      "description": "Qdrant 是 Qdrant 维护的开源项目。向量检索与混合过滤引擎。开源向量数据库与检索引擎，支持过滤检索、混合搜索、稀疏向量和多向量表示，提供 Python 等客户端并可容器化部署。",
       "logo_text": "QD",
       "accent": "#dc2626",
       "tags": [
@@ -1813,7 +1760,7 @@
       "vendor": "Chroma",
       "version": "开源",
       "tagline": "轻量嵌入式向量数据库",
-      "description": "Chroma 是 Chroma 维护的 开源项目，已纳入「开源工具实用任务基准」对象目录，尚未录入测评结果。",
+      "description": "Chroma 是 Chroma 维护的开源项目。轻量嵌入式向量数据库。面向 AI 应用的开源向量数据库，用于存储文本、图片等内容的向量表示，支持相似度检索、元数据过滤和混合检索，可嵌入式使用。",
       "logo_text": "CH",
       "accent": "#16a34a",
       "tags": [
@@ -1831,7 +1778,7 @@
       "vendor": "Meta",
       "version": "开源",
       "tagline": "高效相似度检索与索引库",
-      "description": "FAISS 是 Meta 维护的 开源项目，已纳入「开源工具实用任务基准」对象目录，尚未录入测评结果。",
+      "description": "FAISS 是 Meta 维护的开源项目。高效相似度检索与索引库。Meta 开源的相似度检索与向量索引库，支持多种向量索引结构和 GPU 加速，常用于推荐、语义检索和图像检索等大规模近邻搜索场景。",
       "logo_text": "FS",
       "accent": "#0668e1",
       "tags": [
@@ -1849,7 +1796,7 @@
       "vendor": "Open WebUI",
       "version": "开源",
       "tagline": "自托管 AI 对话前端",
-      "description": "Open WebUI 是 Open WebUI 维护的 开源项目，已纳入「开源工具实用任务基准」对象目录，尚未录入测评结果。",
+      "description": "Open WebUI 是 Open WebUI 维护的开源项目。自托管 AI 对话前端。可自托管的 AI 对话与模型管理前端，支持连接 Ollama 等模型服务，提供多用户、知识库、工具调用、提示词和权限管理。",
       "logo_text": "OW",
       "accent": "#111827",
       "tags": [
@@ -1867,7 +1814,7 @@
       "vendor": "LobeHub",
       "version": "开源",
       "tagline": "开源多模型对话与插件客户端",
-      "description": "LobeChat 是 LobeHub 维护的 开源项目，已纳入「开源工具实用任务基准」对象目录，尚未录入测评结果。",
+      "description": "LobeChat 是 LobeHub 维护的开源项目。开源多模型对话与插件客户端。多模型桌面 AI 工作台，聚合多家在线模型与本地模型，支持知识库、联网搜索、插件、MCP 和智能体功能，提供跨平台客户端。",
       "logo_text": "LB",
       "accent": "#2563eb",
       "tags": [
@@ -1875,7 +1822,7 @@
         "对话客户端",
         "插件"
       ],
-      "website": "https://github.com/lobehub/lobe-chat",
+      "website": "https://github.com/lobehub/lobehub",
       "created_at": "2026-12-26 10:00:00.000"
     },
     {
@@ -1885,7 +1832,7 @@
       "vendor": "InfiniFlow",
       "version": "开源",
       "tagline": "基于深度文档理解的 RAG 引擎",
-      "description": "RAGFlow 是 InfiniFlow 维护的 开源项目，已纳入「开源工具实用任务基准」对象目录，尚未录入测评结果。",
+      "description": "RAGFlow 是 InfiniFlow 维护的开源项目。基于深度文档理解的 RAG 引擎。面向复杂文档的检索增强生成引擎，结合文档解析、知识索引和检索问答，支持 PDF、Word 等格式及引用溯源，可本地部署。",
       "logo_text": "RF",
       "accent": "#4f46e5",
       "tags": [
@@ -1903,7 +1850,7 @@
       "vendor": "Mintplex Labs",
       "version": "开源",
       "tagline": "本地知识库与文档对话工作台",
-      "description": "AnythingLLM 是 Mintplex Labs 维护的 开源项目，已纳入「开源工具实用任务基准」对象目录，尚未录入测评结果。",
+      "description": "AnythingLLM 是 Mintplex Labs 维护的开源项目。本地知识库与文档对话工作台。面向团队与个人的一体化 AI 工作台，可将文档、网页和知识库接入大模型，提供对话、检索问答、智能体与 API 服务，支持本地模型和多种云端模型。",
       "logo_text": "AL",
       "accent": "#0d9488",
       "tags": [
@@ -1921,7 +1868,7 @@
       "vendor": "n8n",
       "version": "开源",
       "tagline": "工作流自动化与 AI 节点编排",
-      "description": "n8n 是 n8n 维护的 开源项目，已纳入「开源工具实用任务基准」对象目录，尚未录入测评结果。",
+      "description": "n8n 是 n8n 维护的开源项目。工作流自动化与 AI 节点编排。开源工作流自动化平台，通过可视化节点连接应用、API、数据库和 AI 模型，支持定时触发、条件分支与人工审核，可自托管运行。",
       "logo_text": "N8",
       "accent": "#ea4b71",
       "tags": [
@@ -1939,7 +1886,7 @@
       "vendor": "Langflow",
       "version": "开源",
       "tagline": "可视化搭建 LLM 应用与流程",
-      "description": "Langflow 是 Langflow 维护的 开源项目，已纳入「开源工具实用任务基准」对象目录，尚未录入测评结果。",
+      "description": "Langflow 是 Langflow 维护的开源项目。可视化搭建 LLM 应用与流程。LangChain 的可视化开发界面，通过拖拽组件搭建提示词、检索、模型调用和智能体流程，便于快速原型开发、调试与分享。",
       "logo_text": "LF",
       "accent": "#7c3aed",
       "tags": [
@@ -1957,7 +1904,7 @@
       "vendor": "BerriAI",
       "version": "开源",
       "tagline": "统一多模型 API 网关与代理",
-      "description": "LiteLLM 是 BerriAI 维护的 开源项目，已纳入「开源工具实用任务基准」对象目录，尚未录入测评结果。",
+      "description": "LiteLLM 是 BerriAI 维护的开源项目。统一多模型 API 网关与代理。统一的大模型 API 网关与代理，将不同厂商的模型接口转换为 OpenAI 兼容格式，支持密钥管理、负载均衡、限流、预算和调用日志。",
       "logo_text": "LT",
       "accent": "#f97316",
       "tags": [
@@ -1975,7 +1922,7 @@
       "vendor": "Langfuse",
       "version": "开源",
       "tagline": "LLM 应用可观测与评测平台",
-      "description": "Langfuse 是 Langfuse 维护的 开源项目，已纳入「开源工具实用任务基准」对象目录，尚未录入测评结果。",
+      "description": "Langfuse 是 Langfuse 维护的开源项目。LLM 应用可观测与评测平台。大模型应用的开源可观测与评测平台，记录调用链路、Token、成本和延迟，支持提示词管理、数据集评测、标注与线上效果分析。",
       "logo_text": "LU",
       "accent": "#0f766e",
       "tags": [
@@ -1993,7 +1940,7 @@
       "vendor": "Hugging Face",
       "version": "开源",
       "tagline": "快速构建模型演示界面",
-      "description": "Gradio 是 Hugging Face 维护的 开源项目，已纳入「开源工具实用任务基准」对象目录，尚未录入测评结果。",
+      "description": "Gradio 是 Hugging Face 维护的开源项目。快速构建模型演示界面。用 Python 快速搭建机器学习模型演示与交互界面的框架，支持文本、图片、音频等输入输出，可分享演示链接并嵌入其他应用。",
       "logo_text": "GR",
       "accent": "#f59e0b",
       "tags": [
@@ -2011,7 +1958,7 @@
       "vendor": "Streamlit",
       "version": "开源",
       "tagline": "数据应用快速开发框架",
-      "description": "Streamlit 是 Streamlit 维护的 开源项目，已纳入「开源工具实用任务基准」对象目录，尚未录入测评结果。",
+      "description": "Streamlit 是 Streamlit 维护的开源项目。数据应用快速开发框架。用 Python 快速构建数据应用的框架，无需单独开发前端即可生成图表、表单和交互页面，常用于模型演示与数据分析工具。",
       "logo_text": "ST",
       "accent": "#ef4444",
       "tags": [
@@ -2029,7 +1976,7 @@
       "vendor": "Unsloth AI",
       "version": "开源",
       "tagline": "高效大模型微调与训练加速",
-      "description": "Unsloth 是 Unsloth AI 维护的 开源项目，已纳入「开源工具实用任务基准」对象目录，尚未录入测评结果。",
+      "description": "Unsloth 是 Unsloth AI 维护的开源项目。高效大模型微调与训练加速。大模型微调与训练加速工具，通过优化显存占用和训练流程降低显存需求，支持 QLoRA 等微调方式与主流开源模型。",
       "logo_text": "UN",
       "accent": "#18181b",
       "tags": [
@@ -2047,7 +1994,7 @@
       "vendor": "Ray Project",
       "version": "开源",
       "tagline": "分布式 AI 计算与训练调度框架",
-      "description": "Ray 是 Ray Project 维护的 开源项目，已纳入「开源工具实用任务基准」对象目录，尚未录入测评结果。",
+      "description": "Ray 是 Ray Project 维护的开源项目。分布式 AI 计算与训练调度框架。分布式计算框架，用于扩展 Python 与 AI 工作负载，支持多机多 GPU 任务调度、并行训练、模型服务和超参数搜索。",
       "logo_text": "RY",
       "accent": "#0284c7",
       "tags": [

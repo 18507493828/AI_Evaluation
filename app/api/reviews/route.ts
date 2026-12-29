@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server';
 import { weightedTotalScore } from '@/lib/analytics';
 import { requireUser } from '@/lib/auth';
 import { createJudgment, createReviewTask, loadDatabase, submitReview, updateJudgment } from '@/lib/repo';
-import type { EvalDatabase, JudgmentScore, ReviewTask } from '@/lib/types';
+import { DIMENSION_LABELS, DIMENSIONS_BY_TYPE, type EvalDatabase, type JudgmentScore, type ReviewTask } from '@/lib/types';
 
 export const dynamic = 'force-dynamic';
 
@@ -136,6 +136,60 @@ export async function POST(req: Request) {
         right_run_item_id: body.right_run_item_id,
       });
       return NextResponse.json({ ok: true }, { status: 201 });
+    }
+
+    if (body.action === 'dimension') {
+      const auth = await requireUser();
+      if (!auth.user) return NextResponse.json({ error: auth.error }, { status: auth.status });
+      const subjectId = String(body.subject_id || '');
+      const dimension = String(body.dimension || '');
+      const score = Number(body.score);
+      const note = String(body.note || '').trim();
+      if (!subjectId || !dimension) return NextResponse.json({ error: '对象与维度必填' }, { status: 400 });
+      if (!Number.isFinite(score) || score < 0 || score > 100) {
+        return NextResponse.json({ error: '评分需为 0-100 之间的数字' }, { status: 400 });
+      }
+      const db = await loadDatabase();
+      const subject = db.subjects.find((s) => s.id === subjectId);
+      if (!subject) return NextResponse.json({ error: '被测对象不存在' }, { status: 404 });
+      const dimDef = DIMENSIONS_BY_TYPE[subject.type].find((d) => d.key === dimension);
+      if (!dimDef) return NextResponse.json({ error: '该维度不属于当前赛道' }, { status: 400 });
+      const dataset = db.datasets.find((d) => d.subject_type === subject.type);
+      const item = dataset ? db.dataset_items.find((i) => i.dataset_id === dataset.id) : undefined;
+      if (!item) return NextResponse.json({ error: '该赛道缺少题库题目' }, { status: 400 });
+
+      const judgeId = `u:${auth.user.id}:dim:${dimension}`;
+      const judgeName = `开发者测评 · ${auth.user.nickname || '匿名'}`;
+      const label = DIMENSION_LABELS[dimension] || dimension;
+      const rationale = note || `开发者给「${label}」维度打分 ${score} 分`;
+      const scores: JudgmentScore[] = [{ dimension, score, weight: dimDef.weight }];
+      const existing = db.judgments.find(
+        (j) =>
+          j.subject_id === subject.id &&
+          j.dataset_item_id === item.id &&
+          j.source_type === 'human' &&
+          j.judge_id === judgeId
+      );
+      if (existing) {
+        await updateJudgment({
+          id: existing.id,
+          judge_name: judgeName,
+          total_score: weightedTotalScore(scores),
+          rationale,
+          scores,
+        });
+        return NextResponse.json({ ok: true, updated: true });
+      }
+      await createJudgment({
+        subject_id: subject.id,
+        dataset_item_id: item.id,
+        source_type: 'human',
+        judge_id: judgeId,
+        judge_name: judgeName,
+        scores,
+        rationale,
+      });
+      return NextResponse.json({ ok: true, updated: false });
     }
 
     const auth = await requireUser();

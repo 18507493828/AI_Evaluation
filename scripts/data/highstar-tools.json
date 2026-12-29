@@ -1,0 +1,1046 @@
+{
+  "generated_at": "2026-12-29",
+  "anchor": 225047,
+  "tools": [
+    {
+      "id": "tool-markitdown",
+      "type": "tool",
+      "name": "MarkItDown",
+      "vendor": "Microsoft",
+      "version": "开源",
+      "tagline": "把 PDF、Office 等文档转成 LLM 可读的 Markdown",
+      "description": "MarkItDown 是 Microsoft 维护的开源项目，超轻量文档转换工具，支持 PDF、Word、Excel、PPT、图片等转 Markdown，便于喂给大模型与检索管线。GitHub 当前 205,150 Stars、15,824 Fork、1,044 个未关闭 Issue，主语言 Python，MIT 许可，最近提交 2026-12-14。官方简介：Python tool for converting files and office documents to Markdown.",
+      "logo_text": "MI",
+      "accent": "#2563eb",
+      "tags": [
+        "开源",
+        "文档转换",
+        "Markdown"
+      ],
+      "website": "https://github.com/microsoft/markitdown",
+      "gh": {
+        "stars": 205150,
+        "forks": 15824,
+        "issues": 1044,
+        "language": "Python",
+        "license": "MIT",
+        "pushed_at": "2026-12-14",
+        "url": "https://github.com/microsoft/markitdown"
+      }
+    },
+    {
+      "id": "tool-moneyprinter",
+      "type": "tool",
+      "name": "MoneyPrinterTurbo",
+      "vendor": "harry0703",
+      "version": "开源",
+      "tagline": "输入主题一键生成高清短视频",
+      "description": "MoneyPrinterTurbo 是 harry0703 维护的开源项目，基于大模型与自动化工作流，输入主题或关键词即可生成文案、素材、配音与字幕并合成高清短视频。GitHub 当前 151,194 Stars、24,463 Fork、121 个未关闭 Issue，主语言 Python，MIT 许可，最近提交 2026-12-28。官方简介：利用 AI 大模型和自动化工作流，根据主题或关键词一键生成高清短视频。Generate HD short videos from a topic or keyword with an automated AI workflow.",
+      "logo_text": "MP",
+      "accent": "#e8590c",
+      "tags": [
+        "开源",
+        "短视频",
+        "内容生成"
+      ],
+      "website": "https://github.com/harry0703/MoneyPrinterTurbo",
+      "gh": {
+        "stars": 151194,
+        "forks": 24463,
+        "issues": 121,
+        "language": "Python",
+        "license": "MIT",
+        "pushed_at": "2026-12-28",
+        "url": "https://github.com/harry0703/MoneyPrinterTurbo"
+      }
+    },
+    {
+      "id": "tool-tradingagents",
+      "type": "tool",
+      "name": "TradingAgents",
+      "vendor": "Tauric Research",
+      "version": "开源",
+      "tagline": "多智能体金融研究与交易分析框架",
+      "description": "TradingAgents 是 Tauric Research 维护的开源项目，用多个分工明确的 Agent（基本面、情绪、新闻、交易员、风控）协作完成金融研究与交易决策分析。GitHub 当前 127,704 Stars、24,310 Fork、201 个未关闭 Issue，主语言 TypeScript，Apache-2.0 许可，最近提交 2026-12-23。官方简介：TradingAgents: Towards Agentic Finance Research",
+      "logo_text": "TA",
+      "accent": "#0b7285",
+      "tags": [
+        "开源",
+        "金融",
+        "多智能体"
+      ],
+      "website": "https://github.com/TauricResearch/TradingAgents",
+      "gh": {
+        "stars": 127704,
+        "forks": 24310,
+        "issues": 201,
+        "language": "TypeScript",
+        "license": "Apache-2.0",
+        "pushed_at": "2026-12-23",
+        "url": "https://github.com/TauricResearch/TradingAgents"
+      }
+    },
+    {
+      "id": "tool-whisper",
+      "type": "tool",
+      "name": "Whisper",
+      "vendor": "OpenAI",
+      "version": "开源",
+      "tagline": "多语种语音识别模型",
+      "description": "Whisper 是 OpenAI 维护的开源项目，OpenAI 开源的语音识别与翻译模型，多语种转写与时间戳对齐，支持本地部署与微调。GitHub 当前 116,711 Stars、14,171 Fork、240 个未关闭 Issue，主语言 Python，MIT 许可，最近提交 2026-08-31。官方简介：Robust Speech Recognition via Large-Scale Weak Supervision",
+      "logo_text": "WH",
+      "accent": "#111827",
+      "tags": [
+        "开源",
+        "语音识别",
+        "多语种"
+      ],
+      "website": "https://github.com/openai/whisper",
+      "gh": {
+        "stars": 116711,
+        "forks": 14171,
+        "issues": 240,
+        "language": "Python",
+        "license": "MIT",
+        "pushed_at": "2026-08-31",
+        "url": "https://github.com/openai/whisper"
+      }
+    },
+    {
+      "id": "tool-scrapling",
+      "type": "tool",
+      "name": "Scrapling",
+      "vendor": "D4Vinci",
+      "version": "开源",
+      "tagline": "自适应网页抓取框架",
+      "description": "Scrapling 是 D4Vinci 维护的开源项目，Python 爬虫框架，支持单次请求到大规模并发抓取，自带反检测与自适应元素定位。GitHub 当前 110,906 Stars、11,717 Fork、19 个未关闭 Issue，主语言 Python，BSD-3-Clause 许可，最近提交 2026-12-26。官方简介：🕷️ The BEST Web Scraping framework that handles everything from a single request to a full-scale crawl! Don't be shy, join here: https://discord.gg/EMgGbDceNQ and follow here for daily tips and tricks: https://x.com/Scrapling_dev",
+      "logo_text": "SC",
+      "accent": "#5f3dc4",
+      "tags": [
+        "开源",
+        "爬虫",
+        "数据采集"
+      ],
+      "website": "https://github.com/D4Vinci/Scrapling",
+      "gh": {
+        "stars": 110906,
+        "forks": 11717,
+        "issues": 19,
+        "language": "Python",
+        "license": "BSD-3-Clause",
+        "pushed_at": "2026-12-26",
+        "url": "https://github.com/D4Vinci/Scrapling"
+      }
+    },
+    {
+      "id": "tool-crawl4ai",
+      "type": "tool",
+      "name": "Crawl4AI",
+      "vendor": "UncleCode",
+      "version": "开源",
+      "tagline": "面向大模型的网页抓取与结构化提取",
+      "description": "Crawl4AI 是 UncleCode 维护的开源项目，把网页抓取、清洗并转成结构化数据或 Markdown，专为 RAG 与 LLM 数据管线设计。GitHub 当前 89,541 Stars、9,427 Fork、484 个未关闭 Issue，主语言 Python，Apache-2.0 许可，最近提交 2026-12-25。官方简介：Official Crawl4AI Cloud: a hosted web scraping, extraction, and search API for AI agents. Free API key, 1,000 credits a month, no card. Fully open source: this repo is the Apache-2.0 crawler that powers it, and you can self-host it.",
+      "logo_text": "C4",
+      "accent": "#1971c2",
+      "tags": [
+        "开源",
+        "爬虫",
+        "RAG"
+      ],
+      "website": "https://github.com/unclecode/crawl4ai",
+      "gh": {
+        "stars": 89541,
+        "forks": 9427,
+        "issues": 484,
+        "language": "Python",
+        "license": "Apache-2.0",
+        "pushed_at": "2026-12-25",
+        "url": "https://github.com/unclecode/crawl4ai"
+      }
+    },
+    {
+      "id": "tool-mineru",
+      "type": "tool",
+      "name": "MinerU",
+      "vendor": "OpenDataLab",
+      "version": "开源",
+      "tagline": "复杂 PDF 与 Office 文档解析为 Markdown/JSON",
+      "description": "MinerU 是 OpenDataLab 维护的开源项目，面向复杂版面的文档解析工具，把 PDF、Office 文档转成 LLM 可用的 Markdown 与 JSON，支持公式与表格。GitHub 当前 88,488 Stars、7,170 Fork、45 个未关闭 Issue，主语言 Python，NOASSERTION 许可，最近提交 2026-12-29。官方简介：Transforms complex documents like PDFs and Office docs into LLM-ready markdown/JSON for your Agentic workflows.",
+      "logo_text": "MU",
+      "accent": "#2b8a3e",
+      "tags": [
+        "开源",
+        "文档解析",
+        "PDF"
+      ],
+      "website": "https://github.com/opendatalab/MinerU",
+      "gh": {
+        "stars": 88488,
+        "forks": 7170,
+        "issues": 45,
+        "language": "Python",
+        "license": "NOASSERTION",
+        "pushed_at": "2026-12-29",
+        "url": "https://github.com/opendatalab/MinerU"
+      }
+    },
+    {
+      "id": "tool-docling",
+      "type": "tool",
+      "name": "Docling",
+      "vendor": "IBM",
+      "version": "开源",
+      "tagline": "文档解析与结构化，供生成式 AI 使用",
+      "description": "Docling 是 IBM 维护的开源项目，IBM 开源的文档解析库，把 PDF、DOCX、PPTX、HTML 等转成统一结构化文档，便于 RAG 与抽取。GitHub 当前 72,550 Stars、5,821 Fork、1,599 个未关闭 Issue，主语言 Python，MIT 许可，最近提交 2026-12-28。官方简介：Get your documents ready for gen AI",
+      "logo_text": "DO",
+      "accent": "#1c7ed6",
+      "tags": [
+        "开源",
+        "文档解析",
+        "IBM"
+      ],
+      "website": "https://github.com/docling-project/docling",
+      "gh": {
+        "stars": 72550,
+        "forks": 5821,
+        "issues": 1599,
+        "language": "Python",
+        "license": "MIT",
+        "pushed_at": "2026-12-28",
+        "url": "https://github.com/docling-project/docling"
+      }
+    },
+    {
+      "id": "tool-pdfmathtranslate",
+      "type": "tool",
+      "name": "PDFMathTranslate",
+      "vendor": "PDFMathTranslate",
+      "version": "开源",
+      "tagline": "保留排版的 PDF 论文翻译",
+      "description": "PDFMathTranslate 是 PDFMathTranslate 维护的开源项目，基于 AI 的 PDF 全文翻译工具，保留公式、图表与目录等原有排版，支持双语对照。GitHub 当前 39,322 Stars、3,530 Fork、181 个未关闭 Issue，主语言 Python，AGPL-3.0 许可，最近提交 2026-12-29。官方简介：[EMNLP 2025 Demo] PDF scientific paper translation with preserved formats - 基于 AI 完整保留排版的 PDF 文档全文双语翻译，支持 Google/DeepL/Ollama/OpenAI 等服务，提供 CLI/GUI/MCP/Docker/Zotero",
+      "logo_text": "PT",
+      "accent": "#c2255c",
+      "tags": [
+        "开源",
+        "PDF翻译",
+        "排版保留"
+      ],
+      "website": "https://github.com/PDFMathTranslate/PDFMathTranslate",
+      "gh": {
+        "stars": 39322,
+        "forks": 3530,
+        "issues": 181,
+        "language": "Python",
+        "license": "AGPL-3.0",
+        "pushed_at": "2026-12-29",
+        "url": "https://github.com/PDFMathTranslate/PDFMathTranslate"
+      }
+    },
+    {
+      "id": "tool-chrome-devtools-mcp",
+      "type": "tool",
+      "name": "Chrome DevTools MCP",
+      "vendor": "Google Chrome",
+      "version": "开源",
+      "tagline": "让编码 Agent 操控 Chrome 开发者工具",
+      "description": "Chrome DevTools MCP 是 Google Chrome 维护的开源项目，开源的 MCP 服务，让编码 Agent 读取性能追踪、DOM、网络与控制台并驱动浏览器调试。GitHub 当前 64,922 Stars、4,623 Fork、0 个未关闭 Issue，主语言 TypeScript，BSD-3-Clause 许可，最近提交 2026-12-28。官方简介：Chrome DevTools for coding agents",
+      "logo_text": "CD",
+      "accent": "#f59f00",
+      "tags": [
+        "开源",
+        "MCP",
+        "调试"
+      ],
+      "website": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+      "gh": {
+        "stars": 64922,
+        "forks": 4623,
+        "issues": 0,
+        "language": "TypeScript",
+        "license": "BSD-3-Clause",
+        "pushed_at": "2026-12-28",
+        "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp"
+      }
+    },
+    {
+      "id": "tool-playwright-mcp",
+      "type": "tool",
+      "name": "Playwright MCP",
+      "vendor": "Microsoft",
+      "version": "开源",
+      "tagline": "Playwright 浏览器自动化 MCP 服务",
+      "description": "Playwright MCP 是 Microsoft 维护的开源项目，基于 Playwright 的无障碍树驱动浏览器，给 Agent 提供页面导航、点击、填表与截图等能力。GitHub 当前 41,618 Stars、3,699 Fork、0 个未关闭 Issue，主语言 TypeScript，Apache-2.0 许可，最近提交 2026-12-28。官方简介：Playwright MCP server",
+      "logo_text": "PW",
+      "accent": "#2f9e44",
+      "tags": [
+        "开源",
+        "MCP",
+        "浏览器自动化"
+      ],
+      "website": "https://github.com/microsoft/playwright-mcp",
+      "gh": {
+        "stars": 41618,
+        "forks": 3699,
+        "issues": 0,
+        "language": "TypeScript",
+        "license": "Apache-2.0",
+        "pushed_at": "2026-12-28",
+        "url": "https://github.com/microsoft/playwright-mcp"
+      }
+    },
+    {
+      "id": "tool-stagehand",
+      "type": "tool",
+      "name": "Stagehand",
+      "vendor": "Browserbase",
+      "version": "开源",
+      "tagline": "面向 AI 的网页操作与数据提取 SDK",
+      "description": "Stagehand 是 Browserbase 维护的开源项目，浏览器自动化 SDK，用自然语言动作与可编程逻辑混合控制页面，适合数据抽取和流程自动化。GitHub 当前 26,438 Stars、1,907 Fork、537 个未关闭 Issue，主语言 TypeScript，MIT 许可，最近提交 2026-12-24。官方简介：The SDK to extract data and interact with any site on the web. Get started with Claude Code, Codex, Eve, Mastra, and more.",
+      "logo_text": "SH",
+      "accent": "#3b5bdb",
+      "tags": [
+        "开源",
+        "浏览器自动化",
+        "SDK"
+      ],
+      "website": "https://github.com/browserbase/stagehand",
+      "gh": {
+        "stars": 26438,
+        "forks": 1907,
+        "issues": 537,
+        "language": "TypeScript",
+        "license": "MIT",
+        "pushed_at": "2026-12-24",
+        "url": "https://github.com/browserbase/stagehand"
+      }
+    },
+    {
+      "id": "tool-crewai",
+      "type": "tool",
+      "name": "CrewAI",
+      "vendor": "CrewAI",
+      "version": "开源",
+      "tagline": "角色化多智能体编排框架",
+      "description": "CrewAI 是 CrewAI 维护的开源项目，Python 多智能体框架，以角色、任务和协作流程编排 Agent 团队完成复杂工作。GitHub 当前 62,362 Stars、9,687 Fork、1,932 个未关闭 Issue，主语言 Python，MIT 许可，最近提交 2026-12-28。官方简介：Framework for orchestrating role-playing, autonomous AI agents. By fostering collaborative intelligence, CrewAI empowers agents to work together seamlessly, tackling complex tasks.",
+      "logo_text": "CR",
+      "accent": "#e8590c",
+      "tags": [
+        "开源",
+        "多智能体",
+        "编排框架"
+      ],
+      "website": "https://github.com/crewAIInc/crewAI",
+      "gh": {
+        "stars": 62362,
+        "forks": 9687,
+        "issues": 1932,
+        "language": "Python",
+        "license": "MIT",
+        "pushed_at": "2026-12-28",
+        "url": "https://github.com/crewAIInc/crewAI"
+      }
+    },
+    {
+      "id": "tool-autogen",
+      "type": "tool",
+      "name": "AutoGen",
+      "vendor": "Microsoft",
+      "version": "开源",
+      "tagline": "多智能体编程框架",
+      "description": "AutoGen 是 Microsoft 维护的开源项目，微软开源的多智能体编程框架，支持多 Agent 对话协作、工具调用与事件驱动工作流。GitHub 当前 62,048 Stars、9,485 Fork、1,168 个未关闭 Issue，主语言 Python，CC-BY-4.0 许可，最近提交 2026-11-12。官方简介：A programming framework for agentic AI",
+      "logo_text": "AG",
+      "accent": "#1c7ed6",
+      "tags": [
+        "开源",
+        "多智能体",
+        "框架"
+      ],
+      "website": "https://github.com/microsoft/autogen",
+      "gh": {
+        "stars": 62048,
+        "forks": 9485,
+        "issues": 1168,
+        "language": "Python",
+        "license": "CC-BY-4.0",
+        "pushed_at": "2026-11-12",
+        "url": "https://github.com/microsoft/autogen"
+      }
+    },
+    {
+      "id": "tool-dspy",
+      "type": "tool",
+      "name": "DSPy",
+      "vendor": "Stanford NLP",
+      "version": "开源",
+      "tagline": "用编程而不是提示词来驱动大模型",
+      "description": "DSPy 是 Stanford NLP 维护的开源项目，把提示词与权重优化抽象成可组合模块，用数据驱动的方式系统优化 LLM 管线。GitHub 当前 39,716 Stars、3,673 Fork、1,033 个未关闭 Issue，主语言 Python，MIT 许可，最近提交 2026-12-28。官方简介：DSPy: The framework for programming—not prompting—language models",
+      "logo_text": "DS",
+      "accent": "#7048e8",
+      "tags": [
+        "开源",
+        "提示词编程",
+        "框架"
+      ],
+      "website": "https://github.com/stanfordnlp/dspy",
+      "gh": {
+        "stars": 39716,
+        "forks": 3673,
+        "issues": 1033,
+        "language": "Python",
+        "license": "MIT",
+        "pushed_at": "2026-12-28",
+        "url": "https://github.com/stanfordnlp/dspy"
+      }
+    },
+    {
+      "id": "tool-agno",
+      "type": "tool",
+      "name": "Agno",
+      "vendor": "Agno",
+      "version": "开源",
+      "tagline": "主动式 Agent 开发平台",
+      "description": "Agno 是 Agno 维护的开源项目，Python Agent 开发平台，构建带记忆、知识、推理与工具调用的多模态 Agent，附带运行时与控制界面。GitHub 当前 43,653 Stars、6,506 Fork、2,189 个未关闭 Issue，主语言 Python，Apache-2.0 许可，最近提交 2026-12-28。官方简介：The proactive agent platform",
+      "logo_text": "AN",
+      "accent": "#0ca678",
+      "tags": [
+        "开源",
+        "Agent框架",
+        "Python"
+      ],
+      "website": "https://github.com/agno-agi/agno",
+      "gh": {
+        "stars": 43653,
+        "forks": 6506,
+        "issues": 2189,
+        "language": "Python",
+        "license": "Apache-2.0",
+        "pushed_at": "2026-12-28",
+        "url": "https://github.com/agno-agi/agno"
+      }
+    },
+    {
+      "id": "tool-smolagents",
+      "type": "tool",
+      "name": "smolagents",
+      "vendor": "Hugging Face",
+      "version": "开源",
+      "tagline": "轻量级代码式 Agent 库",
+      "description": "smolagents 是 Hugging Face 维护的开源项目，Hugging Face 开源的极简 Agent 框架，Agent 通过编写并执行 Python 代码完成任务。GitHub 当前 31,027 Stars、3,406 Fork、659 个未关闭 Issue，主语言 Python，Apache-2.0 许可，最近提交 2026-12-24。官方简介：🤗 smolagents: a barebones library for agents that think in code.",
+      "logo_text": "SM",
+      "accent": "#f59f00",
+      "tags": [
+        "开源",
+        "Agent框架",
+        "Hugging Face"
+      ],
+      "website": "https://github.com/huggingface/smolagents",
+      "gh": {
+        "stars": 31027,
+        "forks": 3406,
+        "issues": 659,
+        "language": "Python",
+        "license": "Apache-2.0",
+        "pushed_at": "2026-12-24",
+        "url": "https://github.com/huggingface/smolagents"
+      }
+    },
+    {
+      "id": "tool-semantic-kernel",
+      "type": "tool",
+      "name": "Semantic Kernel",
+      "vendor": "Microsoft",
+      "version": "开源",
+      "tagline": "企业级 LLM 应用集成 SDK",
+      "description": "Semantic Kernel 是 Microsoft 维护的开源项目，微软的模型无关 SDK，把大模型、插件、记忆与规划接入 C#、Python、Java 应用。GitHub 当前 28,925 Stars、4,941 Fork、495 个未关闭 Issue，主语言 C#，MIT 许可，最近提交 2026-12-25。官方简介：Integrate cutting-edge LLM technology quickly and easily into your apps",
+      "logo_text": "SK",
+      "accent": "#1971c2",
+      "tags": [
+        "开源",
+        "SDK",
+        "企业集成"
+      ],
+      "website": "https://github.com/microsoft/semantic-kernel",
+      "gh": {
+        "stars": 28925,
+        "forks": 4941,
+        "issues": 495,
+        "language": "C#",
+        "license": "MIT",
+        "pushed_at": "2026-12-25",
+        "url": "https://github.com/microsoft/semantic-kernel"
+      }
+    },
+    {
+      "id": "tool-openai-agents-sdk",
+      "type": "tool",
+      "name": "OpenAI Agents SDK",
+      "vendor": "OpenAI",
+      "version": "开源",
+      "tagline": "轻量多智能体工作流 SDK",
+      "description": "OpenAI Agents SDK 是 OpenAI 维护的开源项目，构建多 Agent 工作流的轻量 SDK，提供 Agent、交接、护栏、会话与追踪等原语。GitHub 当前 31,641 Stars、5,323 Fork、18 个未关闭 Issue，主语言 Python，MIT 许可，最近提交 2026-12-29。官方简介：A lightweight, powerful framework for multi-agent workflows",
+      "logo_text": "OA",
+      "accent": "#0b7285",
+      "tags": [
+        "开源",
+        "Agent SDK",
+        "多智能体"
+      ],
+      "website": "https://github.com/openai/openai-agents-python",
+      "gh": {
+        "stars": 31641,
+        "forks": 5323,
+        "issues": 18,
+        "language": "Python",
+        "license": "MIT",
+        "pushed_at": "2026-12-29",
+        "url": "https://github.com/openai/openai-agents-python"
+      }
+    },
+    {
+      "id": "tool-pydantic-ai",
+      "type": "tool",
+      "name": "Pydantic AI",
+      "vendor": "Pydantic",
+      "version": "开源",
+      "tagline": "类型安全的 Python Agent 框架",
+      "description": "Pydantic AI 是 Pydantic 维护的开源项目，把 Pydantic 的类型校验带到 Agent 开发，支持结构化输出、工具调用与多模型接入。GitHub 当前 21,996 Stars、3,641 Fork、3,270 个未关闭 Issue，主语言 Python，MIT 许可，最近提交 2026-12-29。官方简介：How Python does AI. Agents, realtime voice, image generation, embeddings. Every model, every interface, typed end to end.",
+      "logo_text": "PA",
+      "accent": "#d6336c",
+      "tags": [
+        "开源",
+        "Agent框架",
+        "类型安全"
+      ],
+      "website": "https://github.com/pydantic/pydantic-ai",
+      "gh": {
+        "stars": 21996,
+        "forks": 3641,
+        "issues": 3270,
+        "language": "Python",
+        "license": "MIT",
+        "pushed_at": "2026-12-29",
+        "url": "https://github.com/pydantic/pydantic-ai"
+      }
+    },
+    {
+      "id": "tool-google-adk",
+      "type": "tool",
+      "name": "Google ADK",
+      "vendor": "Google",
+      "version": "开源",
+      "tagline": "代码优先的 Agent 开发与部署工具包",
+      "description": "Google ADK 是 Google 维护的开源项目，Google 开源的 Agent Development Kit，覆盖构建、评估与部署多 Agent 系统的工具链。GitHub 当前 22,874 Stars、4,657 Fork、829 个未关闭 Issue，主语言 Python，Apache-2.0 许可，最近提交 2026-12-29。官方简介：An open-source, code-first Python toolkit for building, evaluating, and deploying sophisticated AI agents with flexibility and control.",
+      "logo_text": "AD",
+      "accent": "#1c7ed6",
+      "tags": [
+        "开源",
+        "Agent框架",
+        "Google"
+      ],
+      "website": "https://github.com/google/adk-python",
+      "gh": {
+        "stars": 22874,
+        "forks": 4657,
+        "issues": 829,
+        "language": "Python",
+        "license": "Apache-2.0",
+        "pushed_at": "2026-12-29",
+        "url": "https://github.com/google/adk-python"
+      }
+    },
+    {
+      "id": "tool-letta",
+      "type": "tool",
+      "name": "Letta",
+      "vendor": "Letta",
+      "version": "开源",
+      "tagline": "带长期记忆的有状态 Agent 平台",
+      "description": "Letta 是 Letta 维护的开源项目，前身为 MemGPT，为 Agent 提供持久记忆、状态管理与自我改进能力，支持自托管与云服务。GitHub 当前 25,857 Stars、2,704 Fork、0 个未关闭 Issue，主语言 多语言，Apache-2.0 许可，最近提交 2026-10-18。官方简介：Platform for stateful agents: AI with advanced memory that can learn and self-improve over time.",
+      "logo_text": "LE",
+      "accent": "#5f3dc4",
+      "tags": [
+        "开源",
+        "记忆",
+        "Agent平台"
+      ],
+      "website": "https://github.com/letta-ai/letta",
+      "gh": {
+        "stars": 25857,
+        "forks": 2704,
+        "issues": 0,
+        "language": "",
+        "license": "Apache-2.0",
+        "pushed_at": "2026-10-18",
+        "url": "https://github.com/letta-ai/letta"
+      }
+    },
+    {
+      "id": "tool-chatchat",
+      "type": "tool",
+      "name": "Langchain-Chatchat",
+      "vendor": "chatchat-space",
+      "version": "开源",
+      "tagline": "本地知识库问答与 Agent 应用",
+      "description": "Langchain-Chatchat 是 chatchat-space 维护的开源项目，基于 LangChain 与本地大模型的 RAG、知识库问答与 Agent 应用套件，支持离线部署。GitHub 当前 38,714 Stars、6,233 Fork、23 个未关闭 Issue，主语言 Python，Apache-2.0 许可，最近提交 2025-11-10。官方简介：Langchain-Chatchat（原Langchain-ChatGLM）基于 Langchain 与 ChatGLM, Qwen 与 Llama 等语言模型的 RAG 与 Agent 应用 | Langchain-Chatchat (formerly langchain-ChatGLM), local knowledge based LLM (like ChatGLM, Qwen and Llama) RAG and Agent app with langchain ",
+      "logo_text": "CC",
+      "accent": "#0c8599",
+      "tags": [
+        "开源",
+        "知识库",
+        "本地部署"
+      ],
+      "website": "https://github.com/chatchat-space/Langchain-Chatchat",
+      "gh": {
+        "stars": 38714,
+        "forks": 6233,
+        "issues": 23,
+        "language": "Python",
+        "license": "Apache-2.0",
+        "pushed_at": "2025-11-10",
+        "url": "https://github.com/chatchat-space/Langchain-Chatchat"
+      }
+    },
+    {
+      "id": "tool-khoj",
+      "type": "tool",
+      "name": "Khoj",
+      "vendor": "Khoj",
+      "version": "开源",
+      "tagline": "可自托管的个人 AI 第二大脑",
+      "description": "Khoj 是 Khoj 维护的开源项目，连接网页、文档与笔记的个人 AI 助手，支持语义检索、自定义 Agent 与多端访问。GitHub 当前 38,560 Stars、2,612 Fork、19 个未关闭 Issue，主语言 Python，AGPL-3.0 许可，最近提交 2026-12-20。官方简介：Your private AI second brain. Get answers from the web and your docs. Build custom agents, schedule automations, do deep research. Turn any online or local LLM into your personal AI (gpt, claude, gemini, deepseek, kimi)",
+      "logo_text": "KH",
+      "accent": "#2b8a3e",
+      "tags": [
+        "开源",
+        "知识库",
+        "个人助手"
+      ],
+      "website": "https://github.com/khoj-ai/khoj",
+      "gh": {
+        "stars": 38560,
+        "forks": 2612,
+        "issues": 19,
+        "language": "Python",
+        "license": "AGPL-3.0",
+        "pushed_at": "2026-12-20",
+        "url": "https://github.com/khoj-ai/khoj"
+      }
+    },
+    {
+      "id": "tool-fastgpt",
+      "type": "tool",
+      "name": "FastGPT",
+      "vendor": "Labring",
+      "version": "开源",
+      "tagline": "基于 LLM 的知识库与工作流平台",
+      "description": "FastGPT 是 Labring 维护的开源项目，提供知识库检索、可视化工作流编排与模型接入的 LLM 应用平台，可自托管。GitHub 当前 30,249 Stars、7,382 Fork、110 个未关闭 Issue，主语言 TypeScript，NOASSERTION 许可，最近提交 2026-12-29。官方简介：FastGPT is a knowledge-based platform built on the LLMs, offers a comprehensive suite of out-of-the-box capabilities such as data processing, RAG retrieval, and visual AI workflow orchestration, letting you easily develop and deploy complex question-answering systems without the need for extensive setup or configuration.",
+      "logo_text": "FG",
+      "accent": "#0c8599",
+      "tags": [
+        "开源",
+        "知识库",
+        "工作流"
+      ],
+      "website": "https://github.com/labring/FastGPT",
+      "gh": {
+        "stars": 30249,
+        "forks": 7382,
+        "issues": 110,
+        "language": "TypeScript",
+        "license": "NOASSERTION",
+        "pushed_at": "2026-12-29",
+        "url": "https://github.com/labring/FastGPT"
+      }
+    },
+    {
+      "id": "tool-qanything",
+      "type": "tool",
+      "name": "QAnything",
+      "vendor": "网易有道",
+      "version": "开源",
+      "tagline": "基于任意文档的本地检索问答",
+      "description": "QAnything 是 网易有道 维护的开源项目，有道开源的本地知识库问答系统，支持 PDF、Word、PPT、图片等格式的检索问答。GitHub 当前 14,230 Stars、1,346 Fork、408 个未关闭 Issue，主语言 Python，AGPL-3.0 许可，最近提交 2026-09-23。官方简介：Question and Answer based on Anything.",
+      "logo_text": "QA",
+      "accent": "#e8590c",
+      "tags": [
+        "开源",
+        "知识库",
+        "检索问答"
+      ],
+      "website": "https://github.com/netease-youdao/QAnything",
+      "gh": {
+        "stars": 14230,
+        "forks": 1346,
+        "issues": 408,
+        "language": "Python",
+        "license": "AGPL-3.0",
+        "pushed_at": "2026-09-23",
+        "url": "https://github.com/netease-youdao/QAnything"
+      }
+    },
+    {
+      "id": "tool-private-gpt",
+      "type": "tool",
+      "name": "PrivateGPT",
+      "vendor": "Zylon",
+      "version": "开源",
+      "tagline": "本地模型的私有 AI 应用 API 层",
+      "description": "PrivateGPT 是 Zylon 维护的开源项目，在本地运行模型构建私有 RAG、工具调用与 MCP 应用的完整 API 层，数据不出本地。GitHub 当前 57,701 Stars、7,647 Fork、66 个未关闭 Issue，主语言 Python，Apache-2.0 许可，最近提交 2026-12-23。官方简介：Complete API layer for private AI applications on local models: RAG, skills, tools, MCP, text-to-sql, and more. Works with any OpenAI-compatible inference server.",
+      "logo_text": "PG",
+      "accent": "#495057",
+      "tags": [
+        "开源",
+        "私有部署",
+        "RAG"
+      ],
+      "website": "https://github.com/zylon-ai/private-gpt",
+      "gh": {
+        "stars": 57701,
+        "forks": 7647,
+        "issues": 66,
+        "language": "Python",
+        "license": "Apache-2.0",
+        "pushed_at": "2026-12-23",
+        "url": "https://github.com/zylon-ai/private-gpt"
+      }
+    },
+    {
+      "id": "tool-vane",
+      "type": "tool",
+      "name": "Vane",
+      "vendor": "ItzCrazyKns",
+      "version": "开源",
+      "tagline": "开源的 AI 搜索引擎",
+      "description": "Vane 是 ItzCrazyKns 维护的开源项目，自托管的 AI 问答引擎，多来源检索后由大模型生成带引用的答案（前身为 Perplexica）。GitHub 当前 38,709 Stars、4,362 Fork、410 个未关闭 Issue，主语言 TypeScript，MIT 许可，最近提交 2026-12-01。官方简介：Vane is an AI-powered answering engine.",
+      "logo_text": "VA",
+      "accent": "#1971c2",
+      "tags": [
+        "开源",
+        "AI搜索",
+        "问答"
+      ],
+      "website": "https://github.com/ItzCrazyKns/Vane",
+      "gh": {
+        "stars": 38709,
+        "forks": 4362,
+        "issues": 410,
+        "language": "TypeScript",
+        "license": "MIT",
+        "pushed_at": "2026-12-01",
+        "url": "https://github.com/ItzCrazyKns/Vane"
+      }
+    },
+    {
+      "id": "tool-cherry-studio",
+      "type": "tool",
+      "name": "Cherry Studio",
+      "vendor": "Cherry Studio",
+      "version": "开源",
+      "tagline": "多模型桌面 AI 工作台",
+      "description": "Cherry Studio 是 Cherry Studio 维护的开源项目，跨平台桌面 AI 客户端，聚合多家模型服务商，支持知识库、MCP 与 Agent 工作流。GitHub 当前 54,915 Stars、5,487 Fork、4,190 个未关闭 Issue，主语言 TypeScript，AGPL-3.0 许可，最近提交 2026-12-29。官方简介：Open-source AI workspace for multi-model chat and workflow automation. Build AI agents with Skills, MCP, and computer use.",
+      "logo_text": "CS",
+      "accent": "#e64980",
+      "tags": [
+        "开源",
+        "桌面客户端",
+        "多模型"
+      ],
+      "website": "https://github.com/CherryHQ/cherry-studio",
+      "gh": {
+        "stars": 54915,
+        "forks": 5487,
+        "issues": 4190,
+        "language": "TypeScript",
+        "license": "AGPL-3.0",
+        "pushed_at": "2026-12-29",
+        "url": "https://github.com/CherryHQ/cherry-studio"
+      }
+    },
+    {
+      "id": "tool-nextchat",
+      "type": "tool",
+      "name": "NextChat",
+      "vendor": "NextChat",
+      "version": "开源",
+      "tagline": "零配置多端 AI 聊天助手",
+      "description": "NextChat 是 NextChat 维护的开源项目，轻量跨平台 AI 聊天客户端，支持 Web、桌面与移动端，可接多家模型与自定义提示词。GitHub 当前 88,968 Stars、58,065 Fork、902 个未关闭 Issue，主语言 TypeScript，MIT 许可，最近提交 2026-12-28。官方简介：✨ Zero-config AI chat assistant. No API key needed — sign up and instantly chat with GPT-5, Claude 4, Gemini 2.5, DeepSeek & 100+ top models. Pay-as-you-go saves you more. Available on Web, iOS, macOS, Android, Linux, Windows.",
+      "logo_text": "NC",
+      "accent": "#12b886",
+      "tags": [
+        "开源",
+        "聊天客户端",
+        "多端"
+      ],
+      "website": "https://github.com/ChatGPTNextWeb/NextChat",
+      "gh": {
+        "stars": 88968,
+        "forks": 58065,
+        "issues": 902,
+        "language": "TypeScript",
+        "license": "MIT",
+        "pushed_at": "2026-12-28",
+        "url": "https://github.com/ChatGPTNextWeb/NextChat"
+      }
+    },
+    {
+      "id": "tool-chatbox",
+      "type": "tool",
+      "name": "Chatbox",
+      "vendor": "Chatbox",
+      "version": "开源",
+      "tagline": "桌面 AI 客户端",
+      "description": "Chatbox 是 Chatbox 维护的开源项目，跨平台桌面客户端，支持多家模型厂商、本地模型、文档对话与提示词管理。GitHub 当前 42,892 Stars、4,455 Fork、1,454 个未关闭 Issue，主语言 TypeScript，GPL-3.0 许可，最近提交 2026-12-26。官方简介：Powerful AI Client",
+      "logo_text": "CB",
+      "accent": "#4c6ef5",
+      "tags": [
+        "开源",
+        "桌面客户端",
+        "多模型"
+      ],
+      "website": "https://github.com/chatboxai/chatbox",
+      "gh": {
+        "stars": 42892,
+        "forks": 4455,
+        "issues": 1454,
+        "language": "TypeScript",
+        "license": "GPL-3.0",
+        "pushed_at": "2026-12-26",
+        "url": "https://github.com/chatboxai/chatbox"
+      }
+    },
+    {
+      "id": "tool-textgen",
+      "type": "tool",
+      "name": "Text Generation WebUI",
+      "vendor": "oobabooga",
+      "version": "开源",
+      "tagline": "本地大模型桌面运行界面",
+      "description": "Text Generation WebUI 是 oobabooga 维护的开源项目，在本地运行文本、视觉与工具调用模型的可视化界面，兼容 llama.cpp、Transformers 等多种后端。GitHub 当前 47,774 Stars、5,990 Fork、897 个未关闭 Issue，主语言 Python，AGPL-3.0 许可，最近提交 2026-08-17。官方简介：Open-source desktop app for local LLMs. Text, vision, tool-calling, OpenAI/Anthropic-compatible API. 100% private.",
+      "logo_text": "TG",
+      "accent": "#868e96",
+      "tags": [
+        "开源",
+        "本地推理",
+        "WebUI"
+      ],
+      "website": "https://github.com/oobabooga/textgen",
+      "gh": {
+        "stars": 47774,
+        "forks": 5990,
+        "issues": 897,
+        "language": "Python",
+        "license": "AGPL-3.0",
+        "pushed_at": "2026-08-17",
+        "url": "https://github.com/oobabooga/textgen"
+      }
+    },
+    {
+      "id": "tool-copilotkit",
+      "type": "tool",
+      "name": "CopilotKit",
+      "vendor": "CopilotKit",
+      "version": "开源",
+      "tagline": "Agent 前端与生成式 UI 框架",
+      "description": "CopilotKit 是 CopilotKit 维护的开源项目，给 React、Angular 等应用接入 Agent 的前端框架，提供聊天界面、生成式 UI 与上下文共享。GitHub 当前 39,443 Stars、4,938 Fork、524 个未关闭 Issue，主语言 TypeScript，MIT 许可，最近提交 2026-12-29。官方简介：The Frontend Stack for Agents & Generative UI. React, Angular, Mobile, Slack, and more.  Makers of the AG-UI Protocol",
+      "logo_text": "CK",
+      "accent": "#7048e8",
+      "tags": [
+        "开源",
+        "前端框架",
+        "生成式UI"
+      ],
+      "website": "https://github.com/CopilotKit/CopilotKit",
+      "gh": {
+        "stars": 39443,
+        "forks": 4938,
+        "issues": 524,
+        "language": "TypeScript",
+        "license": "MIT",
+        "pushed_at": "2026-12-29",
+        "url": "https://github.com/CopilotKit/CopilotKit"
+      }
+    },
+    {
+      "id": "tool-qwenpaw",
+      "type": "tool",
+      "name": "QwenPaw",
+      "vendor": "AgentScope",
+      "version": "开源",
+      "tagline": "个人 AI 助手与 Agent 运行环境",
+      "description": "QwenPaw 是 AgentScope 维护的开源项目，AgentScope 团队开源的私人 AI 助手，可本地或云端部署，支持多模型与技能扩展。GitHub 当前 38,812 Stars、3,389 Fork、1,316 个未关闭 Issue，主语言 Python，Apache-2.0 许可，最近提交 2026-12-29。官方简介：Your Personal AI Assistant; easy to install, deploy on your own machine or on the cloud; supports multiple chat apps with easily extensible capabilities.",
+      "logo_text": "QP",
+      "accent": "#845ef7",
+      "tags": [
+        "开源",
+        "个人助手",
+        "Agent"
+      ],
+      "website": "https://github.com/agentscope-ai/QwenPaw",
+      "gh": {
+        "stars": 38812,
+        "forks": 3389,
+        "issues": 1316,
+        "language": "Python",
+        "license": "Apache-2.0",
+        "pushed_at": "2026-12-29",
+        "url": "https://github.com/agentscope-ai/QwenPaw"
+      }
+    },
+    {
+      "id": "tool-mlflow",
+      "type": "tool",
+      "name": "MLflow",
+      "vendor": "MLflow",
+      "version": "开源",
+      "tagline": "AI 与机器学习全生命周期平台",
+      "description": "MLflow 是 MLflow 维护的开源项目，开源 ML/LLM 工程平台，覆盖实验追踪、模型管理、评估、提示词管理与部署。GitHub 当前 30,782 Stars、6,876 Fork、1,315 个未关闭 Issue，主语言 Python，Apache-2.0 许可，最近提交 2026-12-29。官方简介：The open source AI engineering platform for agents, LLMs, and ML models. MLflow enables teams of all sizes to debug, evaluate, monitor, and optimize production-quality AI applications while controlling costs and managing access to models and data.",
+      "logo_text": "ML",
+      "accent": "#1971c2",
+      "tags": [
+        "开源",
+        "实验追踪",
+        "LLMOps"
+      ],
+      "website": "https://github.com/mlflow/mlflow",
+      "gh": {
+        "stars": 30782,
+        "forks": 6876,
+        "issues": 1315,
+        "language": "Python",
+        "license": "Apache-2.0",
+        "pushed_at": "2026-12-29",
+        "url": "https://github.com/mlflow/mlflow"
+      }
+    },
+    {
+      "id": "tool-one-api",
+      "type": "tool",
+      "name": "One API",
+      "vendor": "songquanpeng",
+      "version": "开源",
+      "tagline": "LLM API 管理与分发网关",
+      "description": "One API 是 songquanpeng 维护的开源项目，统一管理多家模型厂商密钥，按渠道分发与额度控制，对外提供 OpenAI 兼容接口。GitHub 当前 37,639 Stars、6,879 Fork、1,041 个未关闭 Issue，主语言 JavaScript，MIT 许可，最近提交 2026-01-09。官方简介：LLM API 管理 & 分发系统，支持 OpenAI、Azure、Anthropic Claude、Google Gemini、DeepSeek、字节豆包、ChatGLM、文心一言、讯飞星火、通义千问、360 智脑、腾讯混元等主流模型，统一 API 适配，可用于 key 管理与二次分发。单可执行文件，提供 Docker 镜像，一键部署，开箱即用。LLM API management & key redistribution system, unifying multiple providers under a single API. Single binary, Docker-ready, with an English UI.",
+      "logo_text": "1A",
+      "accent": "#0b7285",
+      "tags": [
+        "开源",
+        "API网关",
+        "模型分发"
+      ],
+      "website": "https://github.com/songquanpeng/one-api",
+      "gh": {
+        "stars": 37639,
+        "forks": 6879,
+        "issues": 1041,
+        "language": "JavaScript",
+        "license": "MIT",
+        "pushed_at": "2026-01-09",
+        "url": "https://github.com/songquanpeng/one-api"
+      }
+    },
+    {
+      "id": "tool-deepspeed",
+      "type": "tool",
+      "name": "DeepSpeed",
+      "vendor": "DeepSpeed",
+      "version": "开源",
+      "tagline": "分布式训练与推理优化库",
+      "description": "DeepSpeed 是 DeepSpeed 维护的开源项目，微软主导的开源深度学习优化库，提供 ZeRO 显存优化、混合并行与高效推理能力。GitHub 当前 43,535 Stars、5,168 Fork、1,636 个未关闭 Issue，主语言 Python，Apache-2.0 许可，最近提交 2026-12-29。官方简介：DeepSpeed is a deep learning optimization library that makes distributed training and inference easy, efficient, and effective.",
+      "logo_text": "DP",
+      "accent": "#1c7ed6",
+      "tags": [
+        "开源",
+        "训练加速",
+        "分布式"
+      ],
+      "website": "https://github.com/deepspeedai/DeepSpeed",
+      "gh": {
+        "stars": 43535,
+        "forks": 5168,
+        "issues": 1636,
+        "language": "Python",
+        "license": "Apache-2.0",
+        "pushed_at": "2026-12-29",
+        "url": "https://github.com/deepspeedai/DeepSpeed"
+      }
+    },
+    {
+      "id": "tool-haystack",
+      "type": "tool",
+      "name": "Haystack",
+      "vendor": "deepset",
+      "version": "开源",
+      "tagline": "生产级 LLM 应用编排框架",
+      "description": "Haystack 是 deepset 维护的开源项目，面向生产环境的开源 AI 编排框架，构建 RAG 管线、Agent 与工具调用应用。GitHub 当前 27,345 Stars、3,673 Fork、243 个未关闭 Issue，主语言 Python，Apache-2.0 许可，最近提交 2026-12-28。官方简介：Open-source AI orchestration framework for building context-engineered, production-ready LLM applications. Design modular pipelines and agent workflows with explicit control over retrieval, routing, memory, and generation. Built for scalable agents, RAG, multimodal applications, semantic search, and conversational systems.",
+      "logo_text": "HS",
+      "accent": "#2b8a3e",
+      "tags": [
+        "开源",
+        "RAG框架",
+        "编排"
+      ],
+      "website": "https://github.com/deepset-ai/haystack",
+      "gh": {
+        "stars": 27345,
+        "forks": 3673,
+        "issues": 243,
+        "language": "Python",
+        "license": "Apache-2.0",
+        "pushed_at": "2026-12-28",
+        "url": "https://github.com/deepset-ai/haystack"
+      }
+    },
+    {
+      "id": "tool-fooocus",
+      "type": "tool",
+      "name": "Fooocus",
+      "vendor": "lllyasviel",
+      "version": "开源",
+      "tagline": "开箱即用的图像生成界面",
+      "description": "Fooocus 是 lllyasviel 维护的开源项目，基于 Stable Diffusion XL 的图像生成界面，内置提示词优化与离线运行，几乎无需调参。GitHub 当前 54,179 Stars、8,553 Fork、319 个未关闭 Issue，主语言 Python，GPL-3.0 许可，最近提交 2025-12-01。官方简介：Focus on prompting and generating",
+      "logo_text": "FO",
+      "accent": "#d6336c",
+      "tags": [
+        "开源",
+        "图像生成",
+        "Stable Diffusion"
+      ],
+      "website": "https://github.com/lllyasviel/Fooocus",
+      "gh": {
+        "stars": 54179,
+        "forks": 8553,
+        "issues": 319,
+        "language": "Python",
+        "license": "GPL-3.0",
+        "pushed_at": "2025-12-01",
+        "url": "https://github.com/lllyasviel/Fooocus"
+      }
+    },
+    {
+      "id": "tool-prompt-optimizer",
+      "type": "tool",
+      "name": "Prompt Optimizer",
+      "vendor": "linshenkx",
+      "version": "开源",
+      "tagline": "AI 提示词优化与测试工具",
+      "description": "Prompt Optimizer 是 linshenkx 维护的开源项目，针对提示词做优化、对比测试与版本管理的工具，支持 Web 与桌面端。GitHub 当前 44,244 Stars、4,941 Fork、3 个未关闭 Issue，主语言 TypeScript，NOASSERTION 许可，最近提交 2026-12-28。官方简介：An AI prompt optimizer for writing better prompts and getting better AI results.",
+      "logo_text": "PO",
+      "accent": "#5f3dc4",
+      "tags": [
+        "开源",
+        "提示词",
+        "优化"
+      ],
+      "website": "https://github.com/linshenkx/prompt-optimizer",
+      "gh": {
+        "stars": 44244,
+        "forks": 4941,
+        "issues": 3,
+        "language": "TypeScript",
+        "license": "NOASSERTION",
+        "pushed_at": "2026-12-28",
+        "url": "https://github.com/linshenkx/prompt-optimizer"
+      }
+    }
+  ]
+}

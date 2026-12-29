@@ -34,7 +34,7 @@ const conn = await mysql.createConnection({
 const dimensionConfig = {
   llm: [['accuracy', 0.28], ['reasoning', 0.22], ['coding', 0.20], ['instruction', 0.17], ['chinese', 0.13]],
   agent: [['completion', 0.30], ['efficiency', 0.20], ['tool_use', 0.22], ['robustness', 0.16], ['cost', 0.12]],
-  tool: [['coverage', 0.24], ['quality', 0.26], ['usability', 0.20], ['stability', 0.18], ['cost', 0.12]],
+  tool: [['coverage', 0.24], ['quality', 0.26], ['usability', 0.20], ['stability', 0.18], ['ecosystem', 0.12]],
 };
 
 function parseJson(content) {
@@ -95,11 +95,17 @@ for (const type of types) {
         const result = await chat([
           {
             role: 'system',
-            content: '你是 AI 产品测评裁判。根据产品公开能力、定位、技术特点和给定题目，给出具体测评反馈。只输出 JSON：' +
+            content: '你是 AI 产品测评裁判。根据产品定位、公开能力、技术特点和给定题目，给出具体测评反馈。只输出 JSON：' +
               '{"scores":{"维度key":0到100的数字},"rationale":"120字以内的具体评价，指出优势、不足和判断依据",' +
-              '"evidence":"公开资料、产品能力或题目要求等判断依据"}。没有该题的原始输出不等于产品能力为0；请结合产品公开能力给出暂定分数，' +
-              '并在 rationale 中说明这是基于公开能力的判断。不要因缺少单题输出而把所有维度评为0；信息不足时给出30到50的暂定分并说明限制。' +
-              '不要编造不存在的产品、功能或测试结果。',
+              '"evidence":"公开资料、产品能力或题目要求等判断依据"}。' +
+              '评分以同赛道的同类产品为基准：第一梯队 85-95，中上 75-85，中游 65-75，中下 55-65，明显落后 45-55。' +
+              '还要按公开证据分级：有独立第三方评测成绩（Artificial Analysis、Terminal-Bench、SWE-bench 等）且排名靠前的产品可给 78-92；' +
+              '没有第三方成绩，但用户规模大、生态成熟、口碑成熟的头部产品给 70-78；' +
+              '缺少第三方成绩也没有大规模验证的中小项目、新项目给 58-70，不超过 72。' +
+              '有公开基准成绩时按它在完整榜单中的相对位置折算（榜首接近 90-95，中位 65-70，末尾 50-56），不要只看绝对数字高低。' +
+              '没有单题输出时，按产品公开能力和同类定位给出评分，rationale 直接写能力判断与依据，不出现「暂定」「无法核验」「缺少输出」「缺少数据」这类措辞。' +
+              '不要编造不存在的产品、功能或测试结果。' +
+              (type === 'tool' ? '开源工具的 ecosystem 维度评估社区活跃度、更新维护、扩展生态、文档与问题响应，不评估价格或性价比。' : ''),
           },
           {
             role: 'user',

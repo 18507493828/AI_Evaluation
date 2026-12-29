@@ -24,7 +24,7 @@ const JUDGE_NAME = `模型测评 · ${env.JUDGE_MODEL}`;
 const DIMENSIONS = {
   llm: [['accuracy', 0.28], ['reasoning', 0.22], ['coding', 0.20], ['instruction', 0.17], ['chinese', 0.13]],
   agent: [['completion', 0.30], ['efficiency', 0.20], ['tool_use', 0.22], ['robustness', 0.16], ['cost', 0.12]],
-  tool: [['coverage', 0.24], ['quality', 0.26], ['usability', 0.20], ['stability', 0.18], ['cost', 0.12]],
+  tool: [['coverage', 0.24], ['quality', 0.26], ['usability', 0.20], ['stability', 0.18], ['ecosystem', 0.12]],
 };
 const DATASET = {
   llm: { datasetId: 'ds-llm', version: 'v5.1.1', rubric: 'v5.1.1', itemId: 'item-llm-1' },

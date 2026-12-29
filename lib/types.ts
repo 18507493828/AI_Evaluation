@@ -213,6 +213,7 @@ export const DIMENSION_LABELS: Record<string, string> = {
   chinese: '中文能力',
   safety: '安全合规',
   cost: '性价比',
+  ecosystem: '生态与维护',
   completion: '任务完成率',
   efficiency: '步骤效率',
   tool_use: '工具调用',
@@ -257,6 +258,6 @@ export const DIMENSIONS_BY_TYPE: Record<SubjectType, Array<{ key: string; weight
     { key: 'quality', weight: 0.26 },
     { key: 'usability', weight: 0.2 },
     { key: 'stability', weight: 0.18 },
-    { key: 'cost', weight: 0.12 },
+    { key: 'ecosystem', weight: 0.12 },
   ],
 };

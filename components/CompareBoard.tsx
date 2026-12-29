@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from 'react';
 import { computeLeaderboard } from '@/lib/analytics';
-import { DIMENSION_LABELS, DIMENSIONS_BY_TYPE, METRIC_CODING_INDEX, METRIC_PRICE_OUT, TYPE_LABELS, type AppSettings, type EvalDatabase, type SourceType, type SubjectType } from '@/lib/types';
+import { DIMENSION_LABELS, DIMENSIONS_BY_TYPE, METRIC_CODING_INDEX, METRIC_PRICE_OUT, type AppSettings, type EvalDatabase, type SourceType, type SubjectType } from '@/lib/types';
 import { RadarChart } from './RadarChart';
 import { SubjectPicker } from './SubjectPickerModal';
 
@@ -11,41 +11,26 @@ const TYPE_ORDER: SubjectType[] = ['llm', 'agent', 'tool'];
 export function CompareBoard({ db, settings }: { db: EvalDatabase; settings?: AppSettings }) {
   const [leftId, setLeftId] = useState('');
   const [rightId, setRightId] = useState('');
-  const [source, setSource] = useState<SourceType | 'all'>('all');
-  const [track, setTrack] = useState<SubjectType>('llm');
-
-  const trackSubjects = useMemo(() => db.subjects.filter((s) => s.type === track), [db.subjects, track]);
+  const [source, setSource] = useState<SourceType | 'all'>('ai_auto');
 
   useEffect(() => {
     const q = new URLSearchParams(window.location.search);
-    const t = q.get('track') as SubjectType;
     const qLeft = q.get('left');
     const qRight = q.get('right');
-    const leftSubject = qLeft ? db.subjects.find((s) => s.id === qLeft) : undefined;
-    const rightSubject = qRight ? db.subjects.find((s) => s.id === qRight) : undefined;
-    const nextTrack: SubjectType =
-      leftSubject?.type
-      ?? rightSubject?.type
-      ?? (t === 'llm' || t === 'agent' || t === 'tool' ? t : 'llm');
-    const list = db.subjects.filter((s) => s.type === nextTrack);
-    const initial = qLeft && list.some((s) => s.id === qLeft) ? qLeft : list[0]?.id || '';
-    const second = qRight && list.some((s) => s.id === qRight) && qRight !== initial
+    const t = q.get('track') as SubjectType;
+    const initial = qLeft && db.subjects.some((s) => s.id === qLeft)
+      ? qLeft
+      : (t === 'llm' || t === 'agent' || t === 'tool'
+        ? db.subjects.find((s) => s.type === t)?.id || db.subjects[0]?.id || ''
+        : db.subjects[0]?.id || '');
+    const second = qRight && db.subjects.some((s) => s.id === qRight) && qRight !== initial
       ? qRight
-      : list.find((s) => s.id !== initial)?.id || '';
-    setTrack(nextTrack);
+      : db.subjects.find((s) => s.id !== initial)?.id || '';
     setLeftId(initial);
     setRightId(second);
-    // 仅在首次挂载时按 URL / 赛道初始化
+    // 仅在首次挂载时按 URL 初始化
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
-
-  function pickTrack(next: SubjectType) {
-    if (next === track) return;
-    setTrack(next);
-    const list = db.subjects.filter((s) => s.type === next);
-    setLeftId(list[0]?.id || '');
-    setRightId(list[1]?.id || '');
-  }
 
   function pickLeft(id: string) {
     if (id === leftId) return;
@@ -59,45 +44,49 @@ export function CompareBoard({ db, settings }: { db: EvalDatabase; settings?: Ap
     setRightId(id);
   }
 
-  const left = trackSubjects.find((s) => s.id === leftId);
-  const right = trackSubjects.find((s) => s.id === rightId);
+  const left = db.subjects.find((s) => s.id === leftId);
+  const right = db.subjects.find((s) => s.id === rightId);
   const sameType = Boolean(left && right && left.type === right.type);
 
   const dims = left ? DIMENSIONS_BY_TYPE[left.type].map((d) => d.key) : [];
   const hasHuman = useMemo(() => db.judgments.some((j) => j.source_type === 'human'), [db.judgments]);
-  const sourceOptions: Array<SourceType | 'all'> = hasHuman ? ['all', 'ai_auto', 'human'] : ['all'];
-  const viewLabels: Record<string, string> = { all: '综合', ai_auto: 'AI 测评', human: '开发者测评', hybrid: '人机协同', public: '综合' };
-  const effectiveSource = sourceOptions.includes(source) ? source : 'all';
+  const sourceOptions: Array<SourceType | 'all'> = hasHuman ? ['ai_auto', 'human'] : ['ai_auto'];
+  const viewLabels: Record<string, string> = { ai_auto: 'AI 测评', human: '开发者测评', hybrid: '人机协同', public: '公开榜单', all: '综合' };
+  const effectiveSource = sourceOptions.includes(source) ? source : 'ai_auto';
 
-  // 综合排行：用于选择器展示综合分
-  const overallRows = useMemo(
-    () => computeLeaderboard(db, track, 'all', { weights: settings?.dimension_weights?.[track] }),
-    [db, track, settings]
+  // 综合排行：三类赛道统一计算，供选择器展示综合分与对比取数
+  const overallRowsByType = useMemo(
+    () => Object.fromEntries(TYPE_ORDER.map((t) => [t, computeLeaderboard(db, t, 'ai_auto', { weights: settings?.dimension_weights?.[t] })])) as Record<SubjectType, ReturnType<typeof computeLeaderboard>>,
+    [db, settings]
   );
-  const overallById = useMemo(() => new Map(overallRows.map((r) => [r.subject_id, r.total_score])), [overallRows]);
+  const overallById = useMemo(() => {
+    const map = new Map<string, number>();
+    for (const t of TYPE_ORDER) {
+      for (const r of overallRowsByType[t]) map.set(r.subject_id, r.total_score);
+    }
+    return map;
+  }, [overallRowsByType]);
   const pickerSubjects = useMemo(
-    () => trackSubjects
-      .map((s) => ({
-        id: s.id,
-        name: s.name,
-        vendor: s.vendor,
-        type: s.type,
-        overall: overallById.get(s.id) ?? 0,
-      }))
-      .sort((a, b) => b.overall - a.overall),
-    [trackSubjects, overallById]
+    () => TYPE_ORDER.flatMap((t) => db.subjects.filter((s) => s.type === t).map((s) => ({
+      id: s.id,
+      name: s.name,
+      vendor: s.vendor,
+      type: s.type,
+      overall: overallById.get(s.id) ?? 0,
+    }))),
+    [db.subjects, overallById]
   );
 
-  const leftRow = overallRows.find((r) => r.subject_id === leftId);
-  const rightRow = overallRows.find((r) => r.subject_id === rightId);
+  const leftRow = left ? overallRowsByType[left.type].find((r) => r.subject_id === left.id) : undefined;
+  const rightRow = right ? overallRowsByType[right.type].find((r) => r.subject_id === right.id) : undefined;
   const leftView = useMemo(
-    () => (left && effectiveSource !== 'all'
+    () => (left && effectiveSource !== 'ai_auto'
       ? computeLeaderboard(db, left.type, effectiveSource, { weights: settings?.dimension_weights?.[left.type] }).find((r) => r.subject_id === left.id)
       : leftRow),
     [db, left, effectiveSource, settings, leftRow]
   );
   const rightView = useMemo(
-    () => (right && effectiveSource !== 'all'
+    () => (right && effectiveSource !== 'ai_auto'
       ? computeLeaderboard(db, right.type, effectiveSource, { weights: settings?.dimension_weights?.[right.type] }).find((r) => r.subject_id === right.id)
       : rightRow),
     [db, right, effectiveSource, settings, rightRow]
@@ -118,24 +107,16 @@ export function CompareBoard({ db, settings }: { db: EvalDatabase; settings?: Ap
 
   return (
     <>
-      <div className="tabs" style={{ marginBottom: 16 }}>
-        {TYPE_ORDER.map((t) => (
-          <button key={t} type="button" className={`tab ${track === t ? 'active' : ''}`} onClick={() => pickTrack(t)}>
-            {TYPE_LABELS[t]}
-          </button>
-        ))}
-      </div>
-
       <div className="card">
         <h2 className="card-title">选择两个对象进行对比</h2>
         <div className="form-row">
           <div className="field">
             <label>对象 A</label>
-            <SubjectPicker subjects={pickerSubjects} value={leftId} typeLabel={TYPE_LABELS[track]} onChange={pickLeft} />
+            <SubjectPicker subjects={pickerSubjects} value={leftId} typeLabel="对象 A" onChange={pickLeft} />
           </div>
           <div className="field">
             <label>对象 B</label>
-            <SubjectPicker subjects={pickerSubjects} value={rightId} typeLabel={TYPE_LABELS[track]} onChange={pickRight} />
+            <SubjectPicker subjects={pickerSubjects} value={rightId} typeLabel="对象 B" onChange={pickRight} />
           </div>
         </div>
         {sourceOptions.length > 1 && (
@@ -163,7 +144,7 @@ export function CompareBoard({ db, settings }: { db: EvalDatabase; settings?: Ap
                 ]}
               />
             ) : sameType ? (
-              <div className="notice notice-info">暂无该来源的维度评分，可切换到「综合」查看</div>
+              <div className="notice notice-info">暂无该来源的维度评分，可切换到「AI 测评」查看</div>
             ) : (
               <div className="notice notice-info">不同赛道无法叠加维度对比</div>
             )}
@@ -192,7 +173,7 @@ export function CompareBoard({ db, settings }: { db: EvalDatabase; settings?: Ap
                 </table>
               </div>
             ) : (
-              <div className="notice notice-info">暂无该来源的对比数据，可切换到「综合」查看</div>
+              <div className="notice notice-info">暂无该来源的对比数据，可切换到「AI 测评」查看</div>
             )}
             {sameType && hasDims && (
               <div style={{ marginTop: 16 }}>

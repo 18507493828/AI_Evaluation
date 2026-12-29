@@ -1,7 +1,7 @@
 'use client';
 
-import { useMemo, useState } from 'react';
-import { TYPE_LABELS, type SubjectType } from '@/lib/types';
+import { useState } from 'react';
+import type { SubjectType } from '@/lib/types';
 import { SubjectPicker } from './SubjectPickerModal';
 
 export interface ArenaDimension {
@@ -21,12 +21,9 @@ export interface ArenaSubject {
   my: Record<string, { score: number; note: string }>;
 }
 
-const TYPE_ORDER: SubjectType[] = ['llm', 'agent', 'tool'];
-
 export function ReviewArena({ subjects }: { subjects: ArenaSubject[] }) {
-  const [type, setType] = useState<SubjectType>('llm');
-  const [subjectId, setSubjectId] = useState(() => subjects.find((s) => s.type === 'llm')?.id || subjects[0]?.id || '');
-  const [dimKey, setDimKey] = useState(() => subjects.find((s) => s.type === 'llm')?.dims[0]?.key || '');
+  const [subjectId, setSubjectId] = useState(() => subjects[0]?.id || '');
+  const [dimKey, setDimKey] = useState(() => subjects[0]?.dims[0]?.key || '');
   const [myMap, setMyMap] = useState<Record<string, Record<string, { score: number; note: string }>>>(() =>
     Object.fromEntries(subjects.map((s) => [s.id, s.my]))
   );
@@ -35,8 +32,7 @@ export function ReviewArena({ subjects }: { subjects: ArenaSubject[] }) {
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState('');
 
-  const list = useMemo(() => subjects.filter((s) => s.type === type), [subjects, type]);
-  const subject = list.find((s) => s.id === subjectId) || list[0];
+  const subject = subjects.find((s) => s.id === subjectId) || subjects[0];
   const dim = subject?.dims.find((d) => d.key === dimKey) || subject?.dims[0];
 
   function syncForm(s: ArenaSubject | undefined, key: string) {
@@ -44,14 +40,6 @@ export function ReviewArena({ subjects }: { subjects: ArenaSubject[] }) {
     setScore(mine?.score ?? 60);
     setNote(mine?.note ?? '');
     setMsg('');
-  }
-
-  function pickType(next: SubjectType) {
-    setType(next);
-    const first = subjects.find((s) => s.type === next);
-    setSubjectId(first?.id || '');
-    setDimKey(first?.dims[0]?.key || '');
-    syncForm(first, first?.dims[0]?.key || '');
   }
 
   function pickSubject(id: string) {
@@ -98,21 +86,13 @@ export function ReviewArena({ subjects }: { subjects: ArenaSubject[] }) {
 
   return (
     <>
-      <div className="tabs" style={{ marginBottom: 16 }}>
-        {TYPE_ORDER.map((t) => (
-          <button key={t} type="button" className={`tab ${type === t ? 'active' : ''}`} onClick={() => pickType(t)}>
-            {TYPE_LABELS[t]}
-          </button>
-        ))}
-      </div>
-
       <div className="grid-2" style={{ alignItems: 'start' }}>
         <div className="card">
           <h3 className="card-title">选择评测对象</h3>
           <SubjectPicker
-            subjects={list.map((s) => ({ id: s.id, name: s.name, vendor: s.vendor, type: s.type, overall: s.overall }))}
+            subjects={subjects.map((s) => ({ id: s.id, name: s.name, vendor: s.vendor, type: s.type, overall: s.overall }))}
             value={subject?.id || ''}
-            typeLabel={TYPE_LABELS[type]}
+            typeLabel="评测对象"
             onChange={pickSubject}
           />
 

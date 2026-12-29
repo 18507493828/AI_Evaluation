@@ -33,7 +33,7 @@ const DIM_LABELS = {
   coding_index: '代码能力得分',
   price_out: '输出价格（美元/百万 token）',
   tbench_tokens_b: '整套评测消耗 Tokens（十亿）',
-  tbench_cost_usd: '整套评测成本（美元）',
+  tbench_cost_usd: '整套评测成本（千美元）',
   github_stars_k: 'GitHub Stars（千）',
   github_forks_k: 'GitHub Forks（千）',
 };

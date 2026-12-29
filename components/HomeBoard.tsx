@@ -57,7 +57,7 @@ export function HomeBoard({ db, settings }: { db: EvalDatabase; settings: AppSet
 
   /** 综合榜 Top3（当前赛道 × 当前周期） */
   const top3 = useMemo(
-    () => computeLeaderboard(db, focusType, 'all', { period, metric: METRIC_OVERALL, weights: w(focusType) }),
+    () => computeLeaderboard(db, focusType, 'ai_auto', { period, metric: METRIC_OVERALL, weights: w(focusType) }),
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [db, focusType, period, settings]
   ).slice(0, 3);
@@ -67,7 +67,7 @@ export function HomeBoard({ db, settings }: { db: EvalDatabase; settings: AppSet
     () =>
       TYPES.map((t) => ({
         type: t,
-        rows: computeLeaderboard(db, t, 'all', { period, metric: METRIC_OVERALL, weights: w(t) }),
+        rows: computeLeaderboard(db, t, 'ai_auto', { period, metric: METRIC_OVERALL, weights: w(t) }),
       })),
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [db, period, settings]
@@ -79,7 +79,7 @@ export function HomeBoard({ db, settings }: { db: EvalDatabase; settings: AppSet
     () =>
       metricDefs.map((m) => ({
         metric: m,
-        rows: computeLeaderboard(db, focusType, 'all', { period, metric: m.key, weights: w(focusType) })
+        rows: computeLeaderboard(db, focusType, 'ai_auto', { period, metric: m.key, weights: w(focusType) })
           .filter((r) => r.metric_score !== null)
           .slice(0, 5),
       })),

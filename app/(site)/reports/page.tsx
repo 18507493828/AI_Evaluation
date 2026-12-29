@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { computeLeaderboard } from '@/lib/analytics';
+import { getCurrentUser } from '@/lib/auth';
 import { getSettings, loadDatabase } from '@/lib/repo';
 import {
   DIMENSION_LABELS,
@@ -10,12 +11,13 @@ import {
   type EvalDatabase,
   type SubjectType,
 } from '@/lib/types';
+import { ReportsAnalysis } from '@/components/ReportsAnalysis';
 import { SubjectLogo } from '@/components/Ui';
 
 export const dynamic = 'force-dynamic';
 
 export default async function ReportsPage() {
-  const [db, settings]: [EvalDatabase, Awaited<ReturnType<typeof getSettings>>] = await Promise.all([loadDatabase(), getSettings()]);
+  const [db, settings, user]: [EvalDatabase, Awaited<ReturnType<typeof getSettings>>, Awaited<ReturnType<typeof getCurrentUser>>] = await Promise.all([loadDatabase(), getSettings(), getCurrentUser()]);
   const subjectsById = new Map(db.subjects.map((s) => [s.id, s]));
   const types: SubjectType[] = ['llm', 'agent', 'tool'];
 
@@ -33,6 +35,8 @@ export default async function ReportsPage() {
         </div>
       </div>
 
+      <ReportsAnalysis canAnalyze={user?.role === 'admin'} />
+
       <div className="stat-grid">
         <div className="stat"><b>{db.subjects.length}</b><span>收录对象</span></div>
         <div className="stat"><b>{judgedSubjects.size}</b><span>已有测评对象</span></div>
@@ -42,8 +46,8 @@ export default async function ReportsPage() {
 
       {types.map((type) => {
         const weights = settings.dimension_weights[type];
-        const overall = computeLeaderboard(db, type, 'all', { metric: METRIC_OVERALL, weights });
-        const week = computeLeaderboard(db, type, 'all', { period: '7d', metric: METRIC_OVERALL, weights });
+        const overall = computeLeaderboard(db, type, 'ai_auto', { metric: METRIC_OVERALL, weights });
+        const week = computeLeaderboard(db, type, 'ai_auto', { period: '7d', metric: METRIC_OVERALL, weights });
         const top = overall.slice(0, 5);
         const gainers = week.filter((r) => r.rank_delta > 0).sort((a, b) => b.rank_delta - a.rank_delta).slice(0, 3);
         const losers = week.filter((r) => r.rank_delta < 0).sort((a, b) => a.rank_delta - b.rank_delta).slice(0, 3);

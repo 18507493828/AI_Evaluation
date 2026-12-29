@@ -45,6 +45,7 @@ export function SubjectManager({ db, embedded = false }: { db: EvalDatabase; emb
   const [err, setErr] = useState('');
   const [busy, setBusy] = useState(false);
   const [enriching, setEnriching] = useState(false);
+  const [enrichSources, setEnrichSources] = useState<Array<{ title: string; url: string }>>([]);
 
   const counts = useMemo(() => ({
     llm: db.subjects.filter((s) => s.type === 'llm').length,
@@ -66,6 +67,7 @@ export function SubjectManager({ db, embedded = false }: { db: EvalDatabase; emb
     setKeyword('');
     setMsg('');
     setErr('');
+    setEnrichSources([]);
   }
 
   async function enrich() {
@@ -93,7 +95,9 @@ export function SubjectManager({ db, embedded = false }: { db: EvalDatabase; emb
         tags: prev.tags || (data.tags || []).join(', '),
         logo_text: prev.logo_text || data.logo_text || '',
       }));
-      setMsg('AI 已补全公开资料，已填入的字段保持不变，请核对后再保存。');
+      const sources = Array.isArray(data.sources) ? data.sources : [];
+      setEnrichSources(sources);
+      setMsg(`AI 已联网检索 ${sources.length} 条公开来源并补全资料，已填入的字段保持不变，请核对后再保存。`);
     } catch (e) {
       setErr(e instanceof Error ? e.message : '信息补全失败');
     } finally {
@@ -162,7 +166,15 @@ export function SubjectManager({ db, embedded = false }: { db: EvalDatabase; emb
       <div className="card">
         <h3 className="card-title">手动添加{TYPE_LABELS[type]}</h3>
         <div className="form-row">
-          <div className="field"><label>名称 *</label><input value={form.name} onChange={(e) => set('name', e.target.value)} placeholder={PLACEHOLDER[type]} /></div>
+          <div className="field">
+            <label>名称 *</label>
+            <div className="input-with-action">
+              <input value={form.name} onChange={(e) => set('name', e.target.value)} placeholder={PLACEHOLDER[type]} />
+              <button type="button" className={`tab ${enriching ? '' : 'active'}`} disabled={enriching || !form.name.trim()} onClick={enrich}>
+                {enriching ? '检索中…' : '自动补齐其它信息'}
+              </button>
+            </div>
+          </div>
           <div className="field"><label>厂商 / 维护方</label><input value={form.vendor} onChange={(e) => set('vendor', e.target.value)} placeholder="例如：某某科技" /></div>
         </div>
         <div className="form-row">
@@ -178,12 +190,15 @@ export function SubjectManager({ db, embedded = false }: { db: EvalDatabase; emb
           <div className="field"><label>标识色</label><input type="color" value={form.accent} onChange={(e) => set('accent', e.target.value)} style={{ padding: 3, height: 40 }} /></div>
         </div>
         <div className="field"><label>简介</label><textarea value={form.description} onChange={(e) => set('description', e.target.value)} placeholder="简要说明产品定位与能力" /></div>
-        <div style={{ display: 'flex', gap: 10, alignItems: 'center', flexWrap: 'wrap' }}>
-          <button type="button" className="btn" disabled={enriching || !form.name.trim()} onClick={enrich}>
-            {enriching ? 'AI 检索中…' : '✨ AI 补全公开资料'}
-          </button>
-          <span style={{ fontSize: 12, color: 'var(--muted)' }}>根据产品名称检索厂商、简介、官网等，已填写的字段不会覆盖</span>
-        </div>
+        {enrichSources.length > 0 && (
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginTop: 4 }}>
+            {enrichSources.map((s, i) => (
+              <a key={`${s.url}-${i}`} href={s.url} target="_blank" rel="noreferrer" className="pill pill-gray" style={{ textDecoration: 'none' }}>
+                {s.title}
+              </a>
+            ))}
+          </div>
+        )}
         <button className="btn btn-primary" disabled={busy || !form.name.trim()} onClick={submit}>
           {busy ? '保存中…' : `添加${TYPE_LABELS[type]}`}
         </button>

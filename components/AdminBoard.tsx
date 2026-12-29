@@ -1,18 +1,22 @@
 'use client';
 
-import { useMemo, useState } from 'react';
-import { DIMENSION_LABELS, DIMENSIONS_BY_TYPE, SOURCE_LABELS, TYPE_LABELS, type AppSettings, type EvalDatabase, type SubjectType } from '@/lib/types';
+import { useMemo, useRef, useState } from 'react';
+import { computeLeaderboard } from '@/lib/analytics';
+import { DIMENSION_LABELS, DIMENSIONS_BY_TYPE, METRIC_OVERALL, SOURCE_LABELS, TYPE_LABELS, type AppSettings, type EvalDatabase, type SubjectType } from '@/lib/types';
+import { OptionPicker, SubjectPicker, type PickerOption, type PickerSubject } from './SubjectPickerModal';
 import { SourceBadge } from './Ui';
 import { SubjectManager } from './SubjectManager';
 
-type Tab = 'subjects' | 'judgment' | 'item' | 'review' | 'ai' | 'config' | 'records';
+type Tab = 'subjects' | 'ai' | 'config' | 'records';
+
+const RECORDS_PAGE_SIZE = 50;
 
 const ADMIN_TABS: Array<{
   key: Tab;
   label: string;
   icon: string;
   menuDesc: string;
-  desc: string;
+  desc?: string;
   count: (db: EvalDatabase) => number;
   unit: string;
 }> = [
@@ -26,40 +30,20 @@ const ADMIN_TABS: Array<{
     unit: '个对象',
   },
   {
-    key: 'judgment',
-    label: '录入评分',
-    icon: '评',
-    menuDesc: '人工 / AI 判分',
-    desc: '按维度打分，综合分自动汇总；支持 AI 测评与开发者测评两种来源',
-    count: (db) => db.judgments.length,
-    unit: '条判分',
-  },
-  {
-    key: 'item',
-    label: '新增题目',
-    icon: '题',
-    menuDesc: '扩充赛道题库',
-    desc: '为对应赛道添加新题目，评分维度自动匹配',
-    count: (db) => db.dataset_items.length,
-    unit: '道题目',
-  },
-  {
-    key: 'review',
-    label: '创建评测任务',
-    icon: '测',
-    menuDesc: '同题双作答对比',
-    desc: '选择同一道题的两份作答，评测页将隐去产品名称供评测员比较',
-    count: (db) => db.review_tasks.length,
-    unit: '个任务',
-  },
-  {
     key: 'ai',
     label: 'AI 测评',
     icon: 'AI',
     menuDesc: '模型重跑',
-    desc: '调用裁判模型对 Agent / 开源工具逐题重新评测，写入 AI 测评榜',
-    count: (db) => db.subjects.filter((s) => s.type !== 'llm').length,
+    count: (db) => db.subjects.length,
     unit: '个对象',
+  },
+  {
+    key: 'records',
+    label: '评分明细',
+    icon: '单',
+    menuDesc: '判分核查',
+    count: (db) => db.judgments.length,
+    unit: '条判分',
   },
   {
     key: 'config',
@@ -70,15 +54,6 @@ const ADMIN_TABS: Array<{
     count: () => 3,
     unit: '个赛道',
   },
-  {
-    key: 'records',
-    label: '评分明细',
-    icon: '单',
-    menuDesc: '判分核查',
-    desc: '最近判分记录核查：来源、判分者、维度分与理由',
-    count: (db) => db.judgments.length,
-    unit: '条判分',
-  },
 ];
 
 export function AdminBoard({ db, settings }: { db: EvalDatabase; settings: AppSettings }) {
@@ -87,69 +62,107 @@ export function AdminBoard({ db, settings }: { db: EvalDatabase; settings: AppSe
   const [err, setErr] = useState('');
   const [busy, setBusy] = useState(false);
 
-  const [aiType, setAiType] = useState<SubjectType>('agent');
-  const [aiSubject, setAiSubject] = useState('');
+  const [aiSelected, setAiSelected] = useState<string[]>([]);
   const [aiRunning, setAiRunning] = useState(false);
   const [aiResult, setAiResult] = useState('');
+  const [aiProgress, setAiProgress] = useState('');
+  const aiAbort = useRef(false);
   const [weights, setWeights] = useState<Record<SubjectType, Record<string, number>>>(() =>
     JSON.parse(JSON.stringify(settings.dimension_weights)) as Record<SubjectType, Record<string, number>>
   );
 
-  const [itemDataset, setItemDataset] = useState(db.datasets[0]?.id || '');
-  const [itemTitle, setItemTitle] = useState('');
-  const [itemPrompt, setItemPrompt] = useState('');
-  const [itemRef, setItemRef] = useState('');
-  const [itemDifficulty, setItemDifficulty] = useState<'easy' | 'medium' | 'hard'>('medium');
+  const [recType, setRecType] = useState<SubjectType>('llm');
+  const [recSource, setRecSource] = useState<'all' | 'ai_auto' | 'human' | 'public'>('all');
+  const [recPage, setRecPage] = useState(1);
 
-  const [jType, setJType] = useState<SubjectType>(db.subjects[0]?.type || 'llm');
-  const [jSubject, setJSubject] = useState(db.subjects[0]?.id || '');
-  const [jItem, setJItem] = useState('');
-  const [jSource, setJSource] = useState<'ai_auto' | 'human'>('human');
-  const [jJudge, setJJudge] = useState('人工评测员');
-  const [jRationale, setJRationale] = useState('');
-  const [jOutput, setJOutput] = useState('');
-  const [jScores, setJScores] = useState<Record<string, string>>({});
-
-  const [rItem, setRItem] = useState(db.dataset_items[0]?.id || '');
-  const [rLeft, setRLeft] = useState('');
-  const [rRight, setRRight] = useState('');
-
-  const subject = useMemo(() => db.subjects.find((s) => s.id === jSubject), [db.subjects, jSubject]);
-  const dims = subject ? DIMENSIONS_BY_TYPE[subject.type] : [];
-  const datasetOfSubject = db.datasets.find((d) => d.subject_type === subject?.type);
-  const itemsForJudgment = db.dataset_items.filter((i) => i.dataset_id === datasetOfSubject?.id);
-  const itemsForReview = db.run_items.filter((r) => r.dataset_item_id === rItem);
-  const subjectsOfType = useMemo(() => db.subjects.filter((s) => s.type === jType), [db.subjects, jType]);
   const activeTab = ADMIN_TABS.find((t) => t.key === tab) || ADMIN_TABS[0];
-  const aiSubjects = useMemo(() => db.subjects.filter((s) => s.type === aiType), [db.subjects, aiType]);
+  const allPickerSubjects = useMemo<PickerSubject[]>(() => {
+    const out: PickerSubject[] = [];
+    for (const t of ['llm', 'agent', 'tool'] as SubjectType[]) {
+      const rows = computeLeaderboard(db, t, 'all', { metric: METRIC_OVERALL });
+      const scoreById = new Map(rows.map((r) => [r.subject_id, r.total_score]));
+      out.push(...db.subjects.filter((s) => s.type === t).map((s) => ({
+        id: s.id,
+        name: s.name,
+        vendor: s.vendor,
+        type: s.type,
+        overall: scoreById.get(s.id) ?? 0,
+      })));
+    }
+    return out;
+  }, [db]);
 
   const subjectById = useMemo(() => new Map(db.subjects.map((s) => [s.id, s])), [db.subjects]);
   const itemById = useMemo(() => new Map(db.dataset_items.map((i) => [i.id, i])), [db.dataset_items]);
+
+  const trackOptions: PickerOption[] = (['llm', 'agent', 'tool'] as SubjectType[]).map((t) => ({
+    id: t,
+    name: TYPE_LABELS[t],
+  }));
+  const sourceFilterOptions: PickerOption[] = (['all', 'ai_auto', 'human', 'public'] as const).map((s) => ({
+    id: s,
+    name: SOURCE_LABELS[s],
+  }));
+
   const recentJudgments = useMemo(
-    () => [...db.judgments].sort((a, b) => (a.created_at < b.created_at ? 1 : -1)).slice(0, 300),
+    () => [...db.judgments].sort((a, b) => b.total_score - a.total_score || (a.created_at < b.created_at ? 1 : -1)),
     [db.judgments]
   );
+  const filteredJudgments = useMemo(
+    () => recentJudgments.filter((j) =>
+      subjectById.get(j.subject_id)?.type === recType && (recSource === 'all' || j.source_type === recSource)
+    ),
+    [recentJudgments, recType, recSource, subjectById]
+  );
+  const recTotalPages = Math.max(1, Math.ceil(filteredJudgments.length / RECORDS_PAGE_SIZE));
+  const recSafePage = Math.min(recPage, recTotalPages);
+  const recPaged = filteredJudgments.slice((recSafePage - 1) * RECORDS_PAGE_SIZE, recSafePage * RECORDS_PAGE_SIZE);
+  const recPageNumbers: number[] = [];
+  for (let p = 1; p <= recTotalPages; p++) {
+    if (p === 1 || p === recTotalPages || Math.abs(p - recSafePage) <= 2) recPageNumbers.push(p);
+  }
+
+  async function evaluateOne(subjectId: string): Promise<string> {
+    const res = await fetch('/api/ai-evaluate', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ subject_id: subjectId }),
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || 'AI 测评失败');
+    return data.message || 'AI 测评完成';
+  }
 
   async function runAiEvaluate() {
-    if (!aiSubject) return;
+    const list = aiSelected
+      .map((id) => allPickerSubjects.find((s) => s.id === id))
+      .filter((s): s is PickerSubject => Boolean(s));
+    if (!list.length || aiRunning) return;
+    aiAbort.current = false;
     setAiRunning(true);
     setAiResult('');
+    setAiProgress('');
     setErr('');
-    try {
-      const res = await fetch('/api/ai-evaluate', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ subject_id: aiSubject }),
-      });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error || 'AI 测评失败');
-      setAiResult(data.message || 'AI 测评完成');
-      setTimeout(() => window.location.reload(), 1500);
-    } catch (e) {
-      setErr(e instanceof Error ? e.message : 'AI 测评失败');
-    } finally {
-      setAiRunning(false);
+    let ok = 0;
+    const failed: string[] = [];
+    for (let i = 0; i < list.length; i++) {
+      if (aiAbort.current) break;
+      setAiProgress(`正在评测 ${i + 1}/${list.length}：${list[i].name}`);
+      try {
+        await evaluateOne(list[i].id);
+        ok += 1;
+      } catch (e) {
+        failed.push(`${list[i].name}：${e instanceof Error ? e.message : '评测失败'}`);
+      }
     }
+    const stopped = aiAbort.current;
+    setAiProgress('');
+    setAiRunning(false);
+    setAiResult(
+      `${stopped ? '已停止' : '测评完成'}：成功 ${ok}/${list.length}` +
+      (failed.length ? `，失败 ${failed.length} 个（${failed.slice(0, 3).join('；')}${failed.length > 3 ? '…' : ''}）` : '')
+    );
+    if (ok > 0 && !stopped && !failed.length) setTimeout(() => window.location.reload(), 1500);
   }
 
   async function saveWeights() {
@@ -168,29 +181,6 @@ export function AdminBoard({ db, settings }: { db: EvalDatabase; settings: AppSe
       setTimeout(() => window.location.reload(), 800);
     } catch (e) {
       setErr(e instanceof Error ? e.message : '保存失败');
-    } finally {
-      setBusy(false);
-    }
-  }
-
-  async function post(url: string, body: unknown, reload = true) {
-    setBusy(true);
-    setMsg('');
-    setErr('');
-    try {
-      const res = await fetch(url, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(body),
-      });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error || '请求失败');
-      setMsg('操作成功，数据已写入。');
-      if (reload) setTimeout(() => window.location.reload(), 600);
-      return data;
-    } catch (e) {
-      setErr(e instanceof Error ? e.message : '操作失败');
-      return null;
     } finally {
       setBusy(false);
     }
@@ -226,175 +216,165 @@ export function AdminBoard({ db, settings }: { db: EvalDatabase; settings: AppSe
       </aside>
 
       <section className="admin-main">
-        <div className="section-head" style={{ marginTop: 0 }}>
-          <div>
-            <h2>{activeTab.label}</h2>
-            <p>{activeTab.desc}</p>
+        {tab !== 'ai' && (
+          <div className="section-head" style={{ marginTop: 0 }}>
+            <div>
+              <h2>{activeTab.label}</h2>
+              {activeTab.desc && <p>{activeTab.desc}</p>}
+            </div>
           </div>
-        </div>
+        )}
 
         {msg && <div className="notice notice-success">{msg}</div>}
         {err && <div className="notice notice-error">{err}</div>}
 
         {tab === 'subjects' && <SubjectManager db={db} embedded />}
 
-        {tab === 'judgment' && (
-          <div className="card">
-            <div className="form-row" style={{ gridTemplateColumns: '0.8fr 1.3fr 1.2fr' }}>
-              <div className="field">
-                <label>赛道分类</label>
-                <select
-                  value={jType}
-                  onChange={(e) => {
-                    const nextType = e.target.value as SubjectType;
-                    setJType(nextType);
-                    setJSubject(db.subjects.find((s) => s.type === nextType)?.id || '');
-                    setJItem('');
-                    setJScores({});
-                  }}
-                >
-                  {(['llm', 'agent', 'tool'] as SubjectType[]).map((t) => (
-                    <option key={t} value={t}>{TYPE_LABELS[t]}</option>
-                  ))}
-                </select>
-              </div>
-              <div className="field">
-                <label>被测对象</label>
-                <select value={jSubject} onChange={(e) => { setJSubject(e.target.value); setJItem(''); setJScores({}); }}>
-                  <option value="">请选择被测对象</option>
-                  {subjectsOfType.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}
-                </select>
-              </div>
-              <div className="field">
-                <label>题目</label>
-                <select value={jItem} onChange={(e) => setJItem(e.target.value)}>
-                  <option value="">请选择题目</option>
-                  {itemsForJudgment.map((i) => <option key={i.id} value={i.id}>{i.title}</option>)}
-                </select>
-              </div>
-            </div>
-            <div className="form-row">
-              <div className="field">
-                <label>数据来源</label>
-                <select value={jSource} onChange={(e) => setJSource(e.target.value as 'ai_auto' | 'human')}>
-                  <option value="human">{SOURCE_LABELS.human}</option>
-                  <option value="ai_auto">{SOURCE_LABELS.ai_auto}</option>
-                </select>
-              </div>
-              <div className="field">
-                <label>判分者</label>
-                <input value={jJudge} onChange={(e) => setJJudge(e.target.value)} />
-              </div>
-            </div>
-            <div className="form-row" style={{ gridTemplateColumns: `repeat(${Math.min(dims.length, 3)}, 1fr)` }}>
-              {dims.map((d) => (
-                <div className="field" key={d.key}>
-                  <label>{DIMENSION_LABELS[d.key] || d.key}（权重 {Math.round(d.weight * 100)}%）</label>
-                  <input type="number" min="0" max="100" step="0.5" placeholder="0-100"
-                    value={jScores[d.key] ?? ''}
-                    onChange={(e) => setJScores((prev) => ({ ...prev, [d.key]: e.target.value }))} />
-                </div>
-              ))}
-            </div>
-            <div className="field">
-              <label>作答内容（可选，便于逐题核对）</label>
-              <textarea value={jOutput} onChange={(e) => setJOutput(e.target.value)} placeholder="粘贴产品的原始作答" />
-            </div>
-            <div className="field">
-              <label>判分理由</label>
-              <textarea value={jRationale} onChange={(e) => setJRationale(e.target.value)} placeholder="说明做到了什么、缺了什么" />
-            </div>
-            <button className="btn btn-primary" disabled={busy || !jItem} onClick={() => post('/api/judgments', {
-              subject_id: jSubject,
-              dataset_item_id: jItem,
-              source_type: jSource,
-              judge_name: jJudge,
-              rationale: jRationale,
-              output_text: jOutput,
-              scores: dims.filter((d) => jScores[d.key] !== '' && jScores[d.key] !== undefined).map((d) => ({ dimension: d.key, score: Number(jScores[d.key]), weight: d.weight })),
-            })}>保存判分</button>
-          </div>
-        )}
-
-        {tab === 'item' && (
-          <div className="card">
-            <div className="form-row">
-              <div className="field"><label>所属题库</label>
-                <select value={itemDataset} onChange={(e) => setItemDataset(e.target.value)}>
-                  {db.datasets.map((d) => <option key={d.id} value={d.id}>{d.name} {d.version}</option>)}
-                </select>
-              </div>
-              <div className="field"><label>难度</label>
-                <select value={itemDifficulty} onChange={(e) => setItemDifficulty(e.target.value as 'easy' | 'medium' | 'hard')}>
-                  <option value="easy">简单</option><option value="medium">中等</option><option value="hard">困难</option>
-                </select>
-              </div>
-            </div>
-            <div className="field"><label>题目标题</label><input value={itemTitle} onChange={(e) => setItemTitle(e.target.value)} /></div>
-            <div className="field"><label>题目内容</label><textarea value={itemPrompt} onChange={(e) => setItemPrompt(e.target.value)} /></div>
-            <div className="field"><label>参考要点</label><textarea value={itemRef} onChange={(e) => setItemRef(e.target.value)} /></div>
-            <button className="btn btn-primary" disabled={busy || !itemTitle || !itemPrompt} onClick={() => post('/api/dataset-items', {
-              dataset_id: itemDataset, title: itemTitle, prompt: itemPrompt, reference_answer: itemRef, difficulty: itemDifficulty,
-            })}>保存题目</button>
-          </div>
-        )}
-
-        {tab === 'review' && (
-          <div className="card">
-            <div className="field"><label>题目</label>
-              <select value={rItem} onChange={(e) => { setRItem(e.target.value); setRLeft(''); setRRight(''); }}>
-                {db.dataset_items.map((i) => <option key={i.id} value={i.id}>{i.title}</option>)}
-              </select>
-            </div>
-            <div className="form-row">
-              <div className="field"><label>方案 A（作答）</label>
-                <select value={rLeft} onChange={(e) => setRLeft(e.target.value)}>
-                  <option value="">请选择</option>
-                  {itemsForReview.map((r) => <option key={r.id} value={r.id}>{db.subjects.find((s) => s.id === r.subject_id)?.name || '未知产品'}</option>)}
-                </select>
-              </div>
-              <div className="field"><label>方案 B（作答）</label>
-                <select value={rRight} onChange={(e) => setRRight(e.target.value)}>
-                  <option value="">请选择</option>
-                  {itemsForReview.map((r) => <option key={r.id} value={r.id}>{db.subjects.find((s) => s.id === r.subject_id)?.name || '未知产品'}</option>)}
-                </select>
-              </div>
-            </div>
-            <button className="btn btn-primary" disabled={busy || !rLeft || !rRight || rLeft === rRight} onClick={() => post('/api/reviews', {
-              action: 'create', dataset_item_id: rItem, left_run_item_id: rLeft, right_run_item_id: rRight,
-            })}>创建评测任务</button>
-          </div>
-        )}
-
         {tab === 'ai' && (
           <div className="card">
             <h3 className="card-title">AI 测评重跑</h3>
             <p className="card-desc">
-              调用裁判模型对选中对象逐题重新评测，结果写入「AI 测评」来源。需要在环境变量中配置 JUDGE_API_BASE / JUDGE_API_KEY / JUDGE_MODEL（OpenAI 兼容协议）。
-              大模型赛道以公开智能指数为准，不支持重跑。
+              调用裁判模型对所选对象逐题重新评分，覆盖原有 AI 测评结果，完成后榜单即时刷新。
             </p>
-            <div className="form-row">
-              <div className="field">
-                <label>赛道</label>
-                <select value={aiType} onChange={(e) => { setAiType(e.target.value as SubjectType); setAiSubject(''); setAiResult(''); }}>
-                  {(['agent', 'tool'] as SubjectType[]).map((t) => (
-                    <option key={t} value={t}>{TYPE_LABELS[t]}</option>
-                  ))}
-                </select>
-              </div>
-              <div className="field">
-                <label>被测对象</label>
-                <select value={aiSubject} onChange={(e) => { setAiSubject(e.target.value); setAiResult(''); }}>
-                  <option value="">请选择对象</option>
-                  {aiSubjects.map((s) => <option key={s.id} value={s.id}>{s.name}（{s.vendor}）</option>)}
-                </select>
-              </div>
+            <div style={{ marginBottom: 12 }}>
+              <SubjectPicker
+                multiple
+                subjects={allPickerSubjects}
+                value={aiSelected}
+                typeLabel="测评对象"
+                onChange={(ids) => { setAiSelected(ids); setAiResult(''); }}
+              />
             </div>
-            {aiResult && <div className="notice notice-success">{aiResult}</div>}
-            <button className="btn btn-primary" disabled={aiRunning || !aiSubject} onClick={runAiEvaluate}>
-              {aiRunning ? 'AI 测评进行中，请稍候…' : '开始 AI 测评'}
-            </button>
+            {aiResult && <div className="notice notice-success" style={{ marginBottom: 10 }}>{aiResult}</div>}
+            <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', alignItems: 'center' }}>
+              <button className="btn btn-primary" disabled={aiRunning || !aiSelected.length} onClick={runAiEvaluate}>
+                {aiRunning ? 'AI 测评进行中，请稍候…' : `开始 AI 测评（${aiSelected.length} 个）`}
+              </button>
+              <button
+                className="btn"
+                disabled={aiRunning || !allPickerSubjects.length}
+                onClick={() => setAiSelected(allPickerSubjects.map((s) => s.id))}
+              >
+                全选全部对象（{allPickerSubjects.length} 个）
+              </button>
+              {aiRunning && (
+                <button className="btn" onClick={() => { aiAbort.current = true; }}>停止</button>
+              )}
+            </div>
+            {aiProgress && <p className="card-desc" style={{ marginTop: 8 }}>{aiProgress}</p>}
             {aiRunning && <p className="card-desc" style={{ marginTop: 8 }}>逐题调用模型中，题目较多时需要一些时间，请勿重复点击。</p>}
+          </div>
+        )}
+
+        {tab === 'records' && (
+          <div className="card">
+            <div className="toolbar" style={{ marginBottom: 14 }}>
+              <div className="toolbar-left">
+                <div style={{ width: 170 }}>
+                  <OptionPicker
+                    options={trackOptions}
+                    label="赛道分类"
+                    value={recType}
+                    onChange={(id) => { setRecType(id as SubjectType); setRecPage(1); }}
+                  />
+                </div>
+                <div style={{ width: 170 }}>
+                  <OptionPicker
+                    options={sourceFilterOptions}
+                    label="数据来源"
+                    value={recSource}
+                    onChange={(id) => { setRecSource(id as 'all' | 'ai_auto' | 'human' | 'public'); setRecPage(1); }}
+                  />
+                </div>
+              </div>
+              <span className="picker-count">
+                共 {filteredJudgments.length} 条 · 按总分降序 · 每页 {RECORDS_PAGE_SIZE} 条 · 第 {recSafePage} / {recTotalPages} 页
+              </span>
+            </div>
+            <div className="table-wrap">
+              <table className="records-table">
+                <colgroup>
+                  <col style={{ width: 155 }} />
+                  <col style={{ width: 150 }} />
+                  <col style={{ width: 180 }} />
+                  <col style={{ width: 88 }} />
+                  <col style={{ width: 120 }} />
+                  <col style={{ width: 72 }} />
+                  <col style={{ width: 220 }} />
+                  <col />
+                </colgroup>
+                <thead>
+                  <tr><th>时间</th><th>对象</th><th>题目</th><th>来源</th><th>判分者</th><th>总分</th><th>维度分</th><th>理由</th></tr>
+                </thead>
+                <tbody>
+                  {recPaged.map((j) => {
+                    const s = subjectById.get(j.subject_id);
+                    const item = itemById.get(j.dataset_item_id);
+                    return (
+                      <tr key={j.id}>
+                        <td className="rec-time" title={j.created_at}>{j.created_at.slice(0, 19)}</td>
+                        <td>
+                          {s ? (
+                            <>
+                              <a href={`/subject/${s.id}`} className="subject-name rec-ellipsis" title={s.name}>{s.name}</a>
+                              <span className="rec-sub-vendor rec-ellipsis" title={s.vendor}>{s.vendor}</span>
+                            </>
+                          ) : <b>未知对象</b>}
+                        </td>
+                        <td><span className="rec-ellipsis" style={{ fontSize: 12 }} title={item?.title || ''}>{item?.title || '-'}</span></td>
+                        <td><SourceBadge source={j.source_type} /></td>
+                        <td><span className="rec-ellipsis" style={{ fontSize: 12 }} title={j.judge_name}>{j.judge_name}</span></td>
+                        <td><b className="rec-total">{j.total_score.toFixed(1)}</b></td>
+                        <td className="rec-dims">
+                          {j.scores.length ? (
+                            <div className="rec-dim-grid">
+                              {j.scores.map((sc) => (
+                                <span key={sc.dimension} className="rec-dim-item">
+                                  <em>{DIMENSION_LABELS[sc.dimension] || sc.dimension}</em>
+                                  <b>{sc.score}</b>
+                                </span>
+                              ))}
+                            </div>
+                          ) : <span style={{ color: 'var(--faint)' }}>—</span>}
+                        </td>
+                        <td className="rec-detail">
+                          {j.rationale ? <div className="rec-rationale" title={j.rationale}>{j.rationale}</div> : <span style={{ color: 'var(--faint)' }}>—</span>}
+                        </td>
+                      </tr>
+                    );
+                  })}
+                  {!filteredJudgments.length && <tr><td colSpan={8} style={{ textAlign: 'center', color: 'var(--muted)', padding: 28 }}>暂无判分记录</td></tr>}
+                </tbody>
+              </table>
+            </div>
+            <div className="board-pager" style={{ justifyContent: 'center' }}>
+              {recTotalPages > 1 && (
+                <div className="picker-pager">
+                  <button type="button" className="pager-btn" disabled={recSafePage <= 1} onClick={() => setRecPage(recSafePage - 1)}>
+                    上一页
+                  </button>
+                  {recPageNumbers.map((p, i) => {
+                    const prev = recPageNumbers[i - 1];
+                    const gap = prev && p - prev > 1;
+                    return (
+                      <span key={p} style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
+                        {gap && <span className="pager-gap">…</span>}
+                        <button
+                          type="button"
+                          className={`pager-num ${p === recSafePage ? 'active' : ''}`}
+                          onClick={() => setRecPage(p)}
+                        >
+                          {p}
+                        </button>
+                      </span>
+                    );
+                  })}
+                  <button type="button" className="pager-btn" disabled={recSafePage >= recTotalPages} onClick={() => setRecPage(recSafePage + 1)}>
+                    下一页
+                  </button>
+                </div>
+              )}
+            </div>
           </div>
         )}
 
@@ -434,41 +414,6 @@ export function AdminBoard({ db, settings }: { db: EvalDatabase; settings: AppSe
             <button className="btn btn-primary" style={{ marginTop: 14 }} disabled={busy} onClick={saveWeights}>
               {busy ? '保存中…' : '保存权重配置'}
             </button>
-          </div>
-        )}
-
-        {tab === 'records' && (
-          <div className="card">
-            <h3 className="card-title">评分明细</h3>
-            <p className="card-desc">最近 {recentJudgments.length} 条判分（共 {db.judgments.length} 条），按时间倒序</p>
-            <div className="table-wrap">
-              <table>
-                <thead>
-                  <tr><th>时间</th><th>对象</th><th>题目</th><th>来源</th><th>判分者</th><th>总分</th><th>维度分 / 理由</th></tr>
-                </thead>
-                <tbody>
-                  {recentJudgments.map((j) => {
-                    const s = subjectById.get(j.subject_id);
-                    const item = itemById.get(j.dataset_item_id);
-                    return (
-                      <tr key={j.id}>
-                        <td style={{ color: 'var(--muted)', whiteSpace: 'nowrap' }}>{j.created_at.slice(0, 16)}</td>
-                        <td>{s ? <a href={`/subject/${s.id}`} className="subject-name">{s.name}</a> : <b>未知对象</b>}</td>
-                        <td style={{ fontSize: 12, maxWidth: 160 }}>{item?.title || '-'}</td>
-                        <td><SourceBadge source={j.source_type} /></td>
-                        <td style={{ fontSize: 12 }}>{j.judge_name}</td>
-                        <td><b>{j.total_score.toFixed(1)}</b></td>
-                        <td style={{ fontSize: 12, color: 'var(--muted)', maxWidth: 280 }}>
-                          {j.scores.length ? j.scores.map((sc) => `${DIMENSION_LABELS[sc.dimension] || sc.dimension} ${sc.score}`).join(' · ') : ''}
-                          {j.rationale ? <div style={{ marginTop: 2 }}>{j.rationale}</div> : null}
-                        </td>
-                      </tr>
-                    );
-                  })}
-                  {!recentJudgments.length && <tr><td colSpan={7} style={{ textAlign: 'center', color: 'var(--muted)', padding: 28 }}>暂无判分记录</td></tr>}
-                </tbody>
-              </table>
-            </div>
           </div>
         )}
       </section>

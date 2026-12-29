@@ -1,4 +1,5 @@
 import { DIMENSIONS_BY_TYPE, type JudgmentScore, type SubjectType } from './types';
+import { formatSearchHits, runSearchQueries, type SearchHit } from './web-search';
 
 export interface AdapterCall {
   subjectId: string;
@@ -113,6 +114,47 @@ async function judgeChat(cfg: JudgeConfig, messages: Array<{ role: string; conte
   return String(data.choices?.[0]?.message?.content || '');
 }
 
+const SEARCH_TOOLS = [
+  { type: 'function', function: { name: 'web_search', description: '联网搜索公开网页资料', parameters: { type: 'object', properties: { query: { type: 'string', description: '检索关键词' } }, required: ['query'] } } },
+  { type: 'function', function: { name: 'github_search', description: '搜索 GitHub 开源仓库', parameters: { type: 'object', properties: { query: { type: 'string', description: '仓库名或关键词' } }, required: ['query'] } } },
+];
+
+/** 让模型通过 function calling 提出检索词，应用端执行搜索后返回可引用事实 */
+async function researchFacts(task: string, maxQueries = 4): Promise<{ facts: string; hits: SearchHit[] }> {
+  const cfg = judgeConfig();
+  if (!cfg) throw missingJudgeError();
+  try {
+    const resp = await fetch(`${cfg.base}/chat/completions`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${cfg.key}` },
+      body: JSON.stringify({
+        model: cfg.model,
+        temperature: 0,
+        messages: [
+          { role: 'system', content: `你是资料检索规划助手。根据任务调用 web_search（网页资料）或 github_search（开源仓库）提出检索词，最多 ${maxQueries} 次，只输出 tool_calls，不要直接作答。` },
+          { role: 'user', content: task },
+        ],
+        tools: SEARCH_TOOLS,
+      }),
+      signal: AbortSignal.timeout(60000),
+    });
+    if (!resp.ok) return { facts: '', hits: [] };
+    const data = await resp.json();
+    const calls = (data.choices?.[0]?.message?.tool_calls || []) as Array<{
+      function?: { name?: string; arguments?: string };
+    }>;
+    const queries = calls.slice(0, maxQueries).map((c) => {
+      let query = '';
+      try { query = String(JSON.parse(c.function?.arguments || '{}').query || ''); } catch { query = ''; }
+      return { source: c.function?.name === 'github_search' ? 'github' as const : 'web' as const, query };
+    });
+    const hits = await runSearchQueries(queries);
+    return { facts: formatSearchHits(hits), hits };
+  } catch {
+    return { facts: '', hits: [] };
+  }
+}
+
 /** 容错解析模型返回的 JSON（兼容 ```json 代码块与前后缀文本） */
 export function parseJsonContent<T>(raw: string): T {
   const cleaned = raw.replace(/```(?:json)?/gi, '').trim();
@@ -188,22 +230,24 @@ export interface EnrichResult {
   website: string;
   tags: string[];
   logo_text: string;
+  sources?: Array<{ title: string; url: string }>;
 }
 
-/** 新建对象时让模型补全公开资料（厂商、定位、简介、官网、标签） */
+/** 新建对象时联网检索公开资料，再由模型补全字段（厂商、定位、简介、官网、标签） */
 export async function enrichSubjectInfo(name: string, type: SubjectType): Promise<EnrichResult> {
   const cfg = judgeConfig();
   if (!cfg) throw missingJudgeError();
   const typeLabel = type === 'llm' ? '大模型' : type === 'agent' ? 'AI Agent' : '开源工具';
+  const { facts, hits } = await researchFacts(`需补全公开资料的产品：${name}（${typeLabel}）。请检索其厂商、定位、官网、功能特点${type === 'tool' ? '，并搜索 GitHub 仓库' : ''}。`, type === 'tool' ? 4 : 3);
   const raw = await judgeChat(cfg, [
     {
       role: 'system',
       content:
-        '你是产品信息助手。根据产品名称查询其公开资料（可检索），只输出 JSON：' +
+        '你是产品信息助手。只根据提供的联网检索资料填写字段，只输出 JSON：' +
         '{"vendor":"厂商或维护方","tagline":"一句话定位，30字内","description":"简介，100字内","website":"官网或代码仓库 URL","tags":["标签1","标签2","标签3"],"logo_text":"1-2个字符的标识文字"}。' +
-        '不确定的字段给空字符串或空数组，不要编造不存在的产品。不要输出其他内容。',
+        '资料中没有依据的字段给空字符串或空数组，不要编造不存在的产品或参数。不要输出其他内容。',
     },
-    { role: 'user', content: `产品名称：${name}\n类型：${typeLabel}` },
+    { role: 'user', content: `产品名称：${name}\n类型：${typeLabel}\n\n联网检索资料：\n${facts || '（本次未检索到公开资料）'}` },
   ]);
   const p = parseJsonContent<Record<string, unknown>>(raw);
   const str = (v: unknown) => String(v ?? '').trim();
@@ -215,6 +259,7 @@ export async function enrichSubjectInfo(name: string, type: SubjectType): Promis
     website: str(p.website),
     tags,
     logo_text: str(p.logo_text).slice(0, 4),
+    sources: hits.map((h) => ({ title: h.title, url: h.url })),
   };
 }
 
@@ -245,5 +290,49 @@ export async function llmJudgeGrader(input: GradeInput): Promise<GradeOutput> {
       weight: d.weight,
     })),
     rationale: String(parsed.rationale || '裁判未给出理由'),
+  };
+}
+
+/** 基于后台统计事实与联网检索资料，由裁判模型生成各赛道文字解读 */
+export async function generateReportAnalysis(facts: Record<string, unknown>): Promise<{
+  model: string;
+  summary: string;
+  tracks: Record<string, string>;
+  sources: Array<{ title: string; url: string }>;
+  generated_at: string;
+}> {
+  const cfg = judgeConfig();
+  if (!cfg) throw missingJudgeError();
+  const { facts: webFacts, hits } = await researchFacts(
+    `基于以下站内榜单统计，检索头部对象与近期公开动态，用于补充分析报告：\n${JSON.stringify(facts).slice(0, 3000)}`,
+    3
+  );
+  const raw = await judgeChat(cfg, [
+    {
+      role: 'system',
+      content:
+        '你是数据分析助手，根据输入的站内统计与联网检索资料撰写中文分析报告。' +
+        '所有数字、名次、升降、维度均值必须来自站内统计；外部信息只能来自检索资料，不得编造产品功能、参数、榜单排名或来源。' +
+        '只输出合法 JSON：{"summary":"总体结论，120字内","tracks":{"大模型":"各赛道解读","AI Agent":"...","开源工具":"..."},"sources":[{"title":"来源标题","url":"来源链接"}]}。' +
+        '每个赛道解读 80-150 字，陈述榜单头部分布、维度强弱、近 7 天名次变化与样本情况，可引用检索到的公开动态并注明来源；不用营销黑话与免责表述。',
+    },
+    { role: 'user', content: `站内统计：\n${JSON.stringify(facts, null, 2)}\n\n联网检索资料：\n${webFacts || '（本次未检索到公开资料）'}` },
+  ], 0.2);
+  const parsed = parseJsonContent<{
+    summary?: string;
+    tracks?: Record<string, string>;
+    sources?: Array<{ title?: string; url?: string }>;
+  }>(raw);
+  const sources = Array.isArray(parsed.sources) && parsed.sources.length
+    ? parsed.sources.filter((s) => s?.url).map((s) => ({ title: String(s.title || s.url), url: String(s.url) }))
+    : hits.map((h) => ({ title: h.title, url: h.url }));
+  return {
+    model: cfg.model,
+    summary: String(parsed.summary || '').trim(),
+    tracks: Object.fromEntries(
+      Object.entries(parsed.tracks || {}).map(([k, v]) => [k, String(v || '').trim()])
+    ),
+    sources,
+    generated_at: new Date().toISOString().slice(0, 16).replace('T', ' '),
   };
 }

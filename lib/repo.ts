@@ -134,12 +134,18 @@ export async function loadDatabase(): Promise<EvalDatabase> {
     scoreMap.set(key, arr);
   }
 
+  // run_item 表不含 subject_id，对象归属存在 eval_run 上，加载时补齐
+  const runSubjectById = new Map(runs.map((r) => [String(r.id), String(r.subject_id)]));
+
   return {
     subjects: subjects.map((r) => ({ ...r, tags: parseJson<string[]>(r.tags, []) })) as unknown as Subject[],
     datasets: datasets as unknown as EvalDatabase['datasets'],
     dataset_items: dataset_items.map((r) => ({ ...r, dimensions: parseJson<string[]>(r.dimensions, []) })) as unknown as EvalDatabase['dataset_items'],
     runs: runs.map((r) => ({ ...r, config_snapshot: parseJson<Record<string, unknown>>(r.config_snapshot, {}) })) as unknown as EvalDatabase['runs'],
-    run_items: run_items as unknown as RunItem[],
+    run_items: run_items.map((r) => ({
+      ...r,
+      subject_id: r.subject_id ? String(r.subject_id) : (runSubjectById.get(String(r.run_id)) || ''),
+    })) as unknown as RunItem[],
     judgments: judgments.map((r) => ({ ...r, total_score: Number(r.total_score), confidence: r.confidence === null ? null : Number(r.confidence), scores: scoreMap.get(String(r.id)) || [] })) as unknown as Judgment[],
     review_tasks: review_tasks.map((r) => ({ ...r, note: r.note ?? '', reviewer: r.reviewer ?? '' })) as unknown as ReviewTask[],
     feedbacks: feedbacks as unknown as SubjectFeedback[],

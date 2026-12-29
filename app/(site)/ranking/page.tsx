@@ -19,7 +19,7 @@ export default async function RankingPage({ searchParams }: { searchParams: Sear
   const type: SubjectType = typeParam === 'llm' || typeParam === 'tool' ? typeParam : 'agent';
 
   const sourceParam = first(params.source);
-  const source: SourceType | 'all' = sourceParam === 'ai_auto' || sourceParam === 'human' ? sourceParam : 'all';
+  const source: SourceType | 'all' = sourceParam === 'ai_auto' || sourceParam === 'human' ? sourceParam : 'ai_auto';
 
   const periodParam = first(params.period);
   const period: PeriodKey = periodParam === '7d' || periodParam === '30d' || periodParam === '90d' ? periodParam : 'all';

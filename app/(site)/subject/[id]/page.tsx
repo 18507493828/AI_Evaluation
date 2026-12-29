@@ -93,7 +93,7 @@ export default async function SubjectPage({ params }: { params: Promise<{ id: st
       {subject.type === 'tool' && <ToolRepoCard subject={subject} judgments={judgments} />}
 
       <div className={`stat-grid ${costs.length ? '' : 'stat-grid-3'}`}>
-        <div className="stat"><b>{subject.type === 'llm' && human.length ? avg(human.map((j) => j.total_score)).toFixed(1) : pub.length ? [...pub].sort((a, b) => (a.created_at < b.created_at ? 1 : -1))[0].total_score.toFixed(1) : ai.length ? avg(ai.map((j) => j.total_score)).toFixed(1) : '-'}</b><span>{subject.type === 'llm' && human.length ? '综合分' : pub.length ? '综合智能指数' : 'AI 测评分'}</span></div>
+        <div className="stat"><b>{ai.length ? avg(ai.map((j) => j.total_score)).toFixed(1) : pub.length ? [...pub].sort((a, b) => (a.created_at < b.created_at ? 1 : -1))[0].total_score.toFixed(1) : '-'}</b><span>AI 测评分</span></div>
         <div className="stat"><b>{human.length ? avg(human.map((j) => j.total_score)).toFixed(1) : '-'}</b><span>开发者测评分</span></div>
         <div className="stat"><b>{latencies.length ? `${(avg(latencies) / 1000).toFixed(1)}s` : '-'}</b><span>平均响应耗时</span></div>
         {costs.length > 0 && <div className="stat"><b>¥{avg(costs).toFixed(4)}</b><span>平均单次成本</span></div>}

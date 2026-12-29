@@ -9,7 +9,6 @@ export const maxDuration = 300;
 
 /**
  * AI 初评：用裁判模型对某个对象逐题重跑 AI 测评，写入 ai_auto 判分。
- * 大模型赛道以公开指数为准，不支持 AI 重跑。
  */
 export async function POST(req: Request) {
   const auth = await requireUser(['admin']);
@@ -20,9 +19,6 @@ export async function POST(req: Request) {
     const db = await loadDatabase();
     const subject = db.subjects.find((s) => s.id === subjectId);
     if (!subject) return NextResponse.json({ error: '被测对象不存在' }, { status: 404 });
-    if (subject.type === 'llm') {
-      return NextResponse.json({ error: '大模型赛道以公开智能指数为准，不支持 AI 重跑' }, { status: 400 });
-    }
     const model = judgeModelName();
     if (!model) {
       return NextResponse.json({ error: '未配置裁判模型（JUDGE_API_BASE / JUDGE_API_KEY / JUDGE_MODEL）' }, { status: 400 });

@@ -183,18 +183,14 @@ export function computeLeaderboard(
     for (const subject of subjects) {
       const allForSubject = db.judgments.filter((j) => j.subject_id === subject.id);
       const hasPublic = allForSubject.some((j) => j.source_type === 'public');
-      // 综合分统一按维度加权计算；大模型在「AI 测评」来源下取公开智能指数
       const pool = allForSubject;
 
-      // 口碑榜固定对比「开发者测评 − AI 测评」，展示层沿用人工测评聚合，不随来源筛选变化
+      // 口碑榜固定对比「开发者测评 − AI 测评」，展示层沿用人工评测聚合，不随来源筛选变化
       const isSentiment = metric === METRIC_SENTIMENT;
       const windowed = (j: Judgment) => inWindow(j, startMs, endMs);
-      const usePublicOnly = subjectType === 'llm' && hasPublic && source === 'ai_auto' && metric === METRIC_OVERALL;
       const judgments = isSentiment
         ? allForSubject.filter((j) => j.source_type === 'human' && windowed(j))
-        : usePublicOnly
-          ? allForSubject.filter((j) => j.source_type === 'public' && windowed(j))
-          : pool.filter((j) => (source === 'all' || j.source_type === source) && windowed(j));
+        : pool.filter((j) => (source === 'all' || j.source_type === source) && windowed(j));
 
       let sentiment: number | null = null;
       if (isSentiment) {

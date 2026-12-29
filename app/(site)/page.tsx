@@ -17,9 +17,8 @@ export default async function HomePage() {
       <section className="dash-hero">
         <div className="dash-hero-bg" aria-hidden="true" />
         <div className="dash-badges">
-          <span className="dash-badge dash-badge-brand">AI 测评</span>
-          <span className="dash-badge">Agent · 大模型 · 开源工具</span>
           <span className="dash-badge dash-badge-blue">AI 测评 + 开发者测评</span>
+          <span className="dash-badge">Agent · 大模型 · 开源工具</span>
         </div>
         <h1 className="dash-title">
           AI 产品<span className="dash-title-accent">排行榜</span>

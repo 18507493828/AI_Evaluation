@@ -64,7 +64,7 @@ export function Leaderboard({
 }) {
   const router = useRouter();
   const [type, setType] = useState<SubjectType>(initialType ?? 'agent');
-  const [source, setSource] = useState<SourceType | 'all'>(initialSource ?? 'all');
+  const [source, setSource] = useState<SourceType | 'all'>(initialSource ?? 'ai_auto');
   const [metric, setMetric] = useState<string>(initialMetric ?? DIMENSIONS_BY_TYPE[initialType ?? 'agent'][0].key);
   const [innerPeriod, setInnerPeriod] = useState<PeriodKey>(initialPeriod ?? 'all');
   const [keyword, setKeyword] = useState('');
@@ -97,9 +97,9 @@ export function Leaderboard({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const sourceOptions: Array<SourceType | 'all'> = ['all', 'ai_auto', 'human'];
+  const sourceOptions: Array<SourceType | 'all'> = ['ai_auto', 'human'];
   useEffect(() => {
-    if (!sourceOptions.includes(source)) setSource('all');
+    if (!sourceOptions.includes(source)) setSource('ai_auto');
   }, [type, source]);
 
   const metricOptions = useMemo(() => metricOptionsFor(type), [type]);

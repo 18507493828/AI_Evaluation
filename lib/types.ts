@@ -222,6 +222,12 @@ export const DIMENSION_LABELS: Record<string, string> = {
   quality: '输出质量',
   usability: '易用性',
   stability: '稳定性',
+  tbench_cost_usd: '评测成本（千美元）',
+  tbench_tokens_b: 'Token 消耗（十亿）',
+  github_stars_k: 'GitHub Stars（千）',
+  github_forks_k: 'GitHub Forks（千）',
+  coding_index: '编程指数',
+  price_out: '输出价格（$/百万token）',
 };
 
 export const TYPE_LABELS: Record<SubjectType, string> = {

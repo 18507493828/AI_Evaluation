@@ -440,12 +440,12 @@ async function main() {
       await conn.query(
         "INSERT INTO judgment_score (judgment_id, dimension, score, weight) VALUES (?,?,?,?),(?,?,?,?),(?,?,?,?),(?,?,?,?),(?,?,?,?)",
         [j.id, 'accuracy', scores.accuracy, 0.28,
-         j.id, 'reasoning', scores.reasoning, 0.24,
+         j.id, 'reasoning', scores.reasoning, 0.22,
          j.id, 'coding', scores.coding, 0.20,
-         j.id, 'instruction', scores.instruction, 0.16,
-         j.id, 'chinese', scores.chinese, 0.12]
+         j.id, 'instruction', scores.instruction, 0.17,
+         j.id, 'chinese', scores.chinese, 0.13]
       );
-      const total = scores.accuracy * 0.28 + scores.reasoning * 0.24 + scores.coding * 0.20 + scores.instruction * 0.16 + scores.chinese * 0.12;
+      const total = scores.accuracy * 0.28 + scores.reasoning * 0.22 + scores.coding * 0.20 + scores.instruction * 0.17 + scores.chinese * 0.13;
       await conn.query("UPDATE judgment SET total_score=? WHERE id=?", [Number(total.toFixed(2)), j.id]);
     }
     updated.llm++;
@@ -466,16 +466,16 @@ async function main() {
     );
     for (const j of aiJudgments) {
       await conn.query("DELETE FROM judgment_score WHERE judgment_id=?", [j.id]);
-      // Agent 维度: coverage, efficiency, tools, robustness, cost
+      // Agent 维度: completion, efficiency, tool_use, robustness, cost
       await conn.query(
         "INSERT INTO judgment_score (judgment_id, dimension, score, weight) VALUES (?,?,?,?),(?,?,?,?),(?,?,?,?),(?,?,?,?),(?,?,?,?)",
-        [j.id, 'coverage', overall, 0.24,
-         j.id, 'efficiency', Math.round(overall * 0.92), 0.22,
-         j.id, 'tools', Math.round(overall * 0.88), 0.20,
-         j.id, 'robustness', Math.round(overall * 0.90), 0.18,
-         j.id, 'cost', Math.round(overall * 1.05), 0.16]
+        [j.id, 'completion', overall, 0.30,
+         j.id, 'efficiency', Math.round(overall * 0.92), 0.20,
+         j.id, 'tool_use', Math.round(overall * 0.88), 0.22,
+         j.id, 'robustness', Math.round(overall * 0.90), 0.16,
+         j.id, 'cost', Math.round(overall * 1.05), 0.12]
       );
-      const total = overall * 0.24 + overall * 0.92 * 0.22 + overall * 0.88 * 0.20 + overall * 0.90 * 0.18 + overall * 1.05 * 0.16;
+      const total = overall * 0.30 + overall * 0.92 * 0.20 + overall * 0.88 * 0.22 + overall * 0.90 * 0.16 + overall * 1.05 * 0.12;
       await conn.query("UPDATE judgment SET total_score=? WHERE id=?", [Number(total.toFixed(2)), j.id]);
     }
     updated.agent++;

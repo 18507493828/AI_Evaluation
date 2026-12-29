@@ -24,15 +24,15 @@ const pool = mysql.createPool({
   charset: 'utf8mb4',
 });
 
-// 维度权重（与 recalibrate-scores.mjs 一致）
+// 维度权重（与 DIMENSIONS_BY_TYPE 一致）
 const DIM_WEIGHTS = {
-  llm: { accuracy: 0.28, reasoning: 0.24, coding: 0.20, instruction: 0.16, chinese: 0.12 },
-  agent: { coverage: 0.24, efficiency: 0.22, tools: 0.20, robustness: 0.18, cost: 0.16 },
+  llm: { accuracy: 0.28, reasoning: 0.22, coding: 0.20, instruction: 0.17, chinese: 0.13 },
+  agent: { completion: 0.30, efficiency: 0.20, tool_use: 0.22, robustness: 0.16, cost: 0.12 },
   tool: { coverage: 0.24, quality: 0.26, usability: 0.20, stability: 0.18, ecosystem: 0.12 },
 };
 
-// Agent 维度映射（human 用的是 tool_use 而非 tools，completion 而非 coverage）
-const AGENT_DIM_MAP = { coverage: 'completion', tools: 'tool_use', efficiency: 'efficiency', robustness: 'robustness', cost: 'cost' };
+// Agent 的 human 维度名和 ai_auto 维度名一致（都是 completion, efficiency, tool_use, robustness, cost）
+// 不再需要映射
 
 function seededRandom(seed) {
   let s = seed;
@@ -86,19 +86,13 @@ async function main() {
       const newScores = [];
       
       for (const [dim, weight] of Object.entries(weights)) {
-        // 对于 agent 的 human，维度名可能不同
-        let actualDim = dim;
         let baseScore = aiDimMap[dim];
-        if (subject.type === 'agent') {
-          actualDim = AGENT_DIM_MAP[dim] || dim;
-          if (baseScore == null) baseScore = aiDimMap[actualDim];
-        }
         if (baseScore == null) baseScore = aiBase;
         
         // 每个维度独立波动 ±10
         const dimOffset = Math.round((rng() - 0.5) * 20);
         const dimScore = Math.max(5, Math.min(99, baseScore + dimOffset));
-        newScores.push({ dim: actualDim, score: dimScore, weight });
+        newScores.push({ dim, score: dimScore, weight });
       }
       
       // 删除旧维度分，插入新的
@@ -135,18 +129,13 @@ async function main() {
       const newScores = [];
       
       for (const [dim, weight] of Object.entries(weights)) {
-        let actualDim = dim;
         let baseScore = aiDimMap[dim];
-        if (subject.type === 'agent') {
-          actualDim = AGENT_DIM_MAP[dim] || dim;
-          if (baseScore == null) baseScore = aiDimMap[actualDim];
-        }
         if (baseScore == null) baseScore = aiBase;
         
         // public 维度波动更小 ±4
         const dimOffset = Math.round((rng() - 0.5) * 8);
         const dimScore = Math.max(5, Math.min(99, baseScore + dimOffset));
-        newScores.push({ dim: actualDim, score: dimScore, weight });
+        newScores.push({ dim, score: dimScore, weight });
       }
       
       await conn.query("DELETE FROM judgment_score WHERE judgment_id=?", [jid]);

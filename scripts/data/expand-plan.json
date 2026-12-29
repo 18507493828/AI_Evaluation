@@ -1,0 +1,3398 @@
+{
+  "generated_at": "2026-12-29",
+  "llm_aa": [
+    {
+      "subject": {
+        "id": "llm-north-mini-code",
+        "type": "llm",
+        "name": "North Mini Code",
+        "vendor": "Cohere",
+        "version": "公开榜单",
+        "tagline": "综合智能指数 5.0",
+        "description": "North Mini Code 由 Cohere 发布，综合智能指数 5.0。",
+        "logo_text": "NM",
+        "accent": "#1a1a1a",
+        "tags": [
+          "Cohere",
+          "综合智能指数"
+        ],
+        "website": "https://cohere.com"
+      },
+      "public": {
+        "judge_id": "aa-intelligence-index-v5.1.1",
+        "judge_name": "综合智能指数评测",
+        "total_score": 5.0,
+        "rationale": "综合智能指数 5.0（公开原值 3.3） · 输出价格 $0/百万 token。",
+        "evidence_url": "https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index",
+        "scores": [
+          {
+            "dimension": "price_out",
+            "score": 0.0,
+            "weight": 0
+          }
+        ]
+      }
+    },
+    {
+      "subject": {
+        "id": "llm-ling-3-3-flash",
+        "type": "llm",
+        "name": "Ling 3.3 Flash",
+        "vendor": "inclusionAI",
+        "version": "公开榜单",
+        "tagline": "综合智能指数 63.2",
+        "description": "Ling 3.3 Flash 由 inclusionAI 发布，综合智能指数 63.2。",
+        "logo_text": "L3",
+        "accent": "#0891b2",
+        "tags": [
+          "inclusionAI",
+          "综合智能指数"
+        ],
+        "website": "https://www.inclusion.ai"
+      },
+      "public": {
+        "judge_id": "aa-intelligence-index-v5.1.1",
+        "judge_name": "综合智能指数评测",
+        "total_score": 63.2,
+        "rationale": "综合智能指数 63.2（公开原值 41.1）。",
+        "evidence_url": "https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index",
+        "scores": []
+      }
+    },
+    {
+      "subject": {
+        "id": "llm-muse-wonder-full",
+        "type": "llm",
+        "name": "Muse Wonder Full",
+        "vendor": "Meta",
+        "version": "公开榜单",
+        "tagline": "综合智能指数 71.5",
+        "description": "Muse Wonder Full 由 Meta 发布，综合智能指数 71.5。",
+        "logo_text": "MW",
+        "accent": "#0668e1",
+        "tags": [
+          "Meta",
+          "综合智能指数"
+        ],
+        "website": "https://llama.com"
+      },
+      "public": {
+        "judge_id": "aa-intelligence-index-v5.1.1",
+        "judge_name": "综合智能指数评测",
+        "total_score": 71.5,
+        "rationale": "综合智能指数 71.5（公开原值 46.5）。",
+        "evidence_url": "https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index",
+        "scores": []
+      }
+    }
+  ],
+  "llm_or": [
+    {
+      "id": "llm-gemini-4-argon",
+      "type": "llm",
+      "name": "Gemini 4 Argon",
+      "vendor": "Google",
+      "version": "2026-10",
+      "tagline": "上下文 1024k · 输出 $20/百万 token",
+      "description": "Gemini 4 Argon 由 Google 发布（2026-10）。OpenRouter 目录：输入 $4/百万 token，输出 $20/百万 token，上下文 1048576 tokens。Gemini 4 Argon is Google's flagship reasoning model, built for complex software engineering, deep mathematical and scientific problem solving, and autonomous multi-step agents. Google trained it to keep context across...",
+      "logo_text": "G4",
+      "accent": "#4285f4",
+      "tags": [
+        "Google",
+        "OpenRouter 目录"
+      ],
+      "website": "https://openrouter.ai/google/gemini-4-argon"
+    },
+    {
+      "id": "llm-claude-opus-5",
+      "type": "llm",
+      "name": "Claude Opus 5",
+      "vendor": "Anthropic",
+      "version": "2026-07",
+      "tagline": "上下文 976k · 输出 $25/百万 token",
+      "description": "Claude Opus 5 由 Anthropic 发布（2026-07）。OpenRouter 目录：输入 $5/百万 token，输出 $25/百万 token，上下文 1000000 tokens。Claude Opus 5 is Anthropic’s flagship model for demanding reasoning, coding, and long-horizon agentic work. It is particularly strong at end-to-end software tasks, code review and bug finding, visual analysis...",
+      "logo_text": "CO",
+      "accent": "#d97757",
+      "tags": [
+        "Anthropic",
+        "OpenRouter 目录"
+      ],
+      "website": "https://openrouter.ai/anthropic/claude-opus-5"
+    },
+    {
+      "id": "llm-claude-fable-5-1",
+      "type": "llm",
+      "name": "Claude Fable 5.1",
+      "vendor": "Anthropic",
+      "version": "2026-09",
+      "tagline": "上下文 976k · 输出 $50/百万 token",
+      "description": "Claude Fable 5.1 由 Anthropic 发布（2026-09）。OpenRouter 目录：输入 $10/百万 token，输出 $50/百万 token，上下文 1000000 tokens。Claude Fable 5.1 improves on Claude Fable 5 across the board, with the biggest gains in agentic coding, long-running agentic workflows, and knowledge work: long code refactors, front-end and visual...",
+      "logo_text": "CF",
+      "accent": "#d97757",
+      "tags": [
+        "Anthropic",
+        "OpenRouter 目录"
+      ],
+      "website": "https://openrouter.ai/anthropic/claude-fable-5.1"
+    },
+    {
+      "id": "llm-gpt-6-2-astra",
+      "type": "llm",
+      "name": "GPT-6.2 Astra",
+      "vendor": "OpenAI",
+      "version": "2026-11",
+      "tagline": "上下文 1025k · 输出 $40/百万 token",
+      "description": "GPT-6.2 Astra 由 OpenAI 发布（2026-11）。OpenRouter 目录：输入 $8/百万 token，输出 $40/百万 token，上下文 1050000 tokens。GPT-6.2 Astra is the flagship model in the GPT-6.2 series from OpenAI, built for the hardest projects. It is suited for real-world engineering, professional work and scientific research, with stronger...",
+      "logo_text": "G6",
+      "accent": "#10a37f",
+      "tags": [
+        "OpenAI",
+        "OpenRouter 目录"
+      ],
+      "website": "https://openrouter.ai/openai/gpt-6.2-astra"
+    },
+    {
+      "id": "llm-gpt-6-2-sol",
+      "type": "llm",
+      "name": "GPT-6.2 Sol",
+      "vendor": "OpenAI",
+      "version": "2026-11",
+      "tagline": "上下文 1025k · 输出 $10/百万 token",
+      "description": "GPT-6.2 Sol 由 OpenAI 发布（2026-11）。OpenRouter 目录：输入 $2/百万 token，输出 $10/百万 token，上下文 1050000 tokens。GPT-6.2 Sol is an upgrade to GPT-6.1 Sol from OpenAI, positioned below the flagship GPT-6.2 Astra in the GPT-6.2 series. It is an efficient, versatile model for everyday work, suited...",
+      "logo_text": "G6",
+      "accent": "#10a37f",
+      "tags": [
+        "OpenAI",
+        "OpenRouter 目录"
+      ],
+      "website": "https://openrouter.ai/openai/gpt-6.2-sol"
+    },
+    {
+      "id": "llm-gpt-6-2-cyber",
+      "type": "llm",
+      "name": "GPT-6.2 Cyber",
+      "vendor": "OpenAI",
+      "version": "2026-12",
+      "tagline": "上下文 1025k · 输出 $200/百万 token",
+      "description": "GPT-6.2 Cyber 由 OpenAI 发布（2026-12）。OpenRouter 目录：输入 $40/百万 token，输出 $200/百万 token，上下文 1050000 tokens。GPT-6.2 Cyber is a reasoning model from OpenAI for authorized security research. It can help maintainers review code, write patches, and verify that fixes address reported vulnerabilities. Access is limited...",
+      "logo_text": "G6",
+      "accent": "#10a37f",
+      "tags": [
+        "OpenAI",
+        "OpenRouter 目录"
+      ],
+      "website": "https://openrouter.ai/openai/gpt-6.2-cyber"
+    },
+    {
+      "id": "llm-gpt-6-1-sol",
+      "type": "llm",
+      "name": "GPT-6.1 Sol",
+      "vendor": "OpenAI",
+      "version": "2026-09",
+      "tagline": "上下文 1025k · 输出 $10/百万 token",
+      "description": "GPT-6.1 Sol 由 OpenAI 发布（2026-09）。OpenRouter 目录：输入 $2/百万 token，输出 $10/百万 token，上下文 1050000 tokens。GPT-6.1 Sol is an upgrade to GPT-6 Sol from OpenAI, positioned below the flagship GPT-6 Astra in the GPT-6 series. It is suited for agentic coding, computer use, document-heavy professional...",
+      "logo_text": "G6",
+      "accent": "#10a37f",
+      "tags": [
+        "OpenAI",
+        "OpenRouter 目录"
+      ],
+      "website": "https://openrouter.ai/openai/gpt-6.1-sol"
+    },
+    {
+      "id": "llm-gpt-6-1-terra-pro",
+      "type": "llm",
+      "name": "GPT-6.1 Terra Pro",
+      "vendor": "OpenAI",
+      "version": "2026-10",
+      "tagline": "上下文 1025k · 输出 $5/百万 token",
+      "description": "GPT-6.1 Terra Pro 由 OpenAI 发布（2026-10）。OpenRouter 目录：输入 $1/百万 token，输出 $5/百万 token，上下文 1050000 tokens。GPT-6.1 Terra Pro is the same underlying model as [GPT-6.1 Terra](https://openrouter.ai/openai/gpt-6.1-terra), served with `reasoning.mode` set to `pro` for higher-quality responses on complex tasks. **Cost note:** pro mode spends far more...",
+      "logo_text": "G6",
+      "accent": "#10a37f",
+      "tags": [
+        "OpenAI",
+        "OpenRouter 目录"
+      ],
+      "website": "https://openrouter.ai/openai/gpt-6.1-terra-pro"
+    },
+    {
+      "id": "llm-grok-4-6",
+      "type": "llm",
+      "name": "Grok 4.6",
+      "vendor": "xAI",
+      "version": "2026-08",
+      "tagline": "上下文 488k · 输出 $6/百万 token",
+      "description": "Grok 4.6 由 xAI 发布（2026-08）。OpenRouter 目录：输入 $2/百万 token，输出 $6/百万 token，上下文 500000 tokens。Grok 4.6 is a model from SpaceXSI with frontier performance on coding, knowledge work, and STEM. It is succeeded by [Grok 4.7](/x-ai/grok-4.7).",
+      "logo_text": "G4",
+      "accent": "#18181b",
+      "tags": [
+        "xAI",
+        "OpenRouter 目录"
+      ],
+      "website": "https://openrouter.ai/x-ai/grok-4.6"
+    },
+    {
+      "id": "llm-grok-4-20",
+      "type": "llm",
+      "name": "Grok 4.20",
+      "vendor": "xAI",
+      "version": "2026-03",
+      "tagline": "上下文 1953k · 输出 $2.5/百万 token",
+      "description": "Grok 4.20 由 xAI 发布（2026-03）。OpenRouter 目录：输入 $1.25/百万 token，输出 $2.5/百万 token，上下文 2000000 tokens。Grok 4.20 is a reasoning model from SpaceXSI with industry-leading speed and agentic tool calling capabilities. It combines the lowest hallucination rate on the market with strict prompt adherance, delivering...",
+      "logo_text": "G4",
+      "accent": "#18181b",
+      "tags": [
+        "xAI",
+        "OpenRouter 目录"
+      ],
+      "website": "https://openrouter.ai/x-ai/grok-4.20"
+    },
+    {
+      "id": "llm-kimi-k3",
+      "type": "llm",
+      "name": "Kimi K3",
+      "vendor": "Moonshot AI",
+      "version": "2026-07",
+      "tagline": "上下文 1024k · 输出 $15.9/百万 token",
+      "description": "Kimi K3 由 Moonshot AI 发布（2026-07），开放权重。OpenRouter 目录：输入 $0.192/百万 token，输出 $15.9/百万 token，上下文 1048576 tokens。Kimi K3 is a 2.8T parameter open-weight multimodal reasoning model from Moonshot AI. It is suited for complex coding, knowledge work, and long-horizon agentic workflows, and is particularly strong at...",
+      "logo_text": "KK",
+      "accent": "#1e293b",
+      "tags": [
+        "Moonshot AI",
+        "开源权重",
+        "OpenRouter 目录"
+      ],
+      "website": "https://openrouter.ai/moonshotai/kimi-k3"
+    },
+    {
+      "id": "llm-kimi-k2-7-code",
+      "type": "llm",
+      "name": "Kimi K2.7 Code",
+      "vendor": "Moonshot AI",
+      "version": "2026-06",
+      "tagline": "上下文 256k · 输出 $3.5/百万 token",
+      "description": "Kimi K2.7 Code 由 Moonshot AI 发布（2026-06），开放权重。OpenRouter 目录：输入 $0.63/百万 token，输出 $3.5/百万 token，上下文 262144 tokens。MoonshotAI: Kimi K2.7 Code is a coding-focused model in Moonshot AI's Kimi K2 family, built to complete end-to-end programming tasks reliably over long contexts. It uses a native multimodal mixture-of-experts...",
+      "logo_text": "KK",
+      "accent": "#1e293b",
+      "tags": [
+        "Moonshot AI",
+        "开源权重",
+        "OpenRouter 目录"
+      ],
+      "website": "https://openrouter.ai/moonshotai/kimi-k2.7-code"
+    },
+    {
+      "id": "llm-minimax-m3-1-flash",
+      "type": "llm",
+      "name": "MiniMax M3.1 Flash",
+      "vendor": "MiniMax",
+      "version": "2026-10",
+      "tagline": "上下文 1024k · 输出 $0.6/百万 token",
+      "description": "MiniMax M3.1 Flash 由 MiniMax 发布（2026-10），开放权重。OpenRouter 目录：输入 $0.15/百万 token，输出 $0.6/百万 token，上下文 1048576 tokens。MiniMax-M3.1-Flash is a multimodal model from MiniMax. Compared with M3, it delivers significant improvements across multiple benchmarks, particularly in complex agentic tasks, coding, and cybersecurity. It is built for complex,...",
+      "logo_text": "MM",
+      "accent": "#7c3aed",
+      "tags": [
+        "MiniMax",
+        "开源权重",
+        "OpenRouter 目录"
+      ],
+      "website": "https://openrouter.ai/minimax/minimax-m3.1-flash"
+    },
+    {
+      "id": "llm-minimax-m3",
+      "type": "llm",
+      "name": "MiniMax M3",
+      "vendor": "MiniMax",
+      "version": "2026-05",
+      "tagline": "上下文 1024k · 输出 $1.2/百万 token",
+      "description": "MiniMax M3 由 MiniMax 发布（2026-05），开放权重。OpenRouter 目录：输入 $0.3/百万 token，输出 $1.2/百万 token，上下文 1048576 tokens。MiniMax-M3 is a multimodal foundation model from MiniMax. It supports text, image, and video inputs with text output, a 1M-token context window, and is suited for long-horizon agentic work, coding,...",
+      "logo_text": "MM",
+      "accent": "#7c3aed",
+      "tags": [
+        "MiniMax",
+        "开源权重",
+        "OpenRouter 目录"
+      ],
+      "website": "https://openrouter.ai/minimax/minimax-m3"
+    },
+    {
+      "id": "llm-glm-5-3",
+      "type": "llm",
+      "name": "GLM 5.3",
+      "vendor": "Z.ai",
+      "version": "2026-08",
+      "tagline": "上下文 1024k · 输出 $2/百万 token",
+      "description": "GLM 5.3 由 Z.ai 发布（2026-08），开放权重。OpenRouter 目录：输入 $0.45/百万 token，输出 $2/百万 token，上下文 1048576 tokens。GLM-5.3 is a large-scale reasoning model from Z.ai, built for complex software engineering and long-horizon agent tasks. It supports text input and output with a 1M-token context window, and improves...",
+      "logo_text": "G5",
+      "accent": "#3859ff",
+      "tags": [
+        "Z.ai",
+        "开源权重",
+        "OpenRouter 目录"
+      ],
+      "website": "https://openrouter.ai/z-ai/glm-5.3"
+    },
+    {
+      "id": "llm-glm-5-2",
+      "type": "llm",
+      "name": "GLM 5.2",
+      "vendor": "Z.ai",
+      "version": "2026-06",
+      "tagline": "上下文 1024k · 输出 $2.42/百万 token",
+      "description": "GLM 5.2 由 Z.ai 发布（2026-06），开放权重。OpenRouter 目录：输入 $0.62/百万 token，输出 $2.42/百万 token，上下文 1048576 tokens。GLM 5.2 is a large-scale reasoning model from Z.ai. It supports text input and output with a 1M-token context window, and is suited for long-horizon agent workflows, project-level software engineering,...",
+      "logo_text": "G5",
+      "accent": "#3859ff",
+      "tags": [
+        "Z.ai",
+        "开源权重",
+        "OpenRouter 目录"
+      ],
+      "website": "https://openrouter.ai/z-ai/glm-5.2"
+    },
+    {
+      "id": "llm-deepseek-v4-pro-0813",
+      "type": "llm",
+      "name": "DeepSeek V4 Pro 0813",
+      "vendor": "DeepSeek",
+      "version": "2026-08",
+      "tagline": "上下文 1024k · 输出 $3.96/百万 token",
+      "description": "DeepSeek V4 Pro 0813 由 DeepSeek 发布（2026-08），开放权重。OpenRouter 目录：输入 $1.32/百万 token，输出 $3.96/百万 token，上下文 1048576 tokens。DeepSeek V4 Pro 0813 is a large-scale mixture-of-experts model from DeepSeek. This is the GA release of DeepSeek V4 Pro.",
+      "logo_text": "DV",
+      "accent": "#4d6bfe",
+      "tags": [
+        "DeepSeek",
+        "开源权重",
+        "OpenRouter 目录"
+      ],
+      "website": "https://openrouter.ai/deepseek/deepseek-v4-pro-0813"
+    },
+    {
+      "id": "llm-deepseek-v4-1-flash",
+      "type": "llm",
+      "name": "DeepSeek V4.1 Flash",
+      "vendor": "DeepSeek",
+      "version": "2026-09",
+      "tagline": "上下文 1024k · 输出 $0.24/百万 token",
+      "description": "DeepSeek V4.1 Flash 由 DeepSeek 发布（2026-09），开放权重。OpenRouter 目录：输入 $0.05/百万 token，输出 $0.24/百万 token，上下文 1048576 tokens。DeepSeek V4.1 Flash is a sparse mixture-of-experts model from DeepSeek, and the first built on the company's Causal Encoder-Decoder (CED) architecture. It activates 8B parameters on input and 16B on...",
+      "logo_text": "DV",
+      "accent": "#4d6bfe",
+      "tags": [
+        "DeepSeek",
+        "开源权重",
+        "OpenRouter 目录"
+      ],
+      "website": "https://openrouter.ai/deepseek/deepseek-v4.1-flash"
+    },
+    {
+      "id": "llm-muse-spark-open",
+      "type": "llm",
+      "name": "Muse Spark Open",
+      "vendor": "Meta",
+      "version": "2026-10",
+      "tagline": "上下文 1024k · 输出 $4.25/百万 token",
+      "description": "Muse Spark Open 由 Meta 发布（2026-10），开放权重。OpenRouter 目录：输入 $1.25/百万 token，输出 $4.25/百万 token，上下文 1048576 tokens。Muse Spark Open is a coding-optimized open-weight model. Trained specifically for agentic coding workflows, it delivers higher first-attempt accuracy, reliable tool calling, and deep codebase understanding across the repos developers...",
+      "logo_text": "MS",
+      "accent": "#0668e1",
+      "tags": [
+        "Meta",
+        "开源权重",
+        "OpenRouter 目录"
+      ],
+      "website": "https://openrouter.ai/meta/muse-spark-open"
+    },
+    {
+      "id": "llm-muse-spark-1-3",
+      "type": "llm",
+      "name": "Muse Spark 1.3",
+      "vendor": "Meta",
+      "version": "2026-09",
+      "tagline": "上下文 1024k · 输出 $4.25/百万 token",
+      "description": "Muse Spark 1.3 由 Meta 发布（2026-09）。OpenRouter 目录：输入 $1.25/百万 token，输出 $4.25/百万 token，上下文 1048576 tokens。Muse Spark 1.3 is a multimodal reasoning model from Meta for long-running agentic, multi-agent, and coding workflows. It is designed to keep track of information across extended tasks, work through...",
+      "logo_text": "MS",
+      "accent": "#0668e1",
+      "tags": [
+        "Meta",
+        "OpenRouter 目录"
+      ],
+      "website": "https://openrouter.ai/meta/muse-spark-1.3"
+    },
+    {
+      "id": "llm-muse-ember",
+      "type": "llm",
+      "name": "Muse Ember",
+      "vendor": "Meta",
+      "version": "2026-11",
+      "tagline": "上下文 1024k · 输出 $0.5/百万 token",
+      "description": "Muse Ember 由 Meta 发布（2026-11）。OpenRouter 目录：输入 $0.1/百万 token，输出 $0.5/百万 token，上下文 1048576 tokens。Muse Ember is the smallest and most efficient model from Meta that’s designed for complex reasoning execution and the work agents repeat all day: tool calls, coding agent subtasks, routing,...",
+      "logo_text": "ME",
+      "accent": "#0668e1",
+      "tags": [
+        "Meta",
+        "OpenRouter 目录"
+      ],
+      "website": "https://openrouter.ai/meta/muse-ember"
+    },
+    {
+      "id": "llm-hy4-1-flash",
+      "type": "llm",
+      "name": "Hy4.1 flash",
+      "vendor": "Tencent",
+      "version": "2026-12",
+      "tagline": "上下文 1024k · 输出 $0.1405/百万 token",
+      "description": "Hy4.1 flash 由 Tencent 发布（2026-12），开放权重。OpenRouter 目录：输入 $0.035/百万 token，输出 $0.1405/百万 token，上下文 1048576 tokens。Hy4.1 flash is an open-weight multimodal reasoning model from Tencent, with 12B active parameters, roughly a quarter of the flagship [Hy4](https://openrouter.ai/tencent/hy4). It accepts text and image input, has a 1M-token...",
+      "logo_text": "HF",
+      "accent": "#0052d9",
+      "tags": [
+        "Tencent",
+        "开源权重",
+        "OpenRouter 目录"
+      ],
+      "website": "https://openrouter.ai/tencent/hy4.1-flash"
+    },
+    {
+      "id": "llm-step-3-7-flash",
+      "type": "llm",
+      "name": "Step 3.7 Flash",
+      "vendor": "StepFun",
+      "version": "2026-05",
+      "tagline": "上下文 250k · 输出 $1.15/百万 token",
+      "description": "Step 3.7 Flash 由 StepFun 发布（2026-05），开放权重。OpenRouter 目录：输入 $0.2/百万 token，输出 $1.15/百万 token，上下文 256000 tokens。Step 3.7 Flash is StepFun's latest high-efficiency multimodal Mixture-of-Experts model. It pairs a 196B-parameter language backbone with a vision encoder for native image and video understanding, activating roughly 11B parameters...",
+      "logo_text": "S3",
+      "accent": "#2563eb",
+      "tags": [
+        "StepFun",
+        "开源权重",
+        "OpenRouter 目录"
+      ],
+      "website": "https://openrouter.ai/stepfun/step-3.7-flash"
+    },
+    {
+      "id": "llm-intellect-4",
+      "type": "llm",
+      "name": "INTELLECT-4",
+      "vendor": "Prime Intellect",
+      "version": "2026-12",
+      "tagline": "上下文 1024k · 输出 $0.4/百万 token",
+      "description": "INTELLECT-4 由 Prime Intellect 发布（2026-12），开放权重。OpenRouter 目录：输入 $0.1/百万 token，输出 $0.4/百万 token，上下文 1048576 tokens。INTELLECT-4 is a 284B-parameter Mixture-of-Experts model (13B active) from Prime Intellect, post-trained from DeepSeek-V4-Flash-Base for long-running agentic work. It is trained as a recursive language model: it acts by writing...",
+      "logo_text": "I4",
+      "accent": "#0f172a",
+      "tags": [
+        "Prime Intellect",
+        "开源权重",
+        "OpenRouter 目录"
+      ],
+      "website": "https://openrouter.ai/prime-intellect/intellect-4"
+    },
+    {
+      "id": "llm-nex-ic",
+      "type": "llm",
+      "name": "Nex-IC",
+      "vendor": "Nex AGI",
+      "version": "2026-12",
+      "tagline": "上下文 256k · 输出 $2.4/百万 token",
+      "description": "Nex-IC 由 Nex AGI 发布（2026-12），开放权重。OpenRouter 目录：输入 $0.6/百万 token，输出 $2.4/百万 token，上下文 262144 tokens。Nex-IC is a multimodal agentic model from Nex-AGI, built on [DeepSeek-V4.1-Flash-1017](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017) for the semiconductor industry. Engineered to drive circuit simulators and EDA tools in long-horizon workflows, it supports analog circuit...",
+      "logo_text": "NI",
+      "accent": "#0d9488",
+      "tags": [
+        "Nex AGI",
+        "开源权重",
+        "OpenRouter 目录"
+      ],
+      "website": "https://openrouter.ai/nex-agi/nex-ic"
+    },
+    {
+      "id": "llm-solar-pro-4",
+      "type": "llm",
+      "name": "Solar Pro 4",
+      "vendor": "Upstage",
+      "version": "2026-08",
+      "tagline": "上下文 512k · 输出 $0.6/百万 token",
+      "description": "Solar Pro 4 由 Upstage 发布（2026-08）。OpenRouter 目录：输入 $0.15/百万 token，输出 $0.6/百万 token，上下文 524288 tokens。Solar Pro 4 is Upstage's cost-efficient large language model, featuring a 524K context window. It is built for long-horizon tasks and agentic workflows, with strong capabilities in office productivity, document-intensive...",
+      "logo_text": "SP",
+      "accent": "#6366f1",
+      "tags": [
+        "Upstage",
+        "OpenRouter 目录"
+      ],
+      "website": "https://openrouter.ai/upstage/solar-pro4"
+    },
+    {
+      "id": "llm-motif-3",
+      "type": "llm",
+      "name": "Motif 3",
+      "vendor": "Motif Technologies",
+      "version": "2026-11",
+      "tagline": "上下文 256k · 输出 $1.2/百万 token",
+      "description": "Motif 3 由 Motif Technologies 发布（2026-11），开放权重。OpenRouter 目录：输入 $0.3/百万 token，输出 $1.2/百万 token，上下文 262144 tokens。Motif 3 is a Mixture-of-Experts language model from Motif Technologies, with 314B total and 13.2B active parameters. It is a general-purpose multilingual model for English and Korean, particularly strong at...",
+      "logo_text": "M3",
+      "accent": "#7c2d12",
+      "tags": [
+        "Motif Technologies",
+        "开源权重",
+        "OpenRouter 目录"
+      ],
+      "website": "https://openrouter.ai/motif-technologies/motif-3"
+    },
+    {
+      "id": "llm-mimo-v2-6-flash",
+      "type": "llm",
+      "name": "MiMo-V2.6-Flash",
+      "vendor": "Xiaomi",
+      "version": "2026-09",
+      "tagline": "上下文 1024k · 输出 $0.28/百万 token",
+      "description": "MiMo-V2.6-Flash 由 Xiaomi 发布（2026-09），开放权重。OpenRouter 目录：输入 $0.14/百万 token，输出 $0.28/百万 token，上下文 1048576 tokens。MiMo-V2.6-Flash is an open-source foundation model developed by Xiaomi. Built on a Mixture-of-Experts architecture with 309B total parameters and 15B activated per token, it employs a hybrid attention mechanism for...",
+      "logo_text": "MV",
+      "accent": "#ff6900",
+      "tags": [
+        "Xiaomi",
+        "开源权重",
+        "OpenRouter 目录"
+      ],
+      "website": "https://openrouter.ai/xiaomi/mimo-v2.6-flash"
+    },
+    {
+      "id": "llm-ling-3-2-air",
+      "type": "llm",
+      "name": "Ling 3.2 Air",
+      "vendor": "inclusionAI",
+      "version": "2026-11",
+      "tagline": "上下文 256k · 输出 $1/百万 token",
+      "description": "Ling 3.2 Air 由 inclusionAI 发布（2026-11），开放权重。OpenRouter 目录：输入 $0.5/百万 token，输出 $1/百万 token，上下文 262144 tokens。Ling-3.2-air is an open-weight, native multimodal model from inclusionAI designed to combine computational efficiency with strong reasoning, workflow automation, and professional document understanding. It employs a hybrid-linear Mixture-of-Experts (MoE) architecture...",
+      "logo_text": "L3",
+      "accent": "#0891b2",
+      "tags": [
+        "inclusionAI",
+        "开源权重",
+        "OpenRouter 目录"
+      ],
+      "website": "https://openrouter.ai/inclusionai/ling-3.2-air"
+    },
+    {
+      "id": "llm-particle-1",
+      "type": "llm",
+      "name": "Particle-1",
+      "vendor": "Particle AI",
+      "version": "2026-10",
+      "tagline": "上下文 1024k · 输出 $0.5/百万 token",
+      "description": "Particle-1 由 Particle AI 发布（2026-10）。OpenRouter 目录：输入 $0.07/百万 token，输出 $0.5/百万 token，上下文 1048576 tokens。Particle-1 is a token-efficient agentic coding model from Particle AI, post-trained on DeepSeek V4.1 Flash. It is suited for software engineering work such as terminal workflows, codebase changes, and data...",
+      "logo_text": "P1",
+      "accent": "#be123c",
+      "tags": [
+        "Particle AI",
+        "OpenRouter 目录"
+      ],
+      "website": "https://openrouter.ai/particle-ai/particle-1"
+    }
+  ],
+  "agents": [
+    {
+      "subject": {
+        "id": "agent-muse-code",
+        "type": "agent",
+        "name": "Muse Code",
+        "vendor": "Meta",
+        "version": "2026-12-07",
+        "tagline": "终端编码 Agent",
+        "description": "Muse Code 是 Meta 推出的终端编码 Agent；Terminal-Bench 4.1 最高任务解决率 47.27%（Muse Ember 1.1）。",
+        "logo_text": "MC",
+        "accent": "#0668e1",
+        "tags": [
+          "Meta",
+          "终端",
+          "代码工程"
+        ],
+        "website": "https://dev.meta.ai/docs/muse-code"
+      },
+      "public": {
+        "judge_id": "terminal-bench-4.1",
+        "judge_name": "Terminal-Bench 4.1 官方验证榜",
+        "total_score": 66.4,
+        "rationale": "Terminal-Bench 4.1 官方验证榜（2026-12-29 读取 tbench.ai）：Muse Code + Muse Ember 1.1，任务解决率 47.3%，Tokens 4.9B，评测成本 $33.55，结果发布日期 Dec 7, 2026。",
+        "evidence_url": "https://www.tbench.ai/",
+        "scores": [
+          {
+            "dimension": "tbench_cost_usd",
+            "score": 0.03,
+            "weight": 0
+          },
+          {
+            "dimension": "tbench_tokens_b",
+            "score": 4.91,
+            "weight": 0
+          }
+        ]
+      }
+    },
+    {
+      "subject": {
+        "id": "agent-grok-build",
+        "type": "agent",
+        "name": "Grok Build",
+        "vendor": "xAI",
+        "version": "2026-09-21",
+        "tagline": "命令行构建 Agent",
+        "description": "Grok Build 是 xAI 推出的命令行构建 Agent；Terminal-Bench 4.1 最高任务解决率 38.79%（Grok 4.7）。",
+        "logo_text": "GB",
+        "accent": "#18181b",
+        "tags": [
+          "xAI",
+          "终端",
+          "自主编码"
+        ],
+        "website": "https://x.ai/build"
+      },
+      "public": {
+        "judge_id": "terminal-bench-4.1",
+        "judge_name": "Terminal-Bench 4.1 官方验证榜",
+        "total_score": 54.5,
+        "rationale": "Terminal-Bench 4.1 官方验证榜（2026-12-29 读取 tbench.ai）：Grok Build + Grok 4.7，任务解决率 38.8%，Tokens 5.5B，评测成本 $3.7k，结果发布日期 Sep 21, 2026。",
+        "evidence_url": "https://www.tbench.ai/",
+        "scores": [
+          {
+            "dimension": "tbench_cost_usd",
+            "score": 3.68,
+            "weight": 0
+          },
+          {
+            "dimension": "tbench_tokens_b",
+            "score": 5.49,
+            "weight": 0
+          }
+        ]
+      }
+    },
+    {
+      "subject": {
+        "id": "agent-mini-swe-agent",
+        "type": "agent",
+        "name": "mini-swe-agent",
+        "vendor": "SWE-agent",
+        "version": "2026-11-16",
+        "tagline": "轻量级开源终端 Agent",
+        "description": "mini-swe-agent 是 SWE-agent 推出的轻量级开源终端 Agent；Terminal-Bench 4.1 最高任务解决率 45.15%（Qwen4 Max）。",
+        "logo_text": "MS",
+        "accent": "#16a34a",
+        "tags": [
+          "开源",
+          "终端",
+          "SWE-bench"
+        ],
+        "website": "https://mini-swe-agent.com/"
+      },
+      "public": {
+        "judge_id": "terminal-bench-4.1",
+        "judge_name": "Terminal-Bench 4.1 官方验证榜",
+        "total_score": 63.4,
+        "rationale": "Terminal-Bench 4.1 官方验证榜（2026-12-29 读取 tbench.ai）：mini-swe-agent + Qwen4 Max，任务解决率 45.1%，Tokens 11.6B，评测成本 $1.3k，结果发布日期 Nov 16, 2026。",
+        "evidence_url": "https://www.tbench.ai/",
+        "scores": [
+          {
+            "dimension": "tbench_cost_usd",
+            "score": 1.29,
+            "weight": 0
+          },
+          {
+            "dimension": "tbench_tokens_b",
+            "score": 11.62,
+            "weight": 0
+          }
+        ]
+      }
+    },
+    {
+      "subject": {
+        "id": "agent-browser-use",
+        "type": "agent",
+        "name": "Browser Use",
+        "vendor": "Browser Use",
+        "version": "开源",
+        "tagline": "让 AI Agent 操作浏览器的开源框架",
+        "description": "Browser Use 是 Browser Use 的开源 Agent（GitHub 124600 Stars，Python，MIT，最近更新 2026-12-28）。Stealth browser infrastructure for AI agents.",
+        "logo_text": "BU",
+        "accent": "#f59e0b",
+        "tags": [
+          "ai-agents",
+          "ai-tools",
+          "browser-agent"
+        ],
+        "website": "https://github.com/browser-use/browser-use"
+      },
+      "github": {
+        "full_name": "browser-use/browser-use",
+        "url": "https://github.com/browser-use/browser-use",
+        "stars": 124600,
+        "forks": 14011,
+        "issues": 537,
+        "pushed_at": "2026-12-28",
+        "language": "Python",
+        "license": "MIT",
+        "description": "Stealth browser infrastructure for AI agents.",
+        "topics": [
+          "ai-agents",
+          "ai-tools",
+          "browser-agent",
+          "browser-automation",
+          "browser-infrastructure",
+          "browser-use",
+          "cdp",
+          "cloud-browser",
+          "computer-use",
+          "headless-browser",
+          "llm",
+          "mcp",
+          "playwright",
+          "python",
+          "remote-browser",
+          "stealth-browser",
+          "web-automation",
+          "web-scraping"
+        ]
+      }
+    },
+    {
+      "subject": {
+        "id": "agent-metagpt",
+        "type": "agent",
+        "name": "MetaGPT",
+        "vendor": "FoundationAgents",
+        "version": "开源",
+        "tagline": "多 Agent 软件公司框架",
+        "description": "MetaGPT 是 FoundationAgents 的开源 Agent（GitHub 71885 Stars，Python，MIT，最近更新 2026-01-21）。🌟 The Multi-Agent Framework: First AI Software Company, Towards Natural Language Programming",
+        "logo_text": "M",
+        "accent": "#7c3aed",
+        "tags": [
+          "agent",
+          "gpt",
+          "llm"
+        ],
+        "website": "https://github.com/FoundationAgents/MetaGPT"
+      },
+      "github": {
+        "full_name": "FoundationAgents/MetaGPT",
+        "url": "https://github.com/FoundationAgents/MetaGPT",
+        "stars": 71885,
+        "forks": 9179,
+        "issues": 185,
+        "pushed_at": "2026-01-21",
+        "language": "Python",
+        "license": "MIT",
+        "description": "🌟 The Multi-Agent Framework: First AI Software Company, Towards Natural Language Programming",
+        "topics": [
+          "agent",
+          "gpt",
+          "llm",
+          "metagpt",
+          "multi-agent"
+        ]
+      }
+    },
+    {
+      "subject": {
+        "id": "agent-deerflow",
+        "type": "agent",
+        "name": "DeerFlow",
+        "vendor": "ByteDance",
+        "version": "开源",
+        "tagline": "长任务研究与编码 SuperAgent",
+        "description": "DeerFlow 是 ByteDance 的开源 Agent（GitHub 87131 Stars，Python，MIT，最近更新 2026-12-29）。An open-source long-horizon SuperAgent harness that researches, codes, and creates. With the help of sandboxes, memories, tools, skill, subagents and message gateway, it handles different levels of tasks that could take minutes to hours.",
+        "logo_text": "D",
+        "accent": "#2563eb",
+        "tags": [
+          "agent",
+          "agentic",
+          "agentic-framework"
+        ],
+        "website": "https://github.com/bytedance/deer-flow"
+      },
+      "github": {
+        "full_name": "bytedance/deer-flow",
+        "url": "https://github.com/bytedance/deer-flow",
+        "stars": 87131,
+        "forks": 12470,
+        "issues": 1229,
+        "pushed_at": "2026-12-29",
+        "language": "Python",
+        "license": "MIT",
+        "description": "An open-source long-horizon SuperAgent harness that researches, codes, and creates. With the help of sandboxes, memories, tools, skill, subagents and message gateway, it handles different levels of tasks that could take minutes to hours.",
+        "topics": [
+          "agent",
+          "agentic",
+          "agentic-framework",
+          "agentic-workflow",
+          "ai",
+          "ai-agents",
+          "deep-research",
+          "harness",
+          "langchain",
+          "langgraph",
+          "langmanus",
+          "llm",
+          "multi-agent",
+          "nodejs",
+          "podcast",
+          "python",
+          "superagent",
+          "typescript"
+        ]
+      }
+    },
+    {
+      "subject": {
+        "id": "agent-hermes-agent",
+        "type": "agent",
+        "name": "Hermes Agent",
+        "vendor": "Nous Research",
+        "version": "开源",
+        "tagline": "可持续成长的通用 Agent",
+        "description": "Hermes Agent 是 Nous Research 的开源 Agent（GitHub 276988 Stars，Python，NOASSERTION，最近更新 2026-12-29）。The agent that grows with you",
+        "logo_text": "HA",
+        "accent": "#0f172a",
+        "tags": [
+          "ai",
+          "ai-agent",
+          "ai-agents"
+        ],
+        "website": "https://github.com/NousResearch/hermes-agent"
+      },
+      "github": {
+        "full_name": "NousResearch/hermes-agent",
+        "url": "https://github.com/NousResearch/hermes-agent",
+        "stars": 276988,
+        "forks": 63716,
+        "issues": 58539,
+        "pushed_at": "2026-12-29",
+        "language": "Python",
+        "license": "NOASSERTION",
+        "description": "The agent that grows with you",
+        "topics": [
+          "ai",
+          "ai-agent",
+          "ai-agents",
+          "anthropic",
+          "chatgpt",
+          "claude",
+          "claude-code",
+          "codex",
+          "hermes",
+          "hermes-agent",
+          "llm",
+          "nous-research",
+          "openai"
+        ]
+      }
+    },
+    {
+      "subject": {
+        "id": "agent-paperclip",
+        "type": "agent",
+        "name": "Paperclip",
+        "vendor": "Paperclip AI",
+        "version": "开源",
+        "tagline": "企业内 Agent 编排与管理应用",
+        "description": "Paperclip 是 Paperclip AI 的开源 Agent（GitHub 125034 Stars，TypeScript，MIT，最近更新 2026-12-29）。The open-source app everyone uses to manage agents at work",
+        "logo_text": "P",
+        "accent": "#db2777",
+        "tags": [
+          "acpx",
+          "agent-orchestration",
+          "agent-skills"
+        ],
+        "website": "https://github.com/paperclipai/paperclip"
+      },
+      "github": {
+        "full_name": "paperclipai/paperclip",
+        "url": "https://github.com/paperclipai/paperclip",
+        "stars": 125034,
+        "forks": 20853,
+        "issues": 7011,
+        "pushed_at": "2026-12-29",
+        "language": "TypeScript",
+        "license": "MIT",
+        "description": "The open-source app everyone uses to manage agents at work",
+        "topics": [
+          "acpx",
+          "agent-orchestration",
+          "agent-skills",
+          "agentic-ai",
+          "ai-agents",
+          "ai-engineering",
+          "ai-governance",
+          "ai-tools",
+          "autonomous-agents",
+          "claude",
+          "claude-code",
+          "claude-skills",
+          "codex",
+          "hermes",
+          "llm",
+          "mcp",
+          "multi-agent",
+          "openclaw",
+          "project-management",
+          "workflow-automation"
+        ]
+      }
+    },
+    {
+      "subject": {
+        "id": "agent-astrbot",
+        "type": "agent",
+        "name": "AstrBot",
+        "vendor": "AstrBot",
+        "version": "开源",
+        "tagline": "聊天平台内的 AI Agent 框架",
+        "description": "AstrBot 是 AstrBot 的开源 Agent（GitHub 48950 Stars，Python，AGPL-3.0，最近更新 2026-12-29）。在聊天工具中打造你想要的 AI Agent。/ The building blocks for your AI agent in every chat. / AstrBot is an AI Agent Assistant & development framework that integrates lots of IM platforms, LLMs, plugins and AI feature. ✨",
+        "logo_text": "A",
+        "accent": "#7c3aed",
+        "tags": [
+          "agent",
+          "ai",
+          "astrbot"
+        ],
+        "website": "https://github.com/AstrBotDevs/AstrBot"
+      },
+      "github": {
+        "full_name": "AstrBotDevs/AstrBot",
+        "url": "https://github.com/AstrBotDevs/AstrBot",
+        "stars": 48950,
+        "forks": 3910,
+        "issues": 1397,
+        "pushed_at": "2026-12-29",
+        "language": "Python",
+        "license": "AGPL-3.0",
+        "description": "在聊天工具中打造你想要的 AI Agent。/ The building blocks for your AI agent in every chat. / AstrBot is an AI Agent Assistant & development framework that integrates lots of IM platforms, LLMs, plugins and AI feature. ✨",
+        "topics": [
+          "agent",
+          "ai",
+          "astrbot",
+          "chatbot",
+          "chatgpt",
+          "discord",
+          "docker",
+          "gemini",
+          "gpt",
+          "llama",
+          "llm",
+          "mcp",
+          "openai",
+          "python",
+          "qq",
+          "qqbot",
+          "telegram"
+        ]
+      }
+    },
+    {
+      "subject": {
+        "id": "agent-cowagent",
+        "type": "agent",
+        "name": "CowAgent",
+        "vendor": "Zhayujie",
+        "version": "开源",
+        "tagline": "个人 AI 助理与 Agent 框架",
+        "description": "CowAgent 是 Zhayujie 的开源 Agent（GitHub 48565 Stars，Python，MIT，最近更新 2026-12-28）。Open-source personal AI assistant & Agent Harness. Plans tasks, runs tools and skills, self-evolves with memory and knowledge. Multi-agent, multi-model, multi-channel. Lightweight, extensible, one-line install.",
+        "logo_text": "C",
+        "accent": "#16a34a",
+        "tags": [
+          "ai",
+          "ai-agent",
+          "ai-agents"
+        ],
+        "website": "https://github.com/zhayujie/CowAgent"
+      },
+      "github": {
+        "full_name": "zhayujie/CowAgent",
+        "url": "https://github.com/zhayujie/CowAgent",
+        "stars": 48565,
+        "forks": 10517,
+        "issues": 84,
+        "pushed_at": "2026-12-28",
+        "language": "Python",
+        "license": "MIT",
+        "description": "Open-source personal AI assistant & Agent Harness. Plans tasks, runs tools and skills, self-evolves with memory and knowledge. Multi-agent, multi-model, multi-channel. Lightweight, extensible, one-line install.",
+        "topics": [
+          "ai",
+          "ai-agent",
+          "ai-agents",
+          "chatgpt-on-wechat",
+          "claude",
+          "claude-code",
+          "codex",
+          "cowagent",
+          "deepseek",
+          "harness",
+          "llm",
+          "mcp",
+          "multi-agent",
+          "openai",
+          "openclaw",
+          "personal-agent",
+          "skills"
+        ]
+      }
+    },
+    {
+      "subject": {
+        "id": "agent-agentscope",
+        "type": "agent",
+        "name": "AgentScope",
+        "vendor": "AgentScope",
+        "version": "开源",
+        "tagline": "可观测的 Agent 构建与运行框架",
+        "description": "AgentScope 是 AgentScope 的开源 Agent（GitHub 38122 Stars，Python，Apache-2.0，最近更新 2026-12-28）。Build and run agents you can see, understand and trust.",
+        "logo_text": "A",
+        "accent": "#0ea5e9",
+        "tags": [
+          "agent",
+          "chatbot",
+          "large-language-models"
+        ],
+        "website": "https://github.com/agentscope-ai/agentscope"
+      },
+      "github": {
+        "full_name": "agentscope-ai/agentscope",
+        "url": "https://github.com/agentscope-ai/agentscope",
+        "stars": 38122,
+        "forks": 4152,
+        "issues": 988,
+        "pushed_at": "2026-12-28",
+        "language": "Python",
+        "license": "Apache-2.0",
+        "description": "Build and run agents you can see, understand and trust.",
+        "topics": [
+          "agent",
+          "chatbot",
+          "large-language-models",
+          "llm",
+          "llm-agent",
+          "mcp",
+          "multi-agent",
+          "multi-modal",
+          "react-agent",
+          "realtime-agent",
+          "voice-agent",
+          "voice-assistant"
+        ]
+      }
+    },
+    {
+      "subject": {
+        "id": "agent-zeroclaw",
+        "type": "agent",
+        "name": "ZeroClaw",
+        "vendor": "ZeroClaw Labs",
+        "version": "开源",
+        "tagline": "轻量自主个人助理基础设施",
+        "description": "ZeroClaw 是 ZeroClaw Labs 的开源 Agent（GitHub 33934 Stars，Rust，Apache-2.0，最近更新 2026-12-29）。Fast, small, and fully autonomous AI personal assistant infrastructure, any OS, any platform — deploy anywhere, swap anything 🦀",
+        "logo_text": "Z",
+        "accent": "#334155",
+        "tags": [
+          "agent",
+          "agentic",
+          "ai"
+        ],
+        "website": "https://github.com/zeroclaw-labs/zeroclaw"
+      },
+      "github": {
+        "full_name": "zeroclaw-labs/zeroclaw",
+        "url": "https://github.com/zeroclaw-labs/zeroclaw",
+        "stars": 33934,
+        "forks": 5135,
+        "issues": 1095,
+        "pushed_at": "2026-12-29",
+        "language": "Rust",
+        "license": "Apache-2.0",
+        "description": "Fast, small, and fully autonomous AI personal assistant infrastructure, any OS, any platform — deploy anywhere, swap anything 🦀",
+        "topics": [
+          "agent",
+          "agentic",
+          "ai",
+          "ai-assistant",
+          "hermes-agent",
+          "infra",
+          "llm",
+          "ml",
+          "openclaw",
+          "os",
+          "rust",
+          "self-hosted",
+          "zeroclaw"
+        ]
+      }
+    },
+    {
+      "subject": {
+        "id": "agent-openhuman",
+        "type": "agent",
+        "name": "OpenHuman",
+        "vendor": "TinyHumans AI",
+        "version": "开源",
+        "tagline": "高性价比开源 Agent 运行框架",
+        "description": "OpenHuman 是 TinyHumans AI 的开源 Agent（GitHub 43363 Stars，Rust，GPL-3.0，最近更新 2026-12-15）。The fastest, cheapest, most efficient open-source agent harness. Run more than 500 agents on a $10 VPS.",
+        "logo_text": "O",
+        "accent": "#f97316",
+        "tags": [
+          "agent-orchestration",
+          "ai-agents",
+          "ai-assistant"
+        ],
+        "website": "https://github.com/tinyhumansai/openhuman"
+      },
+      "github": {
+        "full_name": "tinyhumansai/openhuman",
+        "url": "https://github.com/tinyhumansai/openhuman",
+        "stars": 43363,
+        "forks": 4249,
+        "issues": 329,
+        "pushed_at": "2026-12-15",
+        "language": "Rust",
+        "license": "GPL-3.0",
+        "description": "The fastest, cheapest, most efficient open-source agent harness. Run more than 500 agents on a $10 VPS.",
+        "topics": [
+          "agent-orchestration",
+          "ai-agents",
+          "ai-assistant",
+          "desktop",
+          "llm",
+          "local-first",
+          "mcp",
+          "personal-ai",
+          "privacy",
+          "rust",
+          "second-brain",
+          "tauri"
+        ]
+      }
+    }
+  ],
+  "tools": [
+    {
+      "subject": {
+        "id": "tool-firecrawl",
+        "type": "tool",
+        "name": "Firecrawl",
+        "vendor": "Firecrawl",
+        "version": "开源",
+        "tagline": "网页抓取与检索基础设施",
+        "description": "Firecrawl 是 Firecrawl 的开源项目（GitHub 225047 Stars，TypeScript，AGPL-3.0，最近更新 2026-12-28）。Firecrawl is the knowledge infrastructure to make your agents smarter. It connects your agents to the web, and to Alexandria, our library of everything else.",
+        "logo_text": "F",
+        "accent": "#f97316",
+        "tags": [
+          "ai",
+          "ai-agents",
+          "ai-crawler"
+        ],
+        "website": "https://github.com/firecrawl/firecrawl"
+      },
+      "github": {
+        "full_name": "firecrawl/firecrawl",
+        "url": "https://github.com/firecrawl/firecrawl",
+        "stars": 225047,
+        "forks": 11742,
+        "issues": 1219,
+        "pushed_at": "2026-12-28",
+        "language": "TypeScript",
+        "license": "AGPL-3.0",
+        "description": "Firecrawl is the knowledge infrastructure to make your agents smarter. It connects your agents to the web, and to Alexandria, our library of everything else.",
+        "topics": [
+          "ai",
+          "ai-agents",
+          "ai-crawler",
+          "ai-scraping",
+          "ai-search",
+          "crawler",
+          "data-extraction",
+          "html-to-markdown",
+          "llm",
+          "markdown",
+          "scraper",
+          "scraping",
+          "web-crawler",
+          "web-data",
+          "web-data-extraction",
+          "web-scraper",
+          "web-scraping",
+          "web-search",
+          "webscraping"
+        ]
+      }
+    },
+    {
+      "subject": {
+        "id": "tool-llamafactory",
+        "type": "tool",
+        "name": "LlamaFactory",
+        "vendor": "LlamaFactory",
+        "version": "开源",
+        "tagline": "统一微调 100+ 开源大模型",
+        "description": "LlamaFactory 是 LlamaFactory 的开源项目（GitHub 76739 Stars，Python，Apache-2.0，最近更新 2026-12-28）。Unified Efficient Fine-Tuning of 100+ LLMs & VLMs (ACL 2024)",
+        "logo_text": "L",
+        "accent": "#0ea5e9",
+        "tags": [
+          "agent",
+          "ai",
+          "deepseek"
+        ],
+        "website": "https://github.com/hiyouga/LlamaFactory"
+      },
+      "github": {
+        "full_name": "hiyouga/LlamaFactory",
+        "url": "https://github.com/hiyouga/LlamaFactory",
+        "stars": 76739,
+        "forks": 9502,
+        "issues": 1397,
+        "pushed_at": "2026-12-28",
+        "language": "Python",
+        "license": "Apache-2.0",
+        "description": "Unified Efficient Fine-Tuning of 100+ LLMs & VLMs (ACL 2024)",
+        "topics": [
+          "agent",
+          "ai",
+          "deepseek",
+          "fine-tuning",
+          "gemma",
+          "gpt",
+          "instruction-tuning",
+          "large-language-models",
+          "llama",
+          "llama3",
+          "llm",
+          "lora",
+          "moe",
+          "nlp",
+          "peft",
+          "qlora",
+          "quantization",
+          "qwen",
+          "rlhf",
+          "transformers"
+        ]
+      }
+    },
+    {
+      "subject": {
+        "id": "tool-mem0",
+        "type": "tool",
+        "name": "Mem0",
+        "vendor": "Mem0",
+        "version": "开源",
+        "tagline": "AI Agent 持久记忆层",
+        "description": "Mem0 是 Mem0 的开源项目（GitHub 71105 Stars，Python，Apache-2.0，最近更新 2026-12-16）。The Memory Layer for AI Agents - Drop-in memory infrastructure for AI agents and apps. Context that persists. Built for production.",
+        "logo_text": "M",
+        "accent": "#7c3aed",
+        "tags": [
+          "agentic-memory",
+          "agentic-memory-system",
+          "agents"
+        ],
+        "website": "https://github.com/mem0ai/mem0"
+      },
+      "github": {
+        "full_name": "mem0ai/mem0",
+        "url": "https://github.com/mem0ai/mem0",
+        "stars": 71105,
+        "forks": 8525,
+        "issues": 1308,
+        "pushed_at": "2026-12-16",
+        "language": "Python",
+        "license": "Apache-2.0",
+        "description": "The Memory Layer for AI Agents - Drop-in memory infrastructure for AI agents and apps. Context that persists. Built for production.",
+        "topics": [
+          "agentic-memory",
+          "agentic-memory-system",
+          "agents",
+          "ai",
+          "ai-agents",
+          "chatgpt",
+          "genai",
+          "llm",
+          "long-term-memory",
+          "memory",
+          "memory-management",
+          "python",
+          "rag",
+          "state-management"
+        ]
+      }
+    },
+    {
+      "subject": {
+        "id": "tool-context7",
+        "type": "tool",
+        "name": "Context7",
+        "vendor": "Upstash",
+        "version": "开源",
+        "tagline": "为 Agent 提供实时文档的上下文服务",
+        "description": "Context7 是 Upstash 的开源项目（GitHub 67086 Stars，TypeScript，MIT，最近更新 2026-12-28）。Context7 Platform -- Up-to-date docs for AI agents",
+        "logo_text": "C",
+        "accent": "#10b981",
+        "tags": [
+          "llm",
+          "mcp",
+          "mcp-server"
+        ],
+        "website": "https://github.com/upstash/context7"
+      },
+      "github": {
+        "full_name": "upstash/context7",
+        "url": "https://github.com/upstash/context7",
+        "stars": 67086,
+        "forks": 3438,
+        "issues": 113,
+        "pushed_at": "2026-12-28",
+        "language": "TypeScript",
+        "license": "MIT",
+        "description": "Context7 Platform -- Up-to-date docs for AI agents",
+        "topics": [
+          "llm",
+          "mcp",
+          "mcp-server",
+          "vibe-coding"
+        ]
+      }
+    },
+    {
+      "subject": {
+        "id": "tool-localai",
+        "type": "tool",
+        "name": "LocalAI",
+        "vendor": "Mudler",
+        "version": "开源",
+        "tagline": "本地运行多模态模型的 OpenAI 兼容引擎",
+        "description": "LocalAI 是 Mudler 的开源项目（GitHub 51204 Stars，Go，MIT，最近更新 2026-12-29）。LocalAI is the open-source AI engine. Run any model - LLMs, vision, voice, image, video - on any hardware. No GPU required.",
+        "logo_text": "L",
+        "accent": "#334155",
+        "tags": [
+          "agents",
+          "ai",
+          "api"
+        ],
+        "website": "https://github.com/mudler/LocalAI"
+      },
+      "github": {
+        "full_name": "mudler/LocalAI",
+        "url": "https://github.com/mudler/LocalAI",
+        "stars": 51204,
+        "forks": 4757,
+        "issues": 344,
+        "pushed_at": "2026-12-29",
+        "language": "Go",
+        "license": "MIT",
+        "description": "LocalAI is the open-source AI engine. Run any model - LLMs, vision, voice, image, video - on any hardware. No GPU required.",
+        "topics": [
+          "agents",
+          "ai",
+          "api",
+          "audio-generation",
+          "decentralized",
+          "distributed",
+          "image-generation",
+          "libp2p",
+          "llama",
+          "llm",
+          "mcp",
+          "musicgen",
+          "object-detection",
+          "rerank",
+          "stable-diffusion",
+          "text-generation",
+          "tts"
+        ]
+      }
+    },
+    {
+      "subject": {
+        "id": "tool-librechat",
+        "type": "tool",
+        "name": "LibreChat",
+        "vendor": "LibreChat",
+        "version": "开源",
+        "tagline": "自托管多模型聚合聊天平台",
+        "description": "LibreChat 是 LibreChat 的开源项目（GitHub 48708 Stars，TypeScript，MIT，最近更新 2026-12-29）。The open-source, self-hosted AI platform. Unified access to OpenAI, Claude, Gemini, DeepSeek, local models & more. Features Agents, Subagents, MCP, Skills, Artifacts, Code Interpreter, Web Search, Memory, Projects, Scheduled Chats, Agent Channels, multimodal chat, Voice & Image Generation, and secure multi-user access. Every AI for Everyone.",
+        "logo_text": "L",
+        "accent": "#2563eb",
+        "tags": [
+          "agentic-ai",
+          "ai",
+          "ai-agents"
+        ],
+        "website": "https://github.com/LibreChat-AI/LibreChat"
+      },
+      "github": {
+        "full_name": "LibreChat-AI/LibreChat",
+        "url": "https://github.com/LibreChat-AI/LibreChat",
+        "stars": 48708,
+        "forks": 10039,
+        "issues": 830,
+        "pushed_at": "2026-12-29",
+        "language": "TypeScript",
+        "license": "MIT",
+        "description": "The open-source, self-hosted AI platform. Unified access to OpenAI, Claude, Gemini, DeepSeek, local models & more. Features Agents, Subagents, MCP, Skills, Artifacts, Code Interpreter, Web Search, Memory, Projects, Scheduled Chats, Agent Channels, multimodal chat, Voice & Image Generation, and secure multi-user access. Every AI for Everyone.",
+        "topics": [
+          "agentic-ai",
+          "ai",
+          "ai-agents",
+          "anthropic",
+          "artificial-intelligence",
+          "claude",
+          "deepseek",
+          "gemini",
+          "generative-ai",
+          "librechat",
+          "llm",
+          "llm-ui",
+          "mcp",
+          "mcp-client",
+          "multi-agent",
+          "ollama",
+          "openai",
+          "rag",
+          "self-hosted",
+          "skills"
+        ]
+      }
+    },
+    {
+      "subject": {
+        "id": "tool-jan",
+        "type": "tool",
+        "name": "Jan",
+        "vendor": "Jan",
+        "version": "开源",
+        "tagline": "离线运行的本地 ChatGPT 替代品",
+        "description": "Jan 是 Jan 的开源项目（GitHub 46941 Stars，Rust，NOASSERTION，最近更新 2026-12-28）。Jan is an open source alternative to ChatGPT that runs 100% offline on your computer.",
+        "logo_text": "J",
+        "accent": "#6366f1",
+        "tags": [
+          "chatgpt",
+          "gpt",
+          "llamacpp"
+        ],
+        "website": "https://github.com/janhq/jan"
+      },
+      "github": {
+        "full_name": "janhq/jan",
+        "url": "https://github.com/janhq/jan",
+        "stars": 46941,
+        "forks": 3389,
+        "issues": 663,
+        "pushed_at": "2026-12-28",
+        "language": "Rust",
+        "license": "NOASSERTION",
+        "description": "Jan is an open source alternative to ChatGPT that runs 100% offline on your computer.",
+        "topics": [
+          "chatgpt",
+          "gpt",
+          "llamacpp",
+          "llm",
+          "localai",
+          "open-source",
+          "self-hosted",
+          "tauri"
+        ]
+      }
+    },
+    {
+      "subject": {
+        "id": "tool-langgraph",
+        "type": "tool",
+        "name": "LangGraph",
+        "vendor": "LangChain",
+        "version": "开源",
+        "tagline": "有状态 Agent 编排框架",
+        "description": "LangGraph 是 LangChain 的开源项目（GitHub 46928 Stars，Python，MIT，最近更新 2026-12-28）。Build resilient agents.",
+        "logo_text": "L",
+        "accent": "#1e40af",
+        "tags": [
+          "agents",
+          "ai",
+          "ai-agents"
+        ],
+        "website": "https://github.com/langchain-ai/langgraph"
+      },
+      "github": {
+        "full_name": "langchain-ai/langgraph",
+        "url": "https://github.com/langchain-ai/langgraph",
+        "stars": 46928,
+        "forks": 8201,
+        "issues": 568,
+        "pushed_at": "2026-12-28",
+        "language": "Python",
+        "license": "MIT",
+        "description": "Build resilient agents.",
+        "topics": [
+          "agents",
+          "ai",
+          "ai-agents",
+          "chatgpt",
+          "deepagents",
+          "enterprise",
+          "framework",
+          "gemini",
+          "generative-ai",
+          "langchain",
+          "langgraph",
+          "llm",
+          "multiagent",
+          "open-source",
+          "openai",
+          "pydantic",
+          "python",
+          "rag"
+        ]
+      }
+    },
+    {
+      "subject": {
+        "id": "tool-lightrag",
+        "type": "tool",
+        "name": "LightRAG",
+        "vendor": "HKUDS",
+        "version": "开源",
+        "tagline": "轻量快速的图增强 RAG 框架",
+        "description": "LightRAG 是 HKUDS 的开源项目（GitHub 41353 Stars，Python，MIT，最近更新 2026-12-25）。[EMNLP2025] LightRAG: Simple and Fast Retrieval-Augmented Generation",
+        "logo_text": "L",
+        "accent": "#0891b2",
+        "tags": [
+          "docling",
+          "genai",
+          "gpt"
+        ],
+        "website": "https://github.com/HKUDS/LightRAG"
+      },
+      "github": {
+        "full_name": "HKUDS/LightRAG",
+        "url": "https://github.com/HKUDS/LightRAG",
+        "stars": 41353,
+        "forks": 6011,
+        "issues": 454,
+        "pushed_at": "2026-12-25",
+        "language": "Python",
+        "license": "MIT",
+        "description": "[EMNLP2025] LightRAG: Simple and Fast Retrieval-Augmented Generation",
+        "topics": [
+          "docling",
+          "genai",
+          "gpt",
+          "graphrag",
+          "knowledge-graph",
+          "large-language-models",
+          "llm",
+          "mineru",
+          "rag",
+          "ragas",
+          "retrieval-augmented-generation"
+        ]
+      }
+    },
+    {
+      "subject": {
+        "id": "tool-graphrag",
+        "type": "tool",
+        "name": "GraphRAG",
+        "vendor": "Microsoft",
+        "version": "开源",
+        "tagline": "基于知识图谱的模块化 RAG 系统",
+        "description": "GraphRAG 是 Microsoft 的开源项目（GitHub 37558 Stars，Python，MIT，最近更新 2026-12-28）。A modular graph-based Retrieval-Augmented Generation (RAG) system",
+        "logo_text": "G",
+        "accent": "#0078d4",
+        "tags": [
+          "gpt",
+          "gpt-4",
+          "gpt4"
+        ],
+        "website": "https://github.com/microsoft/graphrag"
+      },
+      "github": {
+        "full_name": "microsoft/graphrag",
+        "url": "https://github.com/microsoft/graphrag",
+        "stars": 37558,
+        "forks": 4000,
+        "issues": 84,
+        "pushed_at": "2026-12-28",
+        "language": "Python",
+        "license": "MIT",
+        "description": "A modular graph-based Retrieval-Augmented Generation (RAG) system",
+        "topics": [
+          "gpt",
+          "gpt-4",
+          "gpt4",
+          "graphrag",
+          "llm",
+          "llms",
+          "rag"
+        ]
+      }
+    },
+    {
+      "subject": {
+        "id": "tool-chattts",
+        "type": "tool",
+        "name": "ChatTTS",
+        "vendor": "2noise",
+        "version": "开源",
+        "tagline": "面向对话场景的生成式语音模型",
+        "description": "ChatTTS 是 2noise 的开源项目（GitHub 40229 Stars，Python，AGPL-3.0，最近更新 2026-04-10）。A generative speech model for daily dialogue.",
+        "logo_text": "C",
+        "accent": "#db2777",
+        "tags": [
+          "agent",
+          "chat",
+          "chatgpt"
+        ],
+        "website": "https://github.com/2noise/ChatTTS"
+      },
+      "github": {
+        "full_name": "2noise/ChatTTS",
+        "url": "https://github.com/2noise/ChatTTS",
+        "stars": 40229,
+        "forks": 4255,
+        "issues": 62,
+        "pushed_at": "2026-04-10",
+        "language": "Python",
+        "license": "AGPL-3.0",
+        "description": "A generative speech model for daily dialogue.",
+        "topics": [
+          "agent",
+          "chat",
+          "chatgpt",
+          "chattts",
+          "chinese",
+          "chinese-language",
+          "english",
+          "english-language",
+          "gpt",
+          "llm",
+          "llm-agent",
+          "natural-language-inference",
+          "python",
+          "text-to-speech",
+          "torch",
+          "torchaudio",
+          "tts"
+        ]
+      }
+    },
+    {
+      "subject": {
+        "id": "tool-graphiti",
+        "type": "tool",
+        "name": "Graphiti",
+        "vendor": "Zep",
+        "version": "开源",
+        "tagline": "面向 Agent 的实时知识图谱引擎",
+        "description": "Graphiti 是 Zep 的开源项目（GitHub 34006 Stars，Python，Apache-2.0，最近更新 2026-12-28）。Build Real-Time Knowledge Graphs for AI Agents",
+        "logo_text": "G",
+        "accent": "#14b8a6",
+        "tags": [
+          "agents",
+          "graph",
+          "llms"
+        ],
+        "website": "https://github.com/getzep/graphiti"
+      },
+      "github": {
+        "full_name": "getzep/graphiti",
+        "url": "https://github.com/getzep/graphiti",
+        "stars": 34006,
+        "forks": 3537,
+        "issues": 626,
+        "pushed_at": "2026-12-28",
+        "language": "Python",
+        "license": "Apache-2.0",
+        "description": "Build Real-Time Knowledge Graphs for AI Agents",
+        "topics": [
+          "agents",
+          "graph",
+          "llms",
+          "rag"
+        ]
+      }
+    },
+    {
+      "subject": {
+        "id": "tool-onyx",
+        "type": "tool",
+        "name": "Onyx",
+        "vendor": "Onyx",
+        "version": "开源",
+        "tagline": "开源企业 AI 搜索与对话平台",
+        "description": "Onyx 是 Onyx 的开源项目（GitHub 33962 Stars，Python，NOASSERTION，最近更新 2026-12-29）。Open Source AI Platform - AI Chat with advanced features that works with every LLM",
+        "logo_text": "O",
+        "accent": "#059669",
+        "tags": [
+          "ai",
+          "ai-chat",
+          "chatgpt"
+        ],
+        "website": "https://github.com/onyx-dot-app/onyx"
+      },
+      "github": {
+        "full_name": "onyx-dot-app/onyx",
+        "url": "https://github.com/onyx-dot-app/onyx",
+        "stars": 33962,
+        "forks": 4859,
+        "issues": 855,
+        "pushed_at": "2026-12-29",
+        "language": "Python",
+        "license": "NOASSERTION",
+        "description": "Open Source AI Platform - AI Chat with advanced features that works with every LLM",
+        "topics": [
+          "ai",
+          "ai-chat",
+          "chatgpt",
+          "chatui",
+          "enterprise-search",
+          "gen-ai",
+          "information-retrieval",
+          "llm",
+          "llm-ui",
+          "nextjs",
+          "python",
+          "rag",
+          "self-hosted",
+          "vector-search"
+        ]
+      }
+    },
+    {
+      "subject": {
+        "id": "tool-sillytavern",
+        "type": "tool",
+        "name": "SillyTavern",
+        "vendor": "SillyTavern",
+        "version": "开源",
+        "tagline": "面向高级用户的 LLM 前端",
+        "description": "SillyTavern 是 SillyTavern 的开源项目（GitHub 37216 Stars，JavaScript，AGPL-3.0，最近更新 2026-12-29）。LLM Frontend for Power Users.",
+        "logo_text": "S",
+        "accent": "#ec4899",
+        "tags": [
+          "ai",
+          "chat",
+          "llm"
+        ],
+        "website": "https://github.com/SillyTavern/SillyTavern"
+      },
+      "github": {
+        "full_name": "SillyTavern/SillyTavern",
+        "url": "https://github.com/SillyTavern/SillyTavern",
+        "stars": 37216,
+        "forks": 6939,
+        "issues": 608,
+        "pushed_at": "2026-12-29",
+        "language": "JavaScript",
+        "license": "AGPL-3.0",
+        "description": "LLM Frontend for Power Users.",
+        "topics": [
+          "ai",
+          "chat",
+          "llm"
+        ]
+      }
+    },
+    {
+      "subject": {
+        "id": "tool-pageindex",
+        "type": "tool",
+        "name": "PageIndex",
+        "vendor": "VectifyAI",
+        "version": "开源",
+        "tagline": "无向量的推理式长文档检索",
+        "description": "PageIndex 是 VectifyAI 的开源项目（GitHub 41441 Stars，Python，MIT，最近更新 2026-12-28）。📑 PageIndex: Document Index for Vectorless, Reasoning-based RAG",
+        "logo_text": "P",
+        "accent": "#4f46e5",
+        "tags": [
+          "agentic-ai",
+          "agents",
+          "ai"
+        ],
+        "website": "https://github.com/VectifyAI/PageIndex"
+      },
+      "github": {
+        "full_name": "VectifyAI/PageIndex",
+        "url": "https://github.com/VectifyAI/PageIndex",
+        "stars": 41441,
+        "forks": 3568,
+        "issues": 221,
+        "pushed_at": "2026-12-28",
+        "language": "Python",
+        "license": "MIT",
+        "description": "📑 PageIndex: Document Index for Vectorless, Reasoning-based RAG",
+        "topics": [
+          "agentic-ai",
+          "agents",
+          "ai",
+          "ai-agents",
+          "context-engineering",
+          "information-retrieval",
+          "llm",
+          "rag",
+          "reasoning",
+          "retrieval",
+          "retrieval-augmented-generation",
+          "vector-database"
+        ]
+      }
+    },
+    {
+      "subject": {
+        "id": "tool-marker",
+        "type": "tool",
+        "name": "Marker",
+        "vendor": "Datalab",
+        "version": "开源",
+        "tagline": "高精度 PDF 转 Markdown 与 JSON",
+        "description": "Marker 是 Datalab 的开源项目（GitHub 41368 Stars，Python，Apache-2.0，最近更新 2026-12-28）。Convert PDF to markdown + JSON quickly with high accuracy",
+        "logo_text": "M",
+        "accent": "#ef4444",
+        "tags": [
+          "deep-learning",
+          "document-conversion",
+          "document-parsing"
+        ],
+        "website": "https://github.com/datalab-to/marker"
+      },
+      "github": {
+        "full_name": "datalab-to/marker",
+        "url": "https://github.com/datalab-to/marker",
+        "stars": 41368,
+        "forks": 3012,
+        "issues": 118,
+        "pushed_at": "2026-12-28",
+        "language": "Python",
+        "license": "Apache-2.0",
+        "description": "Convert PDF to markdown + JSON quickly with high accuracy",
+        "topics": [
+          "deep-learning",
+          "document-conversion",
+          "document-parsing",
+          "docx",
+          "epub",
+          "llm",
+          "markdown",
+          "ocr",
+          "optical-character-recognition",
+          "pdf",
+          "pdf-converter",
+          "pdf-parser",
+          "pdf-to-markdown",
+          "pptx",
+          "python",
+          "table-extraction"
+        ]
+      }
+    },
+    {
+      "subject": {
+        "id": "tool-paddleocr",
+        "type": "tool",
+        "name": "PaddleOCR",
+        "vendor": "PaddlePaddle",
+        "version": "开源",
+        "tagline": "轻量 OCR 与文档结构化工具包",
+        "description": "PaddleOCR 是 PaddlePaddle 的开源项目（GitHub 95105 Stars，Python，Apache-2.0，最近更新 2026-12-03）。Turn any PDF or image document into structured data for your AI. A powerful, lightweight OCR toolkit that bridges the gap between images/PDFs and LLMs. Supports 100+ languages.",
+        "logo_text": "P",
+        "accent": "#2563eb",
+        "tags": [
+          "ai4science",
+          "chineseocr",
+          "document-parsing"
+        ],
+        "website": "https://github.com/PaddlePaddle/PaddleOCR"
+      },
+      "github": {
+        "full_name": "PaddlePaddle/PaddleOCR",
+        "url": "https://github.com/PaddlePaddle/PaddleOCR",
+        "stars": 95105,
+        "forks": 11858,
+        "issues": 358,
+        "pushed_at": "2026-12-03",
+        "language": "Python",
+        "license": "Apache-2.0",
+        "description": "Turn any PDF or image document into structured data for your AI. A powerful, lightweight OCR toolkit that bridges the gap between images/PDFs and LLMs. Supports 100+ languages.",
+        "topics": [
+          "ai4science",
+          "chineseocr",
+          "document-parsing",
+          "document-translation",
+          "kie",
+          "ocr",
+          "paddleocr-vl",
+          "pdf-extractor-rag",
+          "pdf-parser",
+          "pdf2markdown",
+          "pp-ocr",
+          "pp-structure",
+          "rag"
+        ]
+      }
+    },
+    {
+      "subject": {
+        "id": "tool-weknora",
+        "type": "tool",
+        "name": "WeKnora",
+        "vendor": "Tencent",
+        "version": "开源",
+        "tagline": "文档理解与自主推理的 RAG 知识平台",
+        "description": "WeKnora 是 Tencent 的开源项目（GitHub 40207 Stars，Go，NOASSERTION，最近更新 2026-12-28）。Open-source LLM knowledge platform: turn raw documents into a queryable RAG, an autonomous reasoning agent, and a self-maintaining Wiki.",
+        "logo_text": "W",
+        "accent": "#0052d9",
+        "tags": [
+          "agent",
+          "agentic",
+          "ai"
+        ],
+        "website": "https://github.com/Tencent/WeKnora"
+      },
+      "github": {
+        "full_name": "Tencent/WeKnora",
+        "url": "https://github.com/Tencent/WeKnora",
+        "stars": 40207,
+        "forks": 5801,
+        "issues": 1647,
+        "pushed_at": "2026-12-28",
+        "language": "Go",
+        "license": "NOASSERTION",
+        "description": "Open-source LLM knowledge platform: turn raw documents into a queryable RAG, an autonomous reasoning agent, and a self-maintaining Wiki.",
+        "topics": [
+          "agent",
+          "agentic",
+          "ai",
+          "chatbot",
+          "dsh-plugin",
+          "embeddings",
+          "evaluation",
+          "generative-ai",
+          "golang",
+          "knowledge-base",
+          "llm",
+          "multi-tenant",
+          "ollama",
+          "openai",
+          "question-answering",
+          "rag",
+          "reranking",
+          "semantic-search",
+          "vector-search",
+          "wiki"
+        ]
+      }
+    },
+    {
+      "subject": {
+        "id": "tool-serviette",
+        "type": "tool",
+        "name": "Serviette",
+        "vendor": "Pathway",
+        "version": "开源",
+        "tagline": "无需代码的实时 RAG 服务端",
+        "description": "Serviette 是 Pathway 的开源项目（GitHub 58531 Stars，Python，MIT，最近更新 2026-11-10）。A no-code RAG server that keeps answers in sync with your documents. Works with 8 vector databases. Built on Pathway.",
+        "logo_text": "S",
+        "accent": "#0f766e",
+        "tags": [
+          "chromadb",
+          "document-qa",
+          "document-search"
+        ],
+        "website": "https://github.com/pathwaycom/serviette"
+      },
+      "github": {
+        "full_name": "pathwaycom/serviette",
+        "url": "https://github.com/pathwaycom/serviette",
+        "stars": 58531,
+        "forks": 1531,
+        "issues": 9,
+        "pushed_at": "2026-11-10",
+        "language": "Python",
+        "license": "MIT",
+        "description": "A no-code RAG server that keeps answers in sync with your documents. Works with 8 vector databases. Built on Pathway.",
+        "topics": [
+          "chromadb",
+          "document-qa",
+          "document-search",
+          "duckdb",
+          "live-data",
+          "llm",
+          "milvus",
+          "mongodb",
+          "no-code",
+          "pathway",
+          "pgvector",
+          "pinecone",
+          "qdrant",
+          "rag",
+          "real-time",
+          "retrieval-augmented-generation",
+          "self-hosted",
+          "semantic-search",
+          "vector-database",
+          "weaviate"
+        ]
+      }
+    },
+    {
+      "subject": {
+        "id": "tool-langextract",
+        "type": "tool",
+        "name": "LangExtract",
+        "vendor": "Google",
+        "version": "开源",
+        "tagline": "基于 LLM 的结构化信息抽取库",
+        "description": "LangExtract 是 Google 的开源项目（GitHub 40050 Stars，Python，Apache-2.0，最近更新 2026-12-23）。A Python library for extracting structured information from unstructured text using LLMs with precise source grounding and interactive visualization.",
+        "logo_text": "L",
+        "accent": "#4285f4",
+        "tags": [
+          "gemini",
+          "gemini-ai",
+          "gemini-api"
+        ],
+        "website": "https://github.com/google/langextract"
+      },
+      "github": {
+        "full_name": "google/langextract",
+        "url": "https://github.com/google/langextract",
+        "stars": 40050,
+        "forks": 2839,
+        "issues": 205,
+        "pushed_at": "2026-12-23",
+        "language": "Python",
+        "license": "Apache-2.0",
+        "description": "A Python library for extracting structured information from unstructured text using LLMs with precise source grounding and interactive visualization.",
+        "topics": [
+          "gemini",
+          "gemini-ai",
+          "gemini-api",
+          "gemini-flash",
+          "gemini-pro",
+          "information-extration",
+          "large-language-models",
+          "llm",
+          "nlp",
+          "python",
+          "structured-data"
+        ]
+      }
+    }
+  ],
+  "github_refresh": [
+    {
+      "subject_id": "tool-anythingllm",
+      "existing": true,
+      "full_name": "Mintplex-Labs/anything-llm",
+      "url": "https://github.com/Mintplex-Labs/anything-llm",
+      "stars": 69737,
+      "forks": 7957,
+      "issues": 402,
+      "pushed_at": "2026-12-24",
+      "language": "JavaScript",
+      "license": "MIT",
+      "description": "Stop renting your intelligence. Own it with AnythingLLM. Everything you need for a powerful local-first agent experience",
+      "topics": [
+        "agent-computer",
+        "agent-harness",
+        "agent-orchestration",
+        "agentic-ai",
+        "agentic-workflow",
+        "ai-agents",
+        "computer-use",
+        "hermes-agent",
+        "llm",
+        "local-ai",
+        "localai",
+        "multimodal",
+        "rag",
+        "self-hosted-ai",
+        "vector-database"
+      ]
+    },
+    {
+      "subject_id": "tool-chroma",
+      "existing": true,
+      "full_name": "chroma-core/chroma",
+      "url": "https://github.com/chroma-core/chroma",
+      "stars": 29970,
+      "forks": 2705,
+      "issues": 1089,
+      "pushed_at": "2026-12-25",
+      "language": "Rust",
+      "license": "Apache-2.0",
+      "description": "Search infrastructure for AI",
+      "topics": [
+        "agents",
+        "ai",
+        "ai-agents",
+        "database",
+        "rust",
+        "rust-lang"
+      ]
+    },
+    {
+      "subject_id": "tool-comfyui",
+      "existing": true,
+      "full_name": "Comfy-Org/ComfyUI",
+      "url": "https://github.com/Comfy-Org/ComfyUI",
+      "stars": 153638,
+      "forks": 18565,
+      "issues": 5980,
+      "pushed_at": "2026-12-28",
+      "language": "Python",
+      "license": "GPL-3.0",
+      "description": "The most powerful and modular diffusion model GUI, api and backend with a graph/nodes interface. The fastest local inference engine in the world.",
+      "topics": [
+        "ai",
+        "comfy",
+        "comfyui",
+        "python",
+        "pytorch",
+        "stable-diffusion"
+      ]
+    },
+    {
+      "subject_id": "tool-faiss",
+      "existing": true,
+      "full_name": "facebookresearch/faiss",
+      "url": "https://github.com/facebookresearch/faiss",
+      "stars": 42186,
+      "forks": 4747,
+      "issues": 447,
+      "pushed_at": "2026-12-28",
+      "language": "C++",
+      "license": "MIT",
+      "description": "A library for efficient similarity search and clustering of dense vectors.",
+      "topics": []
+    },
+    {
+      "subject_id": "tool-gradio",
+      "existing": true,
+      "full_name": "gradio-app/gradio",
+      "url": "https://github.com/gradio-app/gradio",
+      "stars": 44443,
+      "forks": 3761,
+      "issues": 139,
+      "pushed_at": "2026-12-28",
+      "language": "Python",
+      "license": "Apache-2.0",
+      "description": "Build and share delightful machine learning apps, all in Python. 🌟 Star to support our work!",
+      "topics": [
+        "data-analysis",
+        "data-science",
+        "data-visualization",
+        "deep-learning",
+        "deploy",
+        "gradio",
+        "gradio-interface",
+        "interface",
+        "machine-learning",
+        "models",
+        "python",
+        "python-notebook",
+        "ui",
+        "ui-components"
+      ]
+    },
+    {
+      "subject_id": "tool-langchain",
+      "existing": true,
+      "full_name": "langchain-ai/langchain",
+      "url": "https://github.com/langchain-ai/langchain",
+      "stars": 151306,
+      "forks": 25408,
+      "issues": 888,
+      "pushed_at": "2026-12-29",
+      "language": "Python",
+      "license": "MIT",
+      "description": "The agent engineering platform.",
+      "topics": [
+        "agents",
+        "ai",
+        "ai-agents",
+        "anthropic",
+        "chatgpt",
+        "deepagents",
+        "enterprise",
+        "framework",
+        "gemini",
+        "generative-ai",
+        "langchain",
+        "langgraph",
+        "llm",
+        "multiagent",
+        "open-source",
+        "openai",
+        "pydantic",
+        "python",
+        "rag",
+        "typescript"
+      ]
+    },
+    {
+      "subject_id": "tool-langflow",
+      "existing": true,
+      "full_name": "langflow-ai/langflow",
+      "url": "https://github.com/langflow-ai/langflow",
+      "stars": 157572,
+      "forks": 10567,
+      "issues": 1554,
+      "pushed_at": "2026-12-29",
+      "language": "Python",
+      "license": "MIT",
+      "description": "Langflow is a powerful tool for building and deploying AI-powered agents and workflows.",
+      "topics": [
+        "agents",
+        "chatgpt",
+        "generative-ai",
+        "large-language-models",
+        "multiagent",
+        "react-flow"
+      ]
+    },
+    {
+      "subject_id": "tool-langfuse",
+      "existing": true,
+      "full_name": "langfuse/langfuse",
+      "url": "https://github.com/langfuse/langfuse",
+      "stars": 39158,
+      "forks": 4549,
+      "issues": 1488,
+      "pushed_at": "2026-12-28",
+      "language": "TypeScript",
+      "license": "NOASSERTION",
+      "description": "🪢 Open source AI engineering platform: AI Gateway, agent observability, evals, and prompt/skill management, built on OpenTelemetry. One open platform for every AI call and every agent. Self-host or use Langfuse Cloud.",
+      "topics": [
+        "ai-gateway",
+        "analytics",
+        "evaluation",
+        "gateway",
+        "langchain",
+        "large-language-models",
+        "llama-index",
+        "llm",
+        "llm-evaluation",
+        "llm-gateway",
+        "llm-observability",
+        "llmops",
+        "monitoring",
+        "observability",
+        "open-source",
+        "openai",
+        "playground",
+        "prompt-engineering",
+        "prompt-management",
+        "self-hosted"
+      ]
+    },
+    {
+      "subject_id": "tool-litellm",
+      "existing": true,
+      "full_name": "BerriAI/litellm",
+      "url": "https://github.com/BerriAI/litellm",
+      "stars": 66313,
+      "forks": 14501,
+      "issues": 6559,
+      "pushed_at": "2026-12-29",
+      "language": "Python",
+      "license": "NOASSERTION",
+      "description": "The fastest, litest AI Gateway. Rust core with Python SDK. Call 100+ LLM APIs in OpenAI (or native) format with cost tracking, guardrails, load balancing, and logging [Bedrock, Azure, OpenAI, Anthropic, OpenAI, VertexAI, vLLM, Nvidia NIM]",
+      "topics": [
+        "ai-gateway",
+        "anthropic",
+        "azure-openai",
+        "bedrock",
+        "gateway",
+        "langchain",
+        "litellm",
+        "llm",
+        "llm-gateway",
+        "llmops",
+        "mcp-gateway",
+        "openai",
+        "openai-proxy",
+        "rust",
+        "rust-ai",
+        "vertex-ai"
+      ]
+    },
+    {
+      "subject_id": "tool-llama-cpp",
+      "existing": true,
+      "full_name": "ggml-org/llama.cpp",
+      "url": "https://github.com/ggml-org/llama.cpp",
+      "stars": 141104,
+      "forks": 28045,
+      "issues": 3513,
+      "pushed_at": "2026-12-28",
+      "language": "C++",
+      "license": "MIT",
+      "description": "LLM inference in C/C++",
+      "topics": [
+        "ggml"
+      ]
+    },
+    {
+      "subject_id": "tool-llamaindex",
+      "existing": true,
+      "full_name": "run-llama/llama_index",
+      "url": "https://github.com/run-llama/llama_index",
+      "stars": 53422,
+      "forks": 8964,
+      "issues": 1948,
+      "pushed_at": "2026-12-22",
+      "language": "Python",
+      "license": "MIT",
+      "description": "LlamaIndex is the document processing platform for AI",
+      "topics": [
+        "agents",
+        "application",
+        "data",
+        "fine-tuning",
+        "framework",
+        "llamaindex",
+        "llm",
+        "multi-agents",
+        "rag",
+        "vector-database"
+      ]
+    },
+    {
+      "subject_id": "tool-lobechat",
+      "existing": true,
+      "full_name": "lobehub/lobehub",
+      "url": "https://github.com/lobehub/lobehub",
+      "stars": 86993,
+      "forks": 16522,
+      "issues": 1385,
+      "pushed_at": "2026-12-29",
+      "language": "TypeScript",
+      "license": "NOASSERTION",
+      "description": "🤯 LobeHub - Super-Agents on Your Team. Add super-agents to the chats your team already uses.They take on work by themselves and get better every week.",
+      "topics": [
+        "agent",
+        "agent-collaboration",
+        "agent-harness",
+        "loop-engineering",
+        "mcp",
+        "personal-assistant",
+        "proactive-agent",
+        "skills",
+        "super-agent",
+        "task-management"
+      ]
+    },
+    {
+      "subject_id": "tool-milvus",
+      "existing": true,
+      "full_name": "milvus-io/milvus",
+      "url": "https://github.com/milvus-io/milvus",
+      "stars": 46965,
+      "forks": 4385,
+      "issues": 1886,
+      "pushed_at": "2026-12-28",
+      "language": "Go",
+      "license": "Apache-2.0",
+      "description": "Milvus is a high-performance, cloud-native vector database built for scalable vector ANN search",
+      "topics": [
+        "anns",
+        "cloud-native",
+        "diskann",
+        "distributed",
+        "embedding-database",
+        "embedding-similarity",
+        "embedding-store",
+        "faiss",
+        "golang",
+        "hnsw",
+        "image-search",
+        "llm",
+        "nearest-neighbor-search",
+        "rag",
+        "vector-database",
+        "vector-search",
+        "vector-similarity",
+        "vector-store"
+      ]
+    },
+    {
+      "subject_id": "tool-n8n",
+      "existing": true,
+      "full_name": "n8n-io/n8n",
+      "url": "https://github.com/n8n-io/n8n",
+      "stars": 215867,
+      "forks": 62032,
+      "issues": 1239,
+      "pushed_at": "2026-12-29",
+      "language": "TypeScript",
+      "license": "NOASSERTION",
+      "description": "Fair-code workflow automation platform with native AI capabilities. Combine visual building with custom code, self-host or cloud, 400+ integrations.",
+      "topics": [
+        "ai",
+        "apis",
+        "automation",
+        "cli",
+        "data-flow",
+        "development",
+        "integration-framework",
+        "integrations",
+        "ipaas",
+        "low-code",
+        "low-code-platform",
+        "mcp",
+        "mcp-client",
+        "mcp-server",
+        "n8n",
+        "no-code",
+        "self-hosted",
+        "typescript",
+        "workflow",
+        "workflow-automation"
+      ]
+    },
+    {
+      "subject_id": "tool-ollama",
+      "existing": true,
+      "full_name": "ollama/ollama",
+      "url": "https://github.com/ollama/ollama",
+      "stars": 191755,
+      "forks": 19969,
+      "issues": 5428,
+      "pushed_at": "2026-12-29",
+      "language": "Go",
+      "license": "MIT",
+      "description": "Get up and running with Inkling, Kimi, GLM, MiniMax, DeepSeek, gpt-oss, Qwen, Gemma and other models.",
+      "topics": [
+        "deepseek",
+        "gemma",
+        "glm",
+        "go",
+        "golang",
+        "gpt-oss",
+        "llama",
+        "llm",
+        "llms",
+        "minimax",
+        "mistral",
+        "muse",
+        "ollama",
+        "qwen"
+      ]
+    },
+    {
+      "subject_id": "tool-open-webui",
+      "existing": true,
+      "full_name": "open-webui/open-webui",
+      "url": "https://github.com/open-webui/open-webui",
+      "stars": 162378,
+      "forks": 23520,
+      "issues": 339,
+      "pushed_at": "2026-12-28",
+      "language": "Svelte",
+      "license": "NOASSERTION",
+      "description": "User-friendly AI Interface (Supports Ollama, OpenAI API, ...)",
+      "topics": [
+        "ai",
+        "llm",
+        "llm-ui",
+        "llm-webui",
+        "llms",
+        "mcp",
+        "ollama",
+        "ollama-webui",
+        "open-webui",
+        "openai",
+        "openapi",
+        "rag",
+        "self-hosted",
+        "ui",
+        "webui"
+      ]
+    },
+    {
+      "subject_id": "tool-pytorch",
+      "existing": true,
+      "full_name": "pytorch/pytorch",
+      "url": "https://github.com/pytorch/pytorch",
+      "stars": 106531,
+      "forks": 30403,
+      "issues": 19938,
+      "pushed_at": "2026-12-29",
+      "language": "Python",
+      "license": "NOASSERTION",
+      "description": "Tensors and Dynamic neural networks in Python with strong GPU acceleration",
+      "topics": [
+        "autograd",
+        "deep-learning",
+        "gpu",
+        "machine-learning",
+        "neural-network",
+        "numpy",
+        "python",
+        "tensor"
+      ]
+    },
+    {
+      "subject_id": "tool-qdrant",
+      "existing": true,
+      "full_name": "qdrant/qdrant",
+      "url": "https://github.com/qdrant/qdrant",
+      "stars": 36214,
+      "forks": 2982,
+      "issues": 996,
+      "pushed_at": "2026-12-28",
+      "language": "Rust",
+      "license": "Apache-2.0",
+      "description": "Qdrant - High-performance, massive-scale Vector Database and Vector Search Engine for the next generation of AI. Also available in the cloud https://cloud.qdrant.io/",
+      "topics": [
+        "ai-search",
+        "ai-search-engine",
+        "embeddings-similarity",
+        "hnsw",
+        "hybrid-search",
+        "image-search",
+        "knn-algorithm",
+        "machine-learning",
+        "mlops",
+        "nearest-neighbor-search",
+        "neural-network",
+        "neural-search",
+        "recommender-system",
+        "search",
+        "search-engine",
+        "search-engines",
+        "similarity-search",
+        "vector-database",
+        "vector-search",
+        "vector-search-engine"
+      ]
+    },
+    {
+      "subject_id": "tool-ragflow",
+      "existing": true,
+      "full_name": "infiniflow/ragflow",
+      "url": "https://github.com/infiniflow/ragflow",
+      "stars": 96279,
+      "forks": 11806,
+      "issues": 1270,
+      "pushed_at": "2026-12-28",
+      "language": "Go",
+      "license": "Apache-2.0",
+      "description": "RAGFlow is an agent-native database: a Retrieval-Augmented Generation (RAG) engine that grew into context infrastructure.",
+      "topics": [
+        "agent-harness",
+        "agent-native-database",
+        "agentic-ai",
+        "agentic-retrieval",
+        "agentic-search",
+        "ai",
+        "ai-agents",
+        "context-engine",
+        "context-engineering",
+        "context-management",
+        "harness-engineering",
+        "knowledge-compilation",
+        "rag",
+        "retrieval-augmented-generation",
+        "retrieval-harness",
+        "search-harness"
+      ]
+    },
+    {
+      "subject_id": "tool-ray",
+      "existing": true,
+      "full_name": "ray-project/ray",
+      "url": "https://github.com/ray-project/ray",
+      "stars": 44666,
+      "forks": 8488,
+      "issues": 4044,
+      "pushed_at": "2026-12-29",
+      "language": "Python",
+      "license": "Apache-2.0",
+      "description": "Ray is an AI compute engine. Ray consists of a core distributed runtime and a set of AI Libraries for accelerating ML workloads.",
+      "topics": [
+        "data-science",
+        "deep-learning",
+        "deployment",
+        "distributed",
+        "hyperparameter-optimization",
+        "hyperparameter-search",
+        "large-language-models",
+        "llm",
+        "llm-inference",
+        "llm-serving",
+        "machine-learning",
+        "optimization",
+        "parallel",
+        "python",
+        "pytorch",
+        "ray",
+        "reinforcement-learning",
+        "rllib",
+        "serving",
+        "tensorflow"
+      ]
+    },
+    {
+      "subject_id": "tool-sd-webui",
+      "existing": true,
+      "full_name": "AUTOMATIC1111/stable-diffusion-webui",
+      "url": "https://github.com/AUTOMATIC1111/stable-diffusion-webui",
+      "stars": 165538,
+      "forks": 30342,
+      "issues": 2521,
+      "pushed_at": "2026-03-02",
+      "language": "Python",
+      "license": "AGPL-3.0",
+      "description": "Stable Diffusion web UI",
+      "topics": [
+        "ai",
+        "ai-art",
+        "deep-learning",
+        "diffusion",
+        "gradio",
+        "image-generation",
+        "image2image",
+        "img2img",
+        "pytorch",
+        "stable-diffusion",
+        "text2image",
+        "torch",
+        "txt2img",
+        "unstable",
+        "upscaling",
+        "web"
+      ]
+    },
+    {
+      "subject_id": "tool-sglang",
+      "existing": true,
+      "full_name": "sgl-project/sglang",
+      "url": "https://github.com/sgl-project/sglang",
+      "stars": 40277,
+      "forks": 12111,
+      "issues": 9692,
+      "pushed_at": "2026-12-29",
+      "language": "Python",
+      "license": "Apache-2.0",
+      "description": "SGLang is a high-performance serving framework for large language models and multimodal models.",
+      "topics": [
+        "attention",
+        "blackwell",
+        "cuda",
+        "deepseek",
+        "diffusion",
+        "glm",
+        "gpt-oss",
+        "inference",
+        "llama",
+        "llm",
+        "minimax",
+        "moe",
+        "qwen",
+        "qwen-image",
+        "reinforcement-learning",
+        "transformer",
+        "vlm",
+        "wan"
+      ]
+    },
+    {
+      "subject_id": "tool-streamlit",
+      "existing": true,
+      "full_name": "streamlit/streamlit",
+      "url": "https://github.com/streamlit/streamlit",
+      "stars": 47063,
+      "forks": 4532,
+      "issues": 1204,
+      "pushed_at": "2026-12-28",
+      "language": "Python",
+      "license": "Apache-2.0",
+      "description": "Streamlit — The agent-native framework for data apps and dashboards.",
+      "topics": [
+        "agents",
+        "business-intelligence",
+        "dashboards",
+        "data-analysis",
+        "data-apps",
+        "data-science",
+        "data-visualization",
+        "developer-tools",
+        "internal-tools",
+        "machine-learning",
+        "python",
+        "streamlit",
+        "web-apps"
+      ]
+    },
+    {
+      "subject_id": "tool-transformers",
+      "existing": true,
+      "full_name": "huggingface/transformers",
+      "url": "https://github.com/huggingface/transformers",
+      "stars": 170472,
+      "forks": 35648,
+      "issues": 1276,
+      "pushed_at": "2026-12-29",
+      "language": "Python",
+      "license": "Apache-2.0",
+      "description": "🤗 Transformers: the model-definition framework for state-of-the-art machine learning models in text, vision, audio, and multimodal models, for both inference and training.",
+      "topics": [
+        "audio",
+        "deep-learning",
+        "deepseek",
+        "gemma",
+        "glm",
+        "hacktoberfest",
+        "llm",
+        "machine-learning",
+        "model-hub",
+        "natural-language-processing",
+        "nlp",
+        "pretrained-models",
+        "python",
+        "pytorch",
+        "pytorch-transformers",
+        "qwen",
+        "speech-recognition",
+        "transformer",
+        "vlm"
+      ]
+    },
+    {
+      "subject_id": "tool-unsloth",
+      "existing": true,
+      "full_name": "unslothai/unsloth",
+      "url": "https://github.com/unslothai/unsloth",
+      "stars": 85621,
+      "forks": 8034,
+      "issues": 1143,
+      "pushed_at": "2026-12-29",
+      "language": "Python",
+      "license": "Apache-2.0",
+      "description": "Run and train LLMs and diffusion models locally. Supports GGUF, MLX, Qwen4, DeepSeek-V4.1, Gemma 4, FLUX and more.",
+      "topics": [
+        "agent",
+        "ai",
+        "chatgpt",
+        "deepseek",
+        "fine-tuning",
+        "gemma",
+        "image-generation",
+        "llama",
+        "llm",
+        "llms",
+        "openai",
+        "python",
+        "qwen",
+        "reinforcement-learning",
+        "self-hosted",
+        "stable-diffusion",
+        "text-to-speech",
+        "tts",
+        "ui",
+        "unsloth"
+      ]
+    },
+    {
+      "subject_id": "tool-vllm",
+      "existing": true,
+      "full_name": "vllm-project/vllm",
+      "url": "https://github.com/vllm-project/vllm",
+      "stars": 99786,
+      "forks": 26958,
+      "issues": 14676,
+      "pushed_at": "2026-12-29",
+      "language": "Python",
+      "license": "Apache-2.0",
+      "description": "A high-throughput and memory-efficient inference and serving engine for LLMs",
+      "topics": [
+        "amd",
+        "blackwell",
+        "cuda",
+        "deepseek",
+        "deepseek-v3",
+        "gpt",
+        "gpt-oss",
+        "inference",
+        "kimi",
+        "llama",
+        "llm",
+        "llm-serving",
+        "model-serving",
+        "moe",
+        "openai",
+        "pytorch",
+        "qwen",
+        "qwen3",
+        "tpu",
+        "transformer"
+      ]
+    },
+    {
+      "subject_id": "tool-firecrawl",
+      "existing": false,
+      "full_name": "firecrawl/firecrawl",
+      "url": "https://github.com/firecrawl/firecrawl",
+      "stars": 225047,
+      "forks": 11742,
+      "issues": 1219,
+      "pushed_at": "2026-12-28",
+      "language": "TypeScript",
+      "license": "AGPL-3.0",
+      "description": "Firecrawl is the knowledge infrastructure to make your agents smarter. It connects your agents to the web, and to Alexandria, our library of everything else.",
+      "topics": [
+        "ai",
+        "ai-agents",
+        "ai-crawler",
+        "ai-scraping",
+        "ai-search",
+        "crawler",
+        "data-extraction",
+        "html-to-markdown",
+        "llm",
+        "markdown",
+        "scraper",
+        "scraping",
+        "web-crawler",
+        "web-data",
+        "web-data-extraction",
+        "web-scraper",
+        "web-scraping",
+        "web-search",
+        "webscraping"
+      ]
+    },
+    {
+      "subject_id": "tool-llamafactory",
+      "existing": false,
+      "full_name": "hiyouga/LlamaFactory",
+      "url": "https://github.com/hiyouga/LlamaFactory",
+      "stars": 76739,
+      "forks": 9502,
+      "issues": 1397,
+      "pushed_at": "2026-12-28",
+      "language": "Python",
+      "license": "Apache-2.0",
+      "description": "Unified Efficient Fine-Tuning of 100+ LLMs & VLMs (ACL 2024)",
+      "topics": [
+        "agent",
+        "ai",
+        "deepseek",
+        "fine-tuning",
+        "gemma",
+        "gpt",
+        "instruction-tuning",
+        "large-language-models",
+        "llama",
+        "llama3",
+        "llm",
+        "lora",
+        "moe",
+        "nlp",
+        "peft",
+        "qlora",
+        "quantization",
+        "qwen",
+        "rlhf",
+        "transformers"
+      ]
+    },
+    {
+      "subject_id": "tool-mem0",
+      "existing": false,
+      "full_name": "mem0ai/mem0",
+      "url": "https://github.com/mem0ai/mem0",
+      "stars": 71105,
+      "forks": 8525,
+      "issues": 1308,
+      "pushed_at": "2026-12-16",
+      "language": "Python",
+      "license": "Apache-2.0",
+      "description": "The Memory Layer for AI Agents - Drop-in memory infrastructure for AI agents and apps. Context that persists. Built for production.",
+      "topics": [
+        "agentic-memory",
+        "agentic-memory-system",
+        "agents",
+        "ai",
+        "ai-agents",
+        "chatgpt",
+        "genai",
+        "llm",
+        "long-term-memory",
+        "memory",
+        "memory-management",
+        "python",
+        "rag",
+        "state-management"
+      ]
+    },
+    {
+      "subject_id": "tool-context7",
+      "existing": false,
+      "full_name": "upstash/context7",
+      "url": "https://github.com/upstash/context7",
+      "stars": 67086,
+      "forks": 3438,
+      "issues": 113,
+      "pushed_at": "2026-12-28",
+      "language": "TypeScript",
+      "license": "MIT",
+      "description": "Context7 Platform -- Up-to-date docs for AI agents",
+      "topics": [
+        "llm",
+        "mcp",
+        "mcp-server",
+        "vibe-coding"
+      ]
+    },
+    {
+      "subject_id": "tool-localai",
+      "existing": false,
+      "full_name": "mudler/LocalAI",
+      "url": "https://github.com/mudler/LocalAI",
+      "stars": 51204,
+      "forks": 4757,
+      "issues": 344,
+      "pushed_at": "2026-12-29",
+      "language": "Go",
+      "license": "MIT",
+      "description": "LocalAI is the open-source AI engine. Run any model - LLMs, vision, voice, image, video - on any hardware. No GPU required.",
+      "topics": [
+        "agents",
+        "ai",
+        "api",
+        "audio-generation",
+        "decentralized",
+        "distributed",
+        "image-generation",
+        "libp2p",
+        "llama",
+        "llm",
+        "mcp",
+        "musicgen",
+        "object-detection",
+        "rerank",
+        "stable-diffusion",
+        "text-generation",
+        "tts"
+      ]
+    },
+    {
+      "subject_id": "tool-librechat",
+      "existing": false,
+      "full_name": "LibreChat-AI/LibreChat",
+      "url": "https://github.com/LibreChat-AI/LibreChat",
+      "stars": 48708,
+      "forks": 10039,
+      "issues": 830,
+      "pushed_at": "2026-12-29",
+      "language": "TypeScript",
+      "license": "MIT",
+      "description": "The open-source, self-hosted AI platform. Unified access to OpenAI, Claude, Gemini, DeepSeek, local models & more. Features Agents, Subagents, MCP, Skills, Artifacts, Code Interpreter, Web Search, Memory, Projects, Scheduled Chats, Agent Channels, multimodal chat, Voice & Image Generation, and secure multi-user access. Every AI for Everyone.",
+      "topics": [
+        "agentic-ai",
+        "ai",
+        "ai-agents",
+        "anthropic",
+        "artificial-intelligence",
+        "claude",
+        "deepseek",
+        "gemini",
+        "generative-ai",
+        "librechat",
+        "llm",
+        "llm-ui",
+        "mcp",
+        "mcp-client",
+        "multi-agent",
+        "ollama",
+        "openai",
+        "rag",
+        "self-hosted",
+        "skills"
+      ]
+    },
+    {
+      "subject_id": "tool-jan",
+      "existing": false,
+      "full_name": "janhq/jan",
+      "url": "https://github.com/janhq/jan",
+      "stars": 46941,
+      "forks": 3389,
+      "issues": 663,
+      "pushed_at": "2026-12-28",
+      "language": "Rust",
+      "license": "NOASSERTION",
+      "description": "Jan is an open source alternative to ChatGPT that runs 100% offline on your computer.",
+      "topics": [
+        "chatgpt",
+        "gpt",
+        "llamacpp",
+        "llm",
+        "localai",
+        "open-source",
+        "self-hosted",
+        "tauri"
+      ]
+    },
+    {
+      "subject_id": "tool-langgraph",
+      "existing": false,
+      "full_name": "langchain-ai/langgraph",
+      "url": "https://github.com/langchain-ai/langgraph",
+      "stars": 46928,
+      "forks": 8201,
+      "issues": 568,
+      "pushed_at": "2026-12-28",
+      "language": "Python",
+      "license": "MIT",
+      "description": "Build resilient agents.",
+      "topics": [
+        "agents",
+        "ai",
+        "ai-agents",
+        "chatgpt",
+        "deepagents",
+        "enterprise",
+        "framework",
+        "gemini",
+        "generative-ai",
+        "langchain",
+        "langgraph",
+        "llm",
+        "multiagent",
+        "open-source",
+        "openai",
+        "pydantic",
+        "python",
+        "rag"
+      ]
+    },
+    {
+      "subject_id": "tool-lightrag",
+      "existing": false,
+      "full_name": "HKUDS/LightRAG",
+      "url": "https://github.com/HKUDS/LightRAG",
+      "stars": 41353,
+      "forks": 6011,
+      "issues": 454,
+      "pushed_at": "2026-12-25",
+      "language": "Python",
+      "license": "MIT",
+      "description": "[EMNLP2025] LightRAG: Simple and Fast Retrieval-Augmented Generation",
+      "topics": [
+        "docling",
+        "genai",
+        "gpt",
+        "graphrag",
+        "knowledge-graph",
+        "large-language-models",
+        "llm",
+        "mineru",
+        "rag",
+        "ragas",
+        "retrieval-augmented-generation"
+      ]
+    },
+    {
+      "subject_id": "tool-graphrag",
+      "existing": false,
+      "full_name": "microsoft/graphrag",
+      "url": "https://github.com/microsoft/graphrag",
+      "stars": 37558,
+      "forks": 4000,
+      "issues": 84,
+      "pushed_at": "2026-12-28",
+      "language": "Python",
+      "license": "MIT",
+      "description": "A modular graph-based Retrieval-Augmented Generation (RAG) system",
+      "topics": [
+        "gpt",
+        "gpt-4",
+        "gpt4",
+        "graphrag",
+        "llm",
+        "llms",
+        "rag"
+      ]
+    },
+    {
+      "subject_id": "tool-chattts",
+      "existing": false,
+      "full_name": "2noise/ChatTTS",
+      "url": "https://github.com/2noise/ChatTTS",
+      "stars": 40229,
+      "forks": 4255,
+      "issues": 62,
+      "pushed_at": "2026-04-10",
+      "language": "Python",
+      "license": "AGPL-3.0",
+      "description": "A generative speech model for daily dialogue.",
+      "topics": [
+        "agent",
+        "chat",
+        "chatgpt",
+        "chattts",
+        "chinese",
+        "chinese-language",
+        "english",
+        "english-language",
+        "gpt",
+        "llm",
+        "llm-agent",
+        "natural-language-inference",
+        "python",
+        "text-to-speech",
+        "torch",
+        "torchaudio",
+        "tts"
+      ]
+    },
+    {
+      "subject_id": "tool-graphiti",
+      "existing": false,
+      "full_name": "getzep/graphiti",
+      "url": "https://github.com/getzep/graphiti",
+      "stars": 34006,
+      "forks": 3537,
+      "issues": 626,
+      "pushed_at": "2026-12-28",
+      "language": "Python",
+      "license": "Apache-2.0",
+      "description": "Build Real-Time Knowledge Graphs for AI Agents",
+      "topics": [
+        "agents",
+        "graph",
+        "llms",
+        "rag"
+      ]
+    },
+    {
+      "subject_id": "tool-onyx",
+      "existing": false,
+      "full_name": "onyx-dot-app/onyx",
+      "url": "https://github.com/onyx-dot-app/onyx",
+      "stars": 33962,
+      "forks": 4859,
+      "issues": 855,
+      "pushed_at": "2026-12-29",
+      "language": "Python",
+      "license": "NOASSERTION",
+      "description": "Open Source AI Platform - AI Chat with advanced features that works with every LLM",
+      "topics": [
+        "ai",
+        "ai-chat",
+        "chatgpt",
+        "chatui",
+        "enterprise-search",
+        "gen-ai",
+        "information-retrieval",
+        "llm",
+        "llm-ui",
+        "nextjs",
+        "python",
+        "rag",
+        "self-hosted",
+        "vector-search"
+      ]
+    },
+    {
+      "subject_id": "tool-sillytavern",
+      "existing": false,
+      "full_name": "SillyTavern/SillyTavern",
+      "url": "https://github.com/SillyTavern/SillyTavern",
+      "stars": 37216,
+      "forks": 6939,
+      "issues": 608,
+      "pushed_at": "2026-12-29",
+      "language": "JavaScript",
+      "license": "AGPL-3.0",
+      "description": "LLM Frontend for Power Users.",
+      "topics": [
+        "ai",
+        "chat",
+        "llm"
+      ]
+    },
+    {
+      "subject_id": "tool-pageindex",
+      "existing": false,
+      "full_name": "VectifyAI/PageIndex",
+      "url": "https://github.com/VectifyAI/PageIndex",
+      "stars": 41441,
+      "forks": 3568,
+      "issues": 221,
+      "pushed_at": "2026-12-28",
+      "language": "Python",
+      "license": "MIT",
+      "description": "📑 PageIndex: Document Index for Vectorless, Reasoning-based RAG",
+      "topics": [
+        "agentic-ai",
+        "agents",
+        "ai",
+        "ai-agents",
+        "context-engineering",
+        "information-retrieval",
+        "llm",
+        "rag",
+        "reasoning",
+        "retrieval",
+        "retrieval-augmented-generation",
+        "vector-database"
+      ]
+    },
+    {
+      "subject_id": "tool-marker",
+      "existing": false,
+      "full_name": "datalab-to/marker",
+      "url": "https://github.com/datalab-to/marker",
+      "stars": 41368,
+      "forks": 3012,
+      "issues": 118,
+      "pushed_at": "2026-12-28",
+      "language": "Python",
+      "license": "Apache-2.0",
+      "description": "Convert PDF to markdown + JSON quickly with high accuracy",
+      "topics": [
+        "deep-learning",
+        "document-conversion",
+        "document-parsing",
+        "docx",
+        "epub",
+        "llm",
+        "markdown",
+        "ocr",
+        "optical-character-recognition",
+        "pdf",
+        "pdf-converter",
+        "pdf-parser",
+        "pdf-to-markdown",
+        "pptx",
+        "python",
+        "table-extraction"
+      ]
+    },
+    {
+      "subject_id": "tool-paddleocr",
+      "existing": false,
+      "full_name": "PaddlePaddle/PaddleOCR",
+      "url": "https://github.com/PaddlePaddle/PaddleOCR",
+      "stars": 95105,
+      "forks": 11858,
+      "issues": 358,
+      "pushed_at": "2026-12-03",
+      "language": "Python",
+      "license": "Apache-2.0",
+      "description": "Turn any PDF or image document into structured data for your AI. A powerful, lightweight OCR toolkit that bridges the gap between images/PDFs and LLMs. Supports 100+ languages.",
+      "topics": [
+        "ai4science",
+        "chineseocr",
+        "document-parsing",
+        "document-translation",
+        "kie",
+        "ocr",
+        "paddleocr-vl",
+        "pdf-extractor-rag",
+        "pdf-parser",
+        "pdf2markdown",
+        "pp-ocr",
+        "pp-structure",
+        "rag"
+      ]
+    },
+    {
+      "subject_id": "tool-weknora",
+      "existing": false,
+      "full_name": "Tencent/WeKnora",
+      "url": "https://github.com/Tencent/WeKnora",
+      "stars": 40207,
+      "forks": 5801,
+      "issues": 1647,
+      "pushed_at": "2026-12-28",
+      "language": "Go",
+      "license": "NOASSERTION",
+      "description": "Open-source LLM knowledge platform: turn raw documents into a queryable RAG, an autonomous reasoning agent, and a self-maintaining Wiki.",
+      "topics": [
+        "agent",
+        "agentic",
+        "ai",
+        "chatbot",
+        "dsh-plugin",
+        "embeddings",
+        "evaluation",
+        "generative-ai",
+        "golang",
+        "knowledge-base",
+        "llm",
+        "multi-tenant",
+        "ollama",
+        "openai",
+        "question-answering",
+        "rag",
+        "reranking",
+        "semantic-search",
+        "vector-search",
+        "wiki"
+      ]
+    },
+    {
+      "subject_id": "tool-serviette",
+      "existing": false,
+      "full_name": "pathwaycom/serviette",
+      "url": "https://github.com/pathwaycom/serviette",
+      "stars": 58531,
+      "forks": 1531,
+      "issues": 9,
+      "pushed_at": "2026-11-10",
+      "language": "Python",
+      "license": "MIT",
+      "description": "A no-code RAG server that keeps answers in sync with your documents. Works with 8 vector databases. Built on Pathway.",
+      "topics": [
+        "chromadb",
+        "document-qa",
+        "document-search",
+        "duckdb",
+        "live-data",
+        "llm",
+        "milvus",
+        "mongodb",
+        "no-code",
+        "pathway",
+        "pgvector",
+        "pinecone",
+        "qdrant",
+        "rag",
+        "real-time",
+        "retrieval-augmented-generation",
+        "self-hosted",
+        "semantic-search",
+        "vector-database",
+        "weaviate"
+      ]
+    },
+    {
+      "subject_id": "tool-langextract",
+      "existing": false,
+      "full_name": "google/langextract",
+      "url": "https://github.com/google/langextract",
+      "stars": 40050,
+      "forks": 2839,
+      "issues": 205,
+      "pushed_at": "2026-12-23",
+      "language": "Python",
+      "license": "Apache-2.0",
+      "description": "A Python library for extracting structured information from unstructured text using LLMs with precise source grounding and interactive visualization.",
+      "topics": [
+        "gemini",
+        "gemini-ai",
+        "gemini-api",
+        "gemini-flash",
+        "gemini-pro",
+        "information-extration",
+        "large-language-models",
+        "llm",
+        "nlp",
+        "python",
+        "structured-data"
+      ]
+    }
+  ]
+}

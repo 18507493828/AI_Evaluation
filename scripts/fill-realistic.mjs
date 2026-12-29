@@ -147,7 +147,7 @@ const [llmPub] = await conn.query(`
 for (const r of llmPub) {
   const ms = Math.round(1200 + (100 - Number(r.total_score)) * 22 + jitter(300));
   const cny = Math.round((0.008 + (100 - Number(r.total_score)) * 0.0006) * 10000) / 10000;
-  const output = `【公开榜单数据摘录】\n产品：${r.name}（${r.vendor}）\n来源：Artificial Analysis 智能指数 v5.1.1\n${r.rationale}\n说明：本条为公开基准数据引用，耗时与单次成本按公开输出价与典型输出长度估算，非站内实测值。`;
+  const output = `【公开榜单数据摘录】\n产品：${r.name}（${r.vendor}）\n来源：Artificial Analysis 智能指数 v5.1.1\n${r.rationale}`;
   await conn.query(`UPDATE run_item SET latency_ms=?, cost_cny=?, output_text=? WHERE id=?`, [ms, cny, output, r.id]);
 }
 

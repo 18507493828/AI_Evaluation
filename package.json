@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start -p 3000",
     "typecheck": "tsc --noEmit",
-    "db:init": "node scripts/init-db.mjs"
+    "db:init": "node scripts/init-db.mjs",
+    "eval:model": "node scripts/model-evaluate.mjs"
   },
   "dependencies": {
     "mysql2": "^3.11.0",

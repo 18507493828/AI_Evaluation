@@ -176,7 +176,7 @@ export function computeLeaderboard(
   const dimKeys = new Set(DIMENSIONS_BY_TYPE[subjectType].map((d) => d.key));
   const runItemsById = new Map(db.run_items.map((r) => [r.id, r]));
 
-  const subjects = db.subjects.filter((s) => s.type === subjectType);
+  const subjects = db.subjects.filter((s) => s.type === subjectType && (s.status === 'published' || !s.status));
 
   const buildRows = (startMs: number | null, endMs: number | null): Map<string, { agg: SubjectAgg; metric: number | null }> => {
     const out = new Map<string, { agg: SubjectAgg; metric: number | null }>();

@@ -13,6 +13,7 @@ export interface Subject {
   accent: string;
   tags: string[];
   website: string;
+  status: 'published' | 'draft' | 'offline';
   created_at: string;
 }
 
@@ -189,6 +190,16 @@ export interface SubjectFeedback {
   nickname: string;
   pros: string;
   cons: string;
+  status: 'pending' | 'approved' | 'rejected';
+  created_at: string;
+}
+
+export interface AuditLog {
+  id: string;
+  actor: string;
+  action: string;
+  target: string;
+  detail: string;
   created_at: string;
 }
 
@@ -203,6 +214,7 @@ export interface EvalDatabase {
   users?: AppUser[];
   sessions?: AppSession[];
   feedbacks?: SubjectFeedback[];
+  audit_logs?: AuditLog[];
 }
 
 export const DIMENSION_LABELS: Record<string, string> = {

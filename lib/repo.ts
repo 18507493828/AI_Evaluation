@@ -9,6 +9,7 @@ import {
   type AppSession,
   type AppSettings,
   type AppUser,
+  type AuditLog,
   type AuthUser,
   type EvalDatabase,
   type Judgment,
@@ -113,7 +114,7 @@ export async function loadDatabase(): Promise<EvalDatabase> {
     throw new Error('必须配置数据库环境变量（DB_HOST、DB_NAME、DB_USER）才能运行项目。如需初始化数据库，请运行 npm run db:init');
   }
 
-  const [subjects, datasets, dataset_items, runs, run_items, judgments, scores, review_tasks, feedbacks] =
+  const [subjects, datasets, dataset_items, runs, run_items, judgments, scores, review_tasks, feedbacks, audit_logs] =
     await Promise.all([
       queryRows<Record<string, unknown>>('SELECT * FROM subject'),
       queryRows<Record<string, unknown>>('SELECT * FROM dataset'),
@@ -124,6 +125,7 @@ export async function loadDatabase(): Promise<EvalDatabase> {
       queryRows<Record<string, unknown>>('SELECT dimension, score, weight, judgment_id FROM judgment_score'),
       queryRows<Record<string, unknown>>('SELECT * FROM review_task'),
       queryRows<Record<string, unknown>>('SELECT * FROM subject_feedback'),
+      queryRows<Record<string, unknown>>('SELECT * FROM audit_log ORDER BY created_at DESC LIMIT 500'),
     ]);
 
   const scoreMap = new Map<string, JudgmentScore[]>();
@@ -138,7 +140,7 @@ export async function loadDatabase(): Promise<EvalDatabase> {
   const runSubjectById = new Map(runs.map((r) => [String(r.id), String(r.subject_id)]));
 
   return {
-    subjects: subjects.map((r) => ({ ...r, tags: parseJson<string[]>(r.tags, []) })) as unknown as Subject[],
+    subjects: subjects.map((r) => ({ ...r, tags: parseJson<string[]>(r.tags, []), status: (r.status as Subject['status']) || 'published' })) as unknown as Subject[],
     datasets: datasets as unknown as EvalDatabase['datasets'],
     dataset_items: dataset_items.map((r) => ({ ...r, dimensions: parseJson<string[]>(r.dimensions, []) })) as unknown as EvalDatabase['dataset_items'],
     runs: runs.map((r) => ({ ...r, config_snapshot: parseJson<Record<string, unknown>>(r.config_snapshot, {}) })) as unknown as EvalDatabase['runs'],
@@ -148,7 +150,8 @@ export async function loadDatabase(): Promise<EvalDatabase> {
     })) as unknown as RunItem[],
     judgments: judgments.map((r) => ({ ...r, total_score: Number(r.total_score), confidence: r.confidence === null ? null : Number(r.confidence), scores: scoreMap.get(String(r.id)) || [] })) as unknown as Judgment[],
     review_tasks: review_tasks.map((r) => ({ ...r, note: r.note ?? '', reviewer: r.reviewer ?? '' })) as unknown as ReviewTask[],
-    feedbacks: feedbacks as unknown as SubjectFeedback[],
+    feedbacks: feedbacks.map((r) => ({ ...r, status: (r.status as SubjectFeedback['status']) || 'pending' })) as unknown as SubjectFeedback[],
+    audit_logs: audit_logs as unknown as AuditLog[],
   };
 }
 
@@ -175,13 +178,14 @@ export async function createSubject(input: Partial<Subject>): Promise<Subject> {
     accent: input.accent || '#2563eb',
     tags: input.tags || [],
     website: input.website || '',
+    status: (input.status as Subject['status']) || 'published',
     created_at: new Date().toISOString().replace('T', ' ').slice(0, 23),
   };
 
   if (isMySqlEnabled()) {
     await executeSql(
-      'INSERT INTO subject (id,type,name,vendor,version,tagline,description,logo_text,accent,tags,website) VALUES (?,?,?,?,?,?,?,?,?,?,?)',
-      [subject.id, subject.type, subject.name, subject.vendor, subject.version, subject.tagline, subject.description, subject.logo_text, subject.accent, JSON.stringify(subject.tags), subject.website]
+      'INSERT INTO subject (id,type,name,vendor,version,tagline,description,logo_text,accent,tags,website,status) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)',
+      [subject.id, subject.type, subject.name, subject.vendor, subject.version, subject.tagline, subject.description, subject.logo_text, subject.accent, JSON.stringify(subject.tags), subject.website, subject.status]
     );
   } else {
     await mutateDemo((db) => db.subjects.push(subject));
@@ -566,12 +570,13 @@ export async function createFeedback(input: {
     nickname: input.nickname,
     pros: input.pros,
     cons: input.cons,
+    status: 'pending',
     created_at: new Date().toISOString().replace('T', ' ').slice(0, 23),
   };
   if (isMySqlEnabled()) {
     await executeSql(
-      'INSERT INTO subject_feedback (id,subject_id,user_id,nickname,pros,cons,created_at) VALUES (?,?,?,?,?,?,?)',
-      [feedback.id, feedback.subject_id, feedback.user_id, feedback.nickname, feedback.pros, feedback.cons, feedback.created_at]
+      'INSERT INTO subject_feedback (id,subject_id,user_id,nickname,pros,cons,status,created_at) VALUES (?,?,?,?,?,?,?,?)',
+      [feedback.id, feedback.subject_id, feedback.user_id, feedback.nickname, feedback.pros, feedback.cons, feedback.status, feedback.created_at]
     );
   } else {
     await mutateDemo((target) => {
@@ -580,4 +585,60 @@ export async function createFeedback(input: {
     });
   }
   return feedback;
+}
+
+/* ============================= 审计日志 ============================= */
+
+export async function appendAudit(input: {
+  actor: string;
+  action: string;
+  target?: string;
+  detail?: string;
+}): Promise<void> {
+  const log: AuditLog = {
+    id: `al-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`,
+    actor: input.actor,
+    action: input.action,
+    target: input.target || '',
+    detail: input.detail || '',
+    created_at: new Date().toISOString().replace('T', ' ').slice(0, 23),
+  };
+  if (isMySqlEnabled()) {
+    await executeSql(
+      'INSERT INTO audit_log (id,actor,action,target,detail,created_at) VALUES (?,?,?,?,?,?)',
+      [log.id, log.actor, log.action, log.target, log.detail, log.created_at]
+    );
+  } else {
+    await mutateDemo((db) => {
+      if (!Array.isArray(db.audit_logs)) db.audit_logs = [];
+      db.audit_logs.unshift(log);
+      if (db.audit_logs.length > 500) db.audit_logs = db.audit_logs.slice(0, 500);
+    });
+  }
+}
+
+/* ============================= 对象上下架 ============================= */
+
+export async function updateSubjectStatus(subjectId: string, status: Subject['status']): Promise<void> {
+  if (isMySqlEnabled()) {
+    await executeSql('UPDATE subject SET status = ? WHERE id = ?', [status, subjectId]);
+  } else {
+    await mutateDemo((db) => {
+      const s = db.subjects.find((x) => x.id === subjectId);
+      if (s) s.status = status;
+    });
+  }
+}
+
+/* ============================= 反馈审核 ============================= */
+
+export async function updateFeedbackStatus(feedbackId: string, status: SubjectFeedback['status']): Promise<void> {
+  if (isMySqlEnabled()) {
+    await executeSql('UPDATE subject_feedback SET status = ? WHERE id = ?', [status, feedbackId]);
+  } else {
+    await mutateDemo((db) => {
+      const f = (db.feedbacks || []).find((x) => x.id === feedbackId);
+      if (f) f.status = status;
+    });
+  }
 }

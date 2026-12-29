@@ -7,6 +7,7 @@ import type { AuthUser } from '@/lib/types';
 
 const links: Array<{ href: string; label: string; adminOnly?: boolean; exact?: boolean }> = [
   { href: '/', label: '榜单首页', exact: true },
+  { href: '/rate', label: '参与评测' },
   { href: '/method', label: '测评方法' },
   { href: '/admin', label: '后台管理', adminOnly: true },
 ];

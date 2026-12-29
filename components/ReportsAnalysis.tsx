@@ -37,7 +37,6 @@ export function ReportsAnalysis({ canAnalyze }: { canAnalyze: boolean }) {
       <div className="toolbar" style={{ marginBottom: 12 }}>
         <div>
           <h3 className="card-title" style={{ marginBottom: 2 }}>AI 分析结论</h3>
-          <p className="card-desc" style={{ margin: 0 }}>基于当前榜单统计与维度数据，由裁判模型生成各赛道解读</p>
         </div>
         <button className="btn btn-primary" disabled={busy} onClick={generate}>
           {busy ? '生成中…' : data ? '重新生成分析' : 'AI 生成分析结论'}
@@ -46,9 +45,6 @@ export function ReportsAnalysis({ canAnalyze }: { canAnalyze: boolean }) {
       {err && <div className="notice notice-error">{err}</div>}
       {data && (
         <>
-          <div className="notice notice-info" style={{ marginBottom: 12 }}>
-            模型：{data.model} · 生成时间：{data.generated_at}
-          </div>
           {data.summary && <p style={{ margin: '0 0 12px', lineHeight: 1.7 }}><b>总体结论：</b>{data.summary}</p>}
           <div className="grid-2" style={{ alignItems: 'start' }}>
             {Object.entries(data.tracks).map(([name, text]) => (

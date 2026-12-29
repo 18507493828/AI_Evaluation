@@ -57,7 +57,7 @@ export default async function SubjectPage({ params }: { params: Promise<{ id: st
   });
 
   const feedbacks = (db.feedbacks || [])
-    .filter((f) => f.subject_id === id)
+    .filter((f) => f.subject_id === id && (f.status === 'approved' || !f.status))
     .slice()
     .sort((a, b) => (a.created_at < b.created_at ? 1 : -1));
 

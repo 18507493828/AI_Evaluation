@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import { requireUser } from '@/lib/auth';
-import { getSettings, saveSettings } from '@/lib/repo';
-import { DIMENSIONS_BY_TYPE, defaultSettings, type SubjectType } from '@/lib/types';
+import { appendAudit, getSettings, saveSettings } from '@/lib/repo';
+import { DIMENSIONS_BY_TYPE, DIMENSION_LABELS, defaultSettings, type SubjectType } from '@/lib/types';
 
 export const dynamic = 'force-dynamic';
 
@@ -37,6 +37,10 @@ export async function POST(req: Request) {
       settings.dimension_weights[type] = weights;
     }
     await saveSettings(settings);
+    const weightDesc = (['llm', 'agent', 'tool'] as SubjectType[])
+      .map((t) => `${t}: ${DIMENSIONS_BY_TYPE[t].map((d) => `${DIMENSION_LABELS[d.key]}${Math.round((settings.dimension_weights[t][d.key] ?? 0) * 100)}%`).join('/')}`)
+      .join('；');
+    await appendAudit({ actor: auth.user.nickname, action: '调整榜单配置', detail: weightDesc });
     return NextResponse.json({ ok: true, settings });
   } catch (err) {
     return NextResponse.json({ error: err instanceof Error ? err.message : String(err) }, { status: 500 });

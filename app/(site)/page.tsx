@@ -7,7 +7,7 @@ export const dynamic = 'force-dynamic';
 export default async function HomePage() {
   const [db, settings]: [EvalDatabase, Awaited<ReturnType<typeof getSettings>>] = await Promise.all([loadDatabase(), getSettings()]);
   const counts = {
-    subjects: db.subjects.length,
+    subjects: db.subjects.filter((s) => s.status === 'published' || !s.status).length,
     items: db.dataset_items.length,
     judgments: db.judgments.length,
   };
@@ -25,7 +25,7 @@ export default async function HomePage() {
         </h1>
         <div className="dash-actions">
           <a href="/ranking" className="btn btn-primary btn-lg">查看完整榜单</a>
-          <a href="/review" className="btn btn-lg">我要参与评测</a>
+          <a href="/rate" className="btn btn-lg">参与评测</a>
         </div>
         <div className="dash-stats">
           <div className="dash-stat"><div className="dash-stat-k">收录对象</div><div className="dash-stat-v">{counts.subjects}</div></div>

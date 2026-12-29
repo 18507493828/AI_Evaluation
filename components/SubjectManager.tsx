@@ -41,11 +41,10 @@ export function SubjectManager({ db, embedded = false }: { db: EvalDatabase; emb
   const [type, setType] = useState<SubjectType>('llm');
   const [form, setForm] = useState<FormState>(emptyForm('llm'));
   const [keyword, setKeyword] = useState('');
-  const [msg, setMsg] = useState('');
   const [err, setErr] = useState('');
   const [busy, setBusy] = useState(false);
   const [enriching, setEnriching] = useState(false);
-  const [enrichSources, setEnrichSources] = useState<Array<{ title: string; url: string }>>([]);
+  const [statusFilter, setStatusFilter] = useState<'all' | 'published' | 'draft' | 'offline'>('all');
 
   const counts = useMemo(() => ({
     llm: db.subjects.filter((s) => s.type === 'llm').length,
@@ -55,19 +54,35 @@ export function SubjectManager({ db, embedded = false }: { db: EvalDatabase; emb
 
   const list = useMemo(() => db.subjects.filter((s) => {
     if (s.type !== type) return false;
+    if (statusFilter !== 'all' && (s.status || 'published') !== statusFilter) return false;
     const q = keyword.trim().toLowerCase();
     return !q || `${s.name}${s.vendor}${s.tags?.join('') || ''}`.toLowerCase().includes(q);
-  }), [db.subjects, type, keyword]);
+  }), [db.subjects, type, keyword, statusFilter]);
 
-  const set = (key: keyof FormState, value: string) => setForm((prev) => ({ ...prev, [key]: value }));
+  async function toggleStatus(subjectId: string, currentStatus: string, subjectName: string) {
+    const next = currentStatus === 'published' ? 'offline' : 'published';
+    try {
+      const res = await fetch(`/api/subjects/${subjectId}`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ status: next }),
+      });
+      if (!res.ok) throw new Error('操作失败');
+      setTimeout(() => window.location.reload(), 300);
+    } catch (e) {
+      setErr(e instanceof Error ? e.message : '操作失败');
+    }
+  }
+
+  const set = (key: keyof FormState, value: string) => {
+    setForm((prev) => ({ ...prev, [key]: value }));
+  };
 
   function switchType(next: SubjectType) {
     setType(next);
     setForm(emptyForm(next));
     setKeyword('');
-    setMsg('');
     setErr('');
-    setEnrichSources([]);
   }
 
   async function enrich() {
@@ -76,7 +91,6 @@ export function SubjectManager({ db, embedded = false }: { db: EvalDatabase; emb
       return;
     }
     setEnriching(true);
-    setMsg('');
     setErr('');
     try {
       const res = await fetch('/api/subjects/enrich', {
@@ -95,9 +109,6 @@ export function SubjectManager({ db, embedded = false }: { db: EvalDatabase; emb
         tags: prev.tags || (data.tags || []).join(', '),
         logo_text: prev.logo_text || data.logo_text || '',
       }));
-      const sources = Array.isArray(data.sources) ? data.sources : [];
-      setEnrichSources(sources);
-      setMsg(`AI 已联网检索 ${sources.length} 条公开来源并补全资料，已填入的字段保持不变，请核对后再保存。`);
     } catch (e) {
       setErr(e instanceof Error ? e.message : '信息补全失败');
     } finally {
@@ -107,7 +118,6 @@ export function SubjectManager({ db, embedded = false }: { db: EvalDatabase; emb
 
   async function submit() {
     setBusy(true);
-    setMsg('');
     setErr('');
     try {
       const res = await fetch('/api/subjects', {
@@ -128,8 +138,7 @@ export function SubjectManager({ db, embedded = false }: { db: EvalDatabase; emb
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || '添加失败');
-      setMsg(`已添加「${form.name}」到${TYPE_LABELS[type]}赛道，列表即将刷新。`);
-      setTimeout(() => window.location.reload(), 700);
+      setTimeout(() => window.location.reload(), 500);
     } catch (e) {
       setErr(e instanceof Error ? e.message : '添加失败');
     } finally {
@@ -141,7 +150,7 @@ export function SubjectManager({ db, embedded = false }: { db: EvalDatabase; emb
     <>
       {!embedded && (
         <div className="section-head" style={{ marginTop: 0 }}>
-          <div><h2>后台管理</h2><p>手动维护大模型、Agent 与开源工具，仅管理员可访问</p></div>
+          <div><h2>后台管理</h2></div>
         </div>
       )}
 
@@ -152,15 +161,6 @@ export function SubjectManager({ db, embedded = false }: { db: EvalDatabase; emb
         <div className="stat"><b>{counts.llm + counts.agent + counts.tool}</b><span>对象总数</span></div>
       </div>
 
-      <div className="tabs">
-        {(['llm', 'agent', 'tool'] as SubjectType[]).map((t) => (
-          <button key={t} className={`tab ${type === t ? 'active' : ''}`} onClick={() => switchType(t)}>
-            添加{TYPE_LABELS[t]}
-          </button>
-        ))}
-      </div>
-
-      {msg && <div className="notice notice-success">{msg}</div>}
       {err && <div className="notice notice-error">{err}</div>}
 
       <div className="card">
@@ -190,49 +190,68 @@ export function SubjectManager({ db, embedded = false }: { db: EvalDatabase; emb
           <div className="field"><label>标识色</label><input type="color" value={form.accent} onChange={(e) => set('accent', e.target.value)} style={{ padding: 3, height: 40 }} /></div>
         </div>
         <div className="field"><label>简介</label><textarea value={form.description} onChange={(e) => set('description', e.target.value)} placeholder="简要说明产品定位与能力" /></div>
-        {enrichSources.length > 0 && (
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginTop: 4 }}>
-            {enrichSources.map((s, i) => (
-              <a key={`${s.url}-${i}`} href={s.url} target="_blank" rel="noreferrer" className="pill pill-gray" style={{ textDecoration: 'none' }}>
-                {s.title}
-              </a>
-            ))}
-          </div>
-        )}
         <button className="btn btn-primary" disabled={busy || !form.name.trim()} onClick={submit}>
           {busy ? '保存中…' : `添加${TYPE_LABELS[type]}`}
         </button>
       </div>
 
       <div className="card" style={{ marginTop: 16 }}>
-        <div className="toolbar" style={{ marginBottom: 14 }}>
+        <div className="toolbar" style={{ marginBottom: 14, flexWrap: 'wrap', gap: 10 }}>
           <div>
             <h3 className="card-title" style={{ marginBottom: 2 }}>{TYPE_LABELS[type]}列表</h3>
             <p className="card-desc" style={{ margin: 0 }}>共 {list.length} 个对象</p>
+          </div>
+          <div className="segment" role="group" aria-label="状态筛选" style={{ marginLeft: 'auto' }}>
+            {([
+              { key: 'all' as const, label: '全部' },
+              { key: 'published' as const, label: '已上架' },
+              { key: 'draft' as const, label: '草稿' },
+              { key: 'offline' as const, label: '已下架' },
+            ]).map((s) => (
+              <button key={s.key} className={statusFilter === s.key ? 'active' : ''} onClick={() => setStatusFilter(s.key)}>
+                {s.label}
+              </button>
+            ))}
           </div>
           <input aria-label="搜索对象" className="search-input" placeholder="搜索名称 / 厂商 / 标签" value={keyword} onChange={(e) => setKeyword(e.target.value)} />
         </div>
         <div className="table-wrap">
           <table>
-            <thead><tr><th>名称</th><th>厂商 / 维护方</th><th>版本</th><th>标签</th></tr></thead>
+            <thead><tr><th>名称</th><th>厂商 / 维护方</th><th>版本</th><th>标签</th><th>状态</th><th>操作</th></tr></thead>
             <tbody>
-              {list.map((s) => (
-                <tr key={s.id} className="row-link" onClick={(e) => { if ((e.target as HTMLElement).closest('a')) return; router.push(`/subject/${s.id}`); }}>
-                  <td>
-                    <div className="subject-cell">
-                      <SubjectLogo subject={s} />
-                      <div>
-                        <a href={`/subject/${s.id}`} className="subject-name">{s.name}</a>
-                        <span className="subject-vendor">{s.tagline}</span>
+              {list.map((s) => {
+                const st = s.status || 'published';
+                return (
+                  <tr key={s.id} className="row-link" onClick={(e) => { if ((e.target as HTMLElement).closest('a, button')) return; router.push(`/subject/${s.id}`); }}>
+                    <td>
+                      <div className="subject-cell">
+                        <SubjectLogo subject={s} />
+                        <div>
+                          <a href={`/subject/${s.id}`} className="subject-name">{s.name}</a>
+                          <span className="subject-vendor">{s.tagline}</span>
+                        </div>
                       </div>
-                    </div>
-                  </td>
-                  <td>{s.vendor}</td>
-                  <td style={{ color: 'var(--muted)' }}>{s.version}</td>
-                  <td>{(s.tags || []).map((t) => <span className="tag" key={t}>{t}</span>)}</td>
-                </tr>
-              ))}
-              {!list.length && <tr><td colSpan={4} style={{ textAlign: 'center', color: 'var(--muted)', padding: 28 }}>暂无符合条件的对象</td></tr>}
+                    </td>
+                    <td>{s.vendor}</td>
+                    <td style={{ color: 'var(--muted)' }}>{s.version}</td>
+                    <td>{(s.tags || []).map((t) => <span className="tag" key={t}>{t}</span>)}</td>
+                    <td>
+                      {st === 'published' && <span className="pill pill-teal">已上架</span>}
+                      {st === 'draft' && <span className="pill pill-gray">草稿</span>}
+                      {st === 'offline' && <span className="pill pill-gray">已下架</span>}
+                    </td>
+                    <td>
+                      <button
+                        className="btn btn-sm"
+                        onClick={(e) => { e.stopPropagation(); toggleStatus(s.id, st, s.name); }}
+                      >
+                        {st === 'published' ? '下架' : '上架'}
+                      </button>
+                    </td>
+                  </tr>
+                );
+              })}
+              {!list.length && <tr><td colSpan={6} style={{ textAlign: 'center', color: 'var(--muted)', padding: 28 }}>暂无符合条件的对象</td></tr>}
             </tbody>
           </table>
         </div>

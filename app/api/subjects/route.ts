@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import { requireUser } from '@/lib/auth';
-import { createSubject, loadDatabase } from '@/lib/repo';
+import { appendAudit, createSubject, loadDatabase } from '@/lib/repo';
 import { TYPE_LABELS, type SubjectType } from '@/lib/types';
 
 export const dynamic = 'force-dynamic';
@@ -30,6 +30,7 @@ export async function POST(req: Request) {
       type,
       tags: Array.isArray(body.tags) ? body.tags : String(body.tags || '').split(/[,，]/).map((s: string) => s.trim()).filter(Boolean),
     });
+    await appendAudit({ actor: auth.user.nickname, action: '创建对象', target: name, detail: `赛道 ${TYPE_LABELS[type]}` });
     return NextResponse.json({ ok: true, subject }, { status: 201 });
   } catch (err) {
     return NextResponse.json({ error: err instanceof Error ? err.message : String(err) }, { status: 500 });

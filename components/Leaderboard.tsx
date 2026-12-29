@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
+import { Fragment, useEffect, useMemo, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { computeLeaderboard } from '@/lib/analytics';
 import {
@@ -69,6 +69,7 @@ export function Leaderboard({
   const [innerPeriod, setInnerPeriod] = useState<PeriodKey>(initialPeriod ?? 'all');
   const [keyword, setKeyword] = useState('');
   const [page, setPage] = useState(1);
+  const [expanded, setExpanded] = useState<string | null>(null);
   const period = controlledPeriod ?? innerPeriod;
   const setPeriod = onPeriodChange ?? setInnerPeriod;
 
@@ -241,36 +242,83 @@ export function Leaderboard({
                 const s = subjectsById.get(r.subject_id)!;
                 const delta = r.rank_delta;
                 const rankNo = offset + idx;
+                const isOpen = expanded === r.subject_id;
+                const subjectJudgments = db.judgments.filter((j) => j.subject_id === r.subject_id);
+                const aiSummary = subjectJudgments.find((j) => j.source_type === 'ai_auto');
                 return (
-                  <tr key={r.subject_id} className="row-link" onClick={(e) => { if ((e.target as HTMLElement).closest('a')) return; router.push(`/subject/${s.id}`); }}>
-                    <td data-label="">
-                      <span className={`rank ${rankNo === 0 ? 'r1' : rankNo === 1 ? 'r2' : rankNo === 2 ? 'r3' : ''}`}>{rankNo + 1}</span>
-                      {showDelta && delta !== 0 && (
-                        <span className={`rank-delta ${delta > 0 ? 'up' : 'down'}`} title={delta > 0 ? `上升 ${delta} 名` : `下降 ${-delta} 名`}>
-                          {delta > 0 ? `↑${delta}` : `↓${-delta}`}
-                        </span>
-                      )}
-                    </td>
-                    <td data-label="">
-                      <div className="subject-cell">
-                        <SubjectLogo subject={s} />
-                        <div>
-                          <a href={`/subject/${s.id}`} className="subject-name">{s.name}</a>
-                          <span className="subject-vendor">
-                            {s.vendor}
-                            {source !== 'public' && (s.type === 'tool'
-                              ? <> · <ToolRepoCompact subject={s} judgments={db.judgments.filter((j) => j.subject_id === s.id)} /></>
-                              : s.tagline && <> · {s.tagline}</>)}
+                  <Fragment key={r.subject_id}>
+                    <tr className={`row-link ${isOpen ? 'row-expanded' : ''}`} onClick={(e) => { if ((e.target as HTMLElement).closest('a')) return; setExpanded(isOpen ? null : r.subject_id); }}>
+                      <td data-label="">
+                        <span className={`rank ${rankNo === 0 ? 'r1' : rankNo === 1 ? 'r2' : rankNo === 2 ? 'r3' : ''}`}>{rankNo + 1}</span>
+                        {showDelta && delta !== 0 && (
+                          <span className={`rank-delta ${delta > 0 ? 'up' : 'down'}`} title={delta > 0 ? `上升 ${delta} 名` : `下降 ${-delta} 名`}>
+                            {delta > 0 ? `↑${delta}` : `↓${-delta}`}
                           </span>
-                        </div>
-                      </div>
-                    </td>
-                    {dims.map((d) => (
-                      <td key={d.key} data-label={DIMENSION_LABELS[d.key] || d.key} className="board-num" style={d.key === metric ? { color: 'var(--accent)' } : undefined}>
-                        <b>{r.dimensions[d.key]?.toFixed(1) ?? '-'}</b>
+                        )}
                       </td>
-                    ))}
-                  </tr>
+                      <td data-label="">
+                        <div className="subject-cell">
+                          <SubjectLogo subject={s} />
+                          <div>
+                            <a href={`/subject/${s.id}`} className="subject-name">{s.name}</a>
+                            <span className="subject-vendor">
+                              {s.vendor}
+                              {source !== 'public' && (s.type === 'tool'
+                                ? <> · <ToolRepoCompact subject={s} judgments={db.judgments.filter((j) => j.subject_id === s.id)} /></>
+                                : s.tagline && <> · {s.tagline}</>)}
+                            </span>
+                          </div>
+                        </div>
+                      </td>
+                      {dims.map((d) => (
+                        <td key={d.key} data-label={DIMENSION_LABELS[d.key] || d.key} className="board-num" style={d.key === metric ? { color: 'var(--accent)' } : undefined}>
+                          <b>{r.dimensions[d.key]?.toFixed(1) ?? '-'}</b>
+                        </td>
+                      ))}
+                    </tr>
+                    {isOpen && (
+                      <tr className="row-detail">
+                        <td colSpan={2 + dims.length} style={{ padding: '14px 16px', background: 'var(--bg-soft)' }}>
+                          <div style={{ display: 'flex', gap: 24, flexWrap: 'wrap', alignItems: 'flex-start' }}>
+                            <div style={{ flex: '1 1 280px', minWidth: 280 }}>
+                              <div style={{ fontSize: 13, fontWeight: 600, marginBottom: 10 }}>五维得分明细</div>
+                              {dims.map((d) => {
+                                const val = r.dimensions[d.key];
+                                const pct = val != null ? Math.min(100, Math.max(0, val)) : 0;
+                                return (
+                                  <div key={d.key} style={{ marginBottom: 8 }}>
+                                    <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 12, marginBottom: 3 }}>
+                                      <span style={{ color: 'var(--muted)' }}>{DIMENSION_LABELS[d.key] || d.key}</span>
+                                      <b style={{ fontFamily: 'var(--mono, monospace)' }}>{val?.toFixed(1) ?? '—'}</b>
+                                    </div>
+                                    <div style={{ height: 6, borderRadius: 3, background: 'var(--line-soft)', overflow: 'hidden' }}>
+                                      <div style={{ height: '100%', width: `${pct}%`, borderRadius: 3, background: d.key === metric ? 'var(--accent)' : 'var(--blue)', transition: 'width .3s' }} />
+                                    </div>
+                                  </div>
+                                );
+                              })}
+                              <div style={{ fontSize: 12, color: 'var(--muted)', marginTop: 8 }}>
+                                样本数 {r.sample_count} · 置信度 {r.confidence === 'high' ? '高' : r.confidence === 'medium' ? '中' : '低'}
+                                {r.avg_latency_ms > 0 && <> · 平均延迟 {(r.avg_latency_ms / 1000).toFixed(1)}s</>}
+                                {r.avg_cost_cny > 0 && <> · 单次成本 ¥{r.avg_cost_cny.toFixed(4)}</>}
+                              </div>
+                            </div>
+                            <div style={{ flex: '1 1 280px', minWidth: 280 }}>
+                              <div style={{ fontSize: 13, fontWeight: 600, marginBottom: 8 }}>AI 测评摘要</div>
+                              <p style={{ fontSize: 12.5, color: 'var(--muted)', lineHeight: 1.75, margin: 0, maxHeight: 120, overflow: 'hidden' }}>
+                                {aiSummary?.rationale || '暂无 AI 测评摘要'}
+                              </p>
+                              <div style={{ display: 'flex', gap: 8, marginTop: 12, flexWrap: 'wrap' }}>
+                                <a href={`/subject/${s.id}`} className="btn btn-sm btn-primary">查看完整评测 →</a>
+                                <a href={`/subject/${s.id}`} className="btn btn-sm">我要评分</a>
+                                <a href={`/compare?track=${s.type}&left=${s.id}`} className="btn btn-sm">加入对比</a>
+                              </div>
+                            </div>
+                          </div>
+                        </td>
+                      </tr>
+                    )}
+                  </Fragment>
                 );
               })}
               {!filtered.length && <tr><td colSpan={2 + dims.length} style={{ textAlign: 'center', color: 'var(--muted)', padding: 28 }}>暂无符合条件的测评数据</td></tr>}

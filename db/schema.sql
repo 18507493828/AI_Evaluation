@@ -13,6 +13,7 @@ CREATE TABLE IF NOT EXISTS subject (
   accent VARCHAR(32) NOT NULL DEFAULT '#2563eb',
   tags JSON,
   website VARCHAR(255) NOT NULL DEFAULT '',
+  status ENUM('published','draft','offline') NOT NULL DEFAULT 'published',
   created_at DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
   INDEX idx_subject_type (type)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
@@ -170,6 +171,18 @@ CREATE TABLE IF NOT EXISTS subject_feedback (
   nickname VARCHAR(40) NOT NULL,
   pros TEXT,
   cons TEXT,
+  status ENUM('pending','approved','rejected') NOT NULL DEFAULT 'pending',
   created_at DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
-  INDEX idx_feedback_subject (subject_id, created_at)
+  INDEX idx_feedback_subject (subject_id, created_at),
+  INDEX idx_feedback_status (status)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+CREATE TABLE IF NOT EXISTS audit_log (
+  id VARCHAR(64) PRIMARY KEY,
+  actor VARCHAR(120) NOT NULL,
+  action VARCHAR(120) NOT NULL,
+  target VARCHAR(255) NOT NULL DEFAULT '',
+  detail TEXT,
+  created_at DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+  INDEX idx_audit_created (created_at)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;

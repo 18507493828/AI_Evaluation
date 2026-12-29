@@ -4,11 +4,11 @@ import type { Judgment, Subject } from '@/lib/types';
 export function ToolRepoCompact({ subject, judgments }: { subject: Subject; judgments: Judgment[] }) {
   const meta = getToolRepoMeta(subject.description, judgments.filter((j) => j.source_type === 'public'));
   return (
-    <div className="tool-repo-compact">
+    <span className="tool-repo-compact">
       <span className="tool-repo-intro">{subject.tagline}</span>
       <span className="repo-chip">★ {formatCount(meta.stars)}</span>
       <span className="repo-chip">⑂ {formatCount(meta.forks)}</span>
-    </div>
+    </span>
   );
 }
 

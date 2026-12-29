@@ -256,8 +256,12 @@ export function Leaderboard({
                         <SubjectLogo subject={s} />
                         <div>
                           <a href={`/subject/${s.id}`} className="subject-name">{s.name}</a>
-                          <span className="subject-vendor">{s.vendor} · {s.version}</span>
-                          {s.type === 'tool' && <ToolRepoCompact subject={s} judgments={db.judgments.filter((j) => j.subject_id === s.id)} />}
+                          <span className="subject-vendor">
+                            {s.vendor}
+                            {source !== 'public' && (s.type === 'tool'
+                              ? <> · <ToolRepoCompact subject={s} judgments={db.judgments.filter((j) => j.subject_id === s.id)} /></>
+                              : s.tagline && <> · {s.tagline}</>)}
+                          </span>
                         </div>
                       </div>
                     </td>

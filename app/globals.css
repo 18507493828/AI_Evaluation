@@ -1136,3 +1136,9 @@ body { overflow-wrap: break-word; }
   .repo-stats { grid-template-columns: repeat(2, 1fr); }
   .tool-repo-intro { width: 100%; }
 }
+.subject-tagline { margin-top: 4px; color: var(--muted); font-size: 11px; line-height: 1.5; max-width: 460px; overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; }
+.tool-repo-intro { display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
+.subject-vendor { display: block; max-width: 460px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tool-repo-compact { display: inline; margin: 0; }
+.tool-repo-intro { display: inline; max-width: none; }
+.repo-chip { display: inline-block; margin-left: 4px; }

@@ -12,7 +12,7 @@ export const dynamic = 'force-dynamic';
 type SearchParams = Promise<Record<string, string | string[] | undefined>>;
 
 export default async function RankingPage({ searchParams }: { searchParams: SearchParams }) {
-  const [db, settings, params] = await Promise.all([loadDatabase(), getSettings(), searchParams]);
+  const [db, settings, params] = await Promise.all([loadDatabase({ forBoards: true }), getSettings(), searchParams]);
   const first = (value: string | string[] | undefined) => (Array.isArray(value) ? value[0] : value);
 
   const typeParam = first(params.type);

@@ -4,7 +4,7 @@ import { getSettings, loadDatabase } from '@/lib/repo';
 export const dynamic = 'force-dynamic';
 
 export default async function ComparePage() {
-  const [db, settings] = await Promise.all([loadDatabase(), getSettings()]);
+  const [db, settings] = await Promise.all([loadDatabase({ forBoards: true }), getSettings()]);
   return (
     <>
       <div className="section-head" style={{ marginTop: 0 }}>

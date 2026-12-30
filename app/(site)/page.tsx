@@ -6,7 +6,7 @@ import Link from 'next/link';
 export const dynamic = 'force-dynamic';
 
 export default async function HomePage() {
-  const [db, settings]: [EvalDatabase, Awaited<ReturnType<typeof getSettings>>] = await Promise.all([loadDatabase(), getSettings()]);
+  const [db, settings]: [EvalDatabase, Awaited<ReturnType<typeof getSettings>>] = await Promise.all([loadDatabase({ forBoards: true }), getSettings()]);
   const counts = {
     subjects: db.subjects.filter((s) => s.status === 'published' || !s.status).length,
     items: db.dataset_items.length,

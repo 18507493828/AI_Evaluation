@@ -31,7 +31,7 @@ let writeChain: Promise<unknown> = Promise.resolve();
 
 /** 数据库读缓存：避免每次页面请求全量查询 10 张表 */
 const DB_CACHE_TTL_MS = 30_000;
-let dbCache: { db: EvalDatabase; slim: EvalDatabase; at: number } | null = null;
+let dbCache: { db: EvalDatabase; slim: EvalDatabase; board: EvalDatabase; at: number } | null = null;
 
 export function invalidateDatabaseCache(): void {
   dbCache = null;
@@ -120,13 +120,15 @@ async function saveDemoDb(db: EvalDatabase): Promise<void> {
   await fs.writeFile(DEMO_FILE, JSON.stringify(db, null, 2), 'utf8');
 }
 
-export async function loadDatabase(opts?: { includeOutputs?: boolean }): Promise<EvalDatabase> {
+export async function loadDatabase(opts?: { includeOutputs?: boolean; forBoards?: boolean }): Promise<EvalDatabase> {
   if (!isMySqlEnabled()) {
     throw new Error('必须配置数据库环境变量（DB_HOST、DB_NAME、DB_USER）才能运行项目。如需初始化数据库，请运行 npm run db:init');
   }
 
   if (dbCache && Date.now() - dbCache.at < DB_CACHE_TTL_MS) {
-    return opts?.includeOutputs ? dbCache.db : dbCache.slim;
+    if (opts?.includeOutputs) return dbCache.db;
+    if (opts?.forBoards) return dbCache.board;
+    return dbCache.slim;
   }
 
   const [subjects, datasets, dataset_items, runs, run_items, judgments, scores, review_tasks, feedbacks, audit_logs] =
@@ -170,8 +172,35 @@ export async function loadDatabase(opts?: { includeOutputs?: boolean }): Promise
   };
   // 默认剥离 run_item.output_text（约 1MB+），仅详情页等需要时通过 includeOutputs 取回，减小 RSC 传输体积
   const slim: EvalDatabase = { ...db, run_items: db.run_items.map((r) => ({ ...r, output_text: '' })) };
-  dbCache = { db, slim, at: Date.now() };
-  return opts?.includeOutputs ? db : slim;
+  // 榜单页专用：human 判分的理由/判分者名、evidence_url、run_item 冗余字段、反馈/审计/盲测任务均不下发，
+  // 公共与 AI 判分的 rationale 需保留（工具仓库信息提取、榜单展开摘要用）
+  const board: EvalDatabase = {
+    ...slim,
+    judgments: db.judgments.map((j) => ({
+      ...j,
+      rationale: j.source_type === 'human' ? '' : j.rationale,
+      evidence_url: '',
+      judge_name: '',
+      confidence: null,
+    })),
+    run_items: db.run_items.map((r) => ({
+      ...r,
+      output_text: '',
+      trace_url: '',
+      prompt_tokens: 0,
+      completion_tokens: 0,
+      error_message: '',
+      created_at: '',
+    })),
+    runs: [],
+    review_tasks: [],
+    feedbacks: [],
+    audit_logs: [],
+  };
+  dbCache = { db, slim, board, at: Date.now() };
+  if (opts?.includeOutputs) return db;
+  if (opts?.forBoards) return board;
+  return slim;
 }
 
 function mutateDemo(fn: (db: EvalDatabase) => void): Promise<void> {

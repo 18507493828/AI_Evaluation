@@ -5,7 +5,7 @@ import { getSettings, loadDatabase } from '@/lib/repo';
 export const dynamic = 'force-dynamic';
 
 export default async function RatePage() {
-  const [db, settings, user] = await Promise.all([loadDatabase(), getSettings(), getCurrentUser()]);
+  const [db, settings, user] = await Promise.all([loadDatabase({ forBoards: true }), getSettings(), getCurrentUser()]);
   return (
     <>
       <div className="section-head" style={{ marginTop: 0 }}>

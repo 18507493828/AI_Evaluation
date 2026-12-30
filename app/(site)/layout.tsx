@@ -1,4 +1,5 @@
 import { Nav } from '@/components/Nav';
+import { BackgroundRevalidate } from '@/components/BackgroundRevalidate';
 import { RouteTransition } from '@/components/RouteTransition';
 import { getCurrentUser, isDevLoginEnabled } from '@/lib/auth';
 import Link from 'next/link';
@@ -22,6 +23,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
         </div>
       </header>
       <RouteTransition>{children}</RouteTransition>
+      <BackgroundRevalidate />
       <footer className="footer">
         <div className="footer-inner">
           <span>AI 测评站</span>

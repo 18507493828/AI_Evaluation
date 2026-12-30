@@ -31,7 +31,7 @@ let writeChain: Promise<unknown> = Promise.resolve();
 
 /** 数据库读缓存：避免每次页面请求全量查询 10 张表 */
 const DB_CACHE_TTL_MS = 30_000;
-let dbCache: { db: EvalDatabase; at: number } | null = null;
+let dbCache: { db: EvalDatabase; slim: EvalDatabase; at: number } | null = null;
 
 export function invalidateDatabaseCache(): void {
   dbCache = null;
@@ -120,13 +120,13 @@ async function saveDemoDb(db: EvalDatabase): Promise<void> {
   await fs.writeFile(DEMO_FILE, JSON.stringify(db, null, 2), 'utf8');
 }
 
-export async function loadDatabase(): Promise<EvalDatabase> {
+export async function loadDatabase(opts?: { includeOutputs?: boolean }): Promise<EvalDatabase> {
   if (!isMySqlEnabled()) {
     throw new Error('必须配置数据库环境变量（DB_HOST、DB_NAME、DB_USER）才能运行项目。如需初始化数据库，请运行 npm run db:init');
   }
 
   if (dbCache && Date.now() - dbCache.at < DB_CACHE_TTL_MS) {
-    return dbCache.db;
+    return opts?.includeOutputs ? dbCache.db : dbCache.slim;
   }
 
   const [subjects, datasets, dataset_items, runs, run_items, judgments, scores, review_tasks, feedbacks, audit_logs] =
@@ -168,8 +168,10 @@ export async function loadDatabase(): Promise<EvalDatabase> {
     feedbacks: feedbacks as unknown as SubjectFeedback[],
     audit_logs: audit_logs as unknown as AuditLog[],
   };
-  dbCache = { db, at: Date.now() };
-  return db;
+  // 默认剥离 run_item.output_text（约 1MB+），仅详情页等需要时通过 includeOutputs 取回，减小 RSC 传输体积
+  const slim: EvalDatabase = { ...db, run_items: db.run_items.map((r) => ({ ...r, output_text: '' })) };
+  dbCache = { db, slim, at: Date.now() };
+  return opts?.includeOutputs ? db : slim;
 }
 
 function mutateDemo(fn: (db: EvalDatabase) => void): Promise<void> {

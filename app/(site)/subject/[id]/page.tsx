@@ -13,7 +13,7 @@ export const dynamic = 'force-dynamic';
 
 export default async function SubjectPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  const db = await loadDatabase();
+  const db = await loadDatabase({ includeOutputs: true });
   const user = await getCurrentUser();
   const subject = db.subjects.find((s) => s.id === id);
   if (!subject) notFound();

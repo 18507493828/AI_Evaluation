@@ -11,7 +11,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
     <>
       <header className="topbar">
         <div className="topbar-inner">
-          <Link href="/" className="brand" prefetch={false}>
+          <Link href="/" className="brand">
             <span className="brand-mark">AI</span>
             <span>
               AI 测评站
@@ -26,10 +26,10 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
         <div className="footer-inner">
           <span>AI 测评站</span>
           <span className="footer-links">
-            <Link href="/ranking" prefetch={false}>完整榜单</Link>
-            <Link href="/community" prefetch={false}>社区实评</Link>
-            <Link href="/compare" prefetch={false}>对象对比</Link>
-            <Link href="/reports" prefetch={false}>分析报告</Link>
+            <Link href="/ranking">完整榜单</Link>
+            <Link href="/community">社区实评</Link>
+            <Link href="/compare">对象对比</Link>
+            <Link href="/reports">分析报告</Link>
           </span>
         </div>
       </footer>

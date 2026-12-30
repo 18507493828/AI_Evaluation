@@ -1,4 +1,5 @@
 import { createHash, randomBytes, scryptSync, timingSafeEqual } from 'node:crypto';
+import { cache } from 'react';
 import { cookies } from 'next/headers';
 import { createSessionRecord, createUser, deleteSessionRecord, findSessionUser, findUserByPhone, findUsersByNickname } from './repo';
 import type { AuthUser } from './types';
@@ -61,12 +62,13 @@ export async function createSession(userId: string): Promise<void> {
   });
 }
 
-export async function getCurrentUser(): Promise<AuthUser | null> {
+/** React cache：同一请求内 layout 与页面重复调用时只查一次会话 */
+export const getCurrentUser = cache(async (): Promise<AuthUser | null> => {
   const store = await cookies();
   const token = store.get(COOKIE_NAME)?.value;
   if (!token) return null;
   return findSessionUser(hashToken(token));
-}
+});
 
 export async function destroySession(): Promise<void> {
   const store = await cookies();

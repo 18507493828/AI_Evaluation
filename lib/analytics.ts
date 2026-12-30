@@ -175,13 +175,19 @@ export function computeLeaderboard(
   const weightMap = { ...defaultWeights, ...(weights || {}) };
   const dimKeys = new Set(DIMENSIONS_BY_TYPE[subjectType].map((d) => d.key));
   const runItemsById = new Map(db.run_items.map((r) => [r.id, r]));
+  const judgmentsBySubject = new Map<string, Judgment[]>();
+  for (const j of db.judgments) {
+    const arr = judgmentsBySubject.get(j.subject_id);
+    if (arr) arr.push(j);
+    else judgmentsBySubject.set(j.subject_id, [j]);
+  }
 
   const subjects = db.subjects.filter((s) => s.type === subjectType && (s.status === 'published' || !s.status));
 
   const buildRows = (startMs: number | null, endMs: number | null): Map<string, { agg: SubjectAgg; metric: number | null }> => {
     const out = new Map<string, { agg: SubjectAgg; metric: number | null }>();
     for (const subject of subjects) {
-      const allForSubject = db.judgments.filter((j) => j.subject_id === subject.id);
+      const allForSubject = judgmentsBySubject.get(subject.id) || [];
       const hasPublic = allForSubject.some((j) => j.source_type === 'public');
       const pool = allForSubject;
 

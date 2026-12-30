@@ -1241,3 +1241,15 @@ body { overflow-wrap: break-word; }
 /* 评测中心已评测卡片 */
 .rate-item-done { opacity: 0.75; }
 .rate-item-done .subject-name { color: var(--muted); }
+
+/* 路由加载骨架屏 */
+.page-loading { padding: 8px 0 24px; }
+.sk {
+  border-radius: 10px;
+  background: linear-gradient(90deg, #f1efec 25%, #e8e5e0 50%, #f1efec 75%);
+  background-size: 200% 100%;
+  animation: sk-shimmer 1.2s linear infinite;
+}
+.sk-line { height: 30px; }
+@keyframes sk-shimmer { to { background-position: -200% 0; } }
+@media (prefers-reduced-motion: reduce) { .sk { animation: none; } }

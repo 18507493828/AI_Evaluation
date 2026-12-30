@@ -125,6 +125,15 @@ export function Leaderboard({
     [db, type, source, period, metric, settings]
   );
   const subjectsById = useMemo(() => new Map(db.subjects.map((s) => [s.id, s])), [db.subjects]);
+  const judgmentsBySubject = useMemo(() => {
+    const m = new Map<string, typeof db.judgments>();
+    for (const j of db.judgments) {
+      const arr = m.get(j.subject_id);
+      if (arr) arr.push(j);
+      else m.set(j.subject_id, [j]);
+    }
+    return m;
+  }, [db.judgments]);
   const filtered = rows.filter((r) => {
     const s = subjectsById.get(r.subject_id);
     return !keyword || `${s?.name || ''}${s?.vendor || ''}${s?.tags?.join('') || ''}`.toLowerCase().includes(keyword.toLowerCase());
@@ -244,7 +253,7 @@ export function Leaderboard({
                 const delta = r.rank_delta;
                 const rankNo = offset + idx;
                 const isOpen = expanded === r.subject_id;
-                const subjectJudgments = db.judgments.filter((j) => j.subject_id === r.subject_id);
+                const subjectJudgments = judgmentsBySubject.get(r.subject_id) || [];
                 const aiSummary = subjectJudgments.find((j) => j.source_type === 'ai_auto');
                 return (
                   <Fragment key={r.subject_id}>
@@ -265,7 +274,7 @@ export function Leaderboard({
                             <span className="subject-vendor">
                               {s.vendor}
                               {source !== 'public' && (s.type === 'tool'
-                                ? <> · <ToolRepoCompact subject={s} judgments={db.judgments.filter((j) => j.subject_id === s.id)} /></>
+                                ? <> · <ToolRepoCompact subject={s} judgments={judgmentsBySubject.get(s.id) || []} /></>
                                 : s.tagline && <> · {s.tagline}</>)}
                             </span>
                           </div>

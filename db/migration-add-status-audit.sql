@@ -1,17 +1,17 @@
--- 数据库迁移脚本：添加 subject.status、subject_feedback.status、audit_log 表
--- 对已有数据，status 默认设为 published / pending
+-- 数据库迁移脚本：添加 subject.status、audit_log 表，删除 subject_feedback.status
+-- 评论默认可见，不需要审核流程
 
 -- 1. subject 表加 status 列
 ALTER TABLE subject
   ADD COLUMN IF NOT EXISTS status ENUM('published','draft','offline') NOT NULL DEFAULT 'published';
 
--- 2. subject_feedback 表加 status 列
+-- 2. subject_feedback 表删除 status 列（评论默认可见，不再需要审核）
 ALTER TABLE subject_feedback
-  ADD COLUMN IF NOT EXISTS status ENUM('pending','approved','rejected') NOT NULL DEFAULT 'pending';
+  DROP COLUMN IF EXISTS status;
 
--- 3. 给 subject_feedback.status 加索引
+-- 3. 删除 subject_feedback.status 索引（如果存在）
 ALTER TABLE subject_feedback
-  ADD INDEX IF NOT EXISTS idx_feedback_status (status);
+  DROP INDEX IF EXISTS idx_feedback_status;
 
 -- 4. 创建 audit_log 表
 CREATE TABLE IF NOT EXISTS audit_log (

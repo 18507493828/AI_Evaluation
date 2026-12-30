@@ -190,7 +190,6 @@ export interface SubjectFeedback {
   nickname: string;
   pros: string;
   cons: string;
-  status: 'pending' | 'approved' | 'rejected';
   created_at: string;
 }
 

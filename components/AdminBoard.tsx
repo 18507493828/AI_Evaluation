@@ -53,11 +53,11 @@ const ADMIN_TABS: Array<{
   },
   {
     key: 'reviews',
-    label: '反馈审核',
-    icon: '审',
-    menuDesc: '用户反馈审核',
-    count: (db) => (db.feedbacks || []).filter((f) => !f.status || f.status === 'pending').length,
-    unit: '条待审',
+    label: '内容管理',
+    icon: '评',
+    menuDesc: '评论管理',
+    count: (db) => (db.feedbacks || []).length,
+    unit: '条评论',
   },
   {
     key: 'config',
@@ -444,7 +444,6 @@ function DashboardPanel({ db, settings }: { db: EvalDatabase; settings: AppSetti
   const humanCount = db.judgments.filter((j) => j.source_type === 'human').length;
   const publicCount = db.judgments.filter((j) => j.source_type === 'public').length;
   const feedbackCount = (db.feedbacks || []).length;
-  const pendingFeedbacks = (db.feedbacks || []).filter((f) => !(f as any).status || (f as any).status === 'pending').length;
 
   const top5 = useMemo(() => {
     const out: Array<{ subject: EvalDatabase['subjects'][number]; score: number; type: SubjectType }> = [];
@@ -477,10 +476,6 @@ function DashboardPanel({ db, settings }: { db: EvalDatabase; settings: AppSetti
     return out;
   }, [db, settings]);
 
-  const pendingReviews = useMemo(() => {
-    return (db.feedbacks || []).filter((f) => !(f as any).status || (f as any).status === 'pending');
-  }, [db.feedbacks]);
-
   return (
     <>
       {/* KPI */}
@@ -488,8 +483,8 @@ function DashboardPanel({ db, settings }: { db: EvalDatabase; settings: AppSetti
         <div className="stat"><b>{db.subjects.filter((s) => s.status === 'published' || !s.status).length}</b><span>已上架对象</span></div>
         <div className="stat"><b>{db.dataset_items.length}</b><span>题库题目</span></div>
         <div className="stat"><b>{db.judgments.length}</b><span>判分记录</span></div>
-        <div className="stat" style={{ color: pendingFeedbacks > 0 ? 'var(--orange)' : undefined }}>
-          <b>{pendingFeedbacks}</b><span>待审反馈</span>
+        <div className="stat">
+          <b>{feedbackCount}</b><span>用户评论</span>
         </div>
       </div>
 
@@ -586,10 +581,10 @@ function DashboardPanel({ db, settings }: { db: EvalDatabase; settings: AppSetti
         <div className="grid-3" style={{ marginTop: 12 }}>
           <div style={{ padding: 14, borderRadius: 10, border: '1px solid var(--line-soft)', background: 'var(--surface-soft)' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 6 }}>
-              <span style={{ fontSize: 13, fontWeight: 600 }}>待审反馈</span>
-              <b style={{ fontSize: 18 }}>{pendingFeedbacks}</b>
+              <span style={{ fontSize: 13, fontWeight: 600 }}>用户评论</span>
+              <b style={{ fontSize: 18 }}>{feedbackCount}</b>
             </div>
-            <p style={{ fontSize: 12, color: 'var(--muted)', marginBottom: 8 }}>用户反馈需审核后才在前台展示</p>
+            <p style={{ fontSize: 12, color: 'var(--muted)', marginBottom: 8 }}>开发者提交的优缺点反馈</p>
           </div>
           <div style={{ padding: 14, borderRadius: 10, border: '1px solid var(--line-soft)', background: 'var(--surface-soft)' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 6 }}>
@@ -667,33 +662,37 @@ function AuditPanel({ db }: { db: EvalDatabase }) {
   );
 }
 
-/* ============================= 反馈审核面板 ============================= */
+/* ============================= 内容管理面板 ============================= */
 
 function ReviewsPanel({ db }: { db: EvalDatabase }) {
-  const [filter, setFilter] = useState<'pending' | 'approved' | 'rejected'>('pending');
+  const [keyword, setKeyword] = useState('');
   const [busy, setBusy] = useState(false);
-
-  const allFeedbacks = db.feedbacks || [];
-  const counts = {
-    pending: allFeedbacks.filter((f) => !f.status || f.status === 'pending').length,
-    approved: allFeedbacks.filter((f) => f.status === 'approved').length,
-    rejected: allFeedbacks.filter((f) => f.status === 'rejected').length,
-  };
-  const shown = allFeedbacks.filter((f) => {
-    const st = f.status || 'pending';
-    return st === filter;
-  }).sort((a, b) => a.created_at < b.created_at ? 1 : -1);
 
   const subjectsById = useMemo(() => new Map(db.subjects.map((s) => [s.id, s])), [db.subjects]);
 
-  async function setStatus(feedbackId: string, status: 'approved' | 'rejected', subjectName: string) {
+  const allFeedbacks = db.feedbacks || [];
+  const shown = useMemo(() => {
+    const kw = keyword.trim().toLowerCase();
+    return [...allFeedbacks]
+      .sort((a, b) => (a.created_at < b.created_at ? 1 : -1))
+      .filter((f) => {
+        if (!kw) return true;
+        const sName = subjectsById.get(f.subject_id)?.name || '';
+        return `${f.nickname} ${sName} ${f.pros} ${f.cons}`.toLowerCase().includes(kw);
+      });
+  }, [allFeedbacks, keyword, subjectsById]);
+
+  async function remove(feedbackId: string, subjectName: string) {
+    if (!window.confirm(`确认删除这条评论？此操作不可恢复。`)) return;
     setBusy(true);
     try {
-      await fetch(`/api/feedbacks/${feedbackId}`, {
-        method: 'PATCH',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ status }),
-      });
+      const res = await fetch(`/api/feedbacks/${feedbackId}`, { method: 'DELETE' });
+      if (!res.ok) {
+        const data = await res.json();
+        alert(data.error || '删除失败');
+        setBusy(false);
+        return;
+      }
       setTimeout(() => window.location.reload(), 300);
     } catch {
       setBusy(false);
@@ -704,25 +703,24 @@ function ReviewsPanel({ db }: { db: EvalDatabase }) {
     <>
       <div className="section-head" style={{ marginTop: 0 }}>
         <div>
-          <h2>反馈审核</h2>
+          <h2>内容管理</h2>
         </div>
       </div>
 
-      <div className="segment" role="group" aria-label="审核状态" style={{ marginBottom: 16 }}>
-        <button className={filter === 'pending' ? 'active' : ''} onClick={() => setFilter('pending')}>
-          待审核 {counts.pending}
-        </button>
-        <button className={filter === 'approved' ? 'active' : ''} onClick={() => setFilter('approved')}>
-          已通过 {counts.approved}
-        </button>
-        <button className={filter === 'rejected' ? 'active' : ''} onClick={() => setFilter('rejected')}>
-          已驳回 {counts.rejected}
-        </button>
+      <div className="toolbar" style={{ marginBottom: 14 }}>
+        <input
+          aria-label="搜索评论"
+          className="search-input"
+          placeholder="搜索评论人 / 对象 / 内容"
+          value={keyword}
+          onChange={(e) => setKeyword(e.target.value)}
+        />
+        <span className="picker-count">共 {shown.length} 条评论</span>
       </div>
 
       {!shown.length ? (
         <div className="card" style={{ textAlign: 'center', color: 'var(--muted)', padding: 40 }}>
-          {filter === 'pending' ? '没有待审核的反馈' : filter === 'approved' ? '还没有通过的反馈' : '没有被驳回的反馈'}
+          暂无评论
         </div>
       ) : (
         <div style={{ display: 'grid', gap: 10 }}>
@@ -735,7 +733,17 @@ function ReviewsPanel({ db }: { db: EvalDatabase }) {
                     <b style={{ fontSize: 13 }}>{f.nickname}</b>
                     <span className="pill pill-gray">{subject?.name || f.subject_id}</span>
                   </div>
-                  <span style={{ fontSize: 12, color: 'var(--muted)' }}>{f.created_at.slice(0, 16)}</span>
+                  <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
+                    <span style={{ fontSize: 12, color: 'var(--muted)' }}>{f.created_at.slice(0, 16)}</span>
+                    <button
+                      className="btn btn-sm"
+                      disabled={busy}
+                      onClick={() => remove(f.id, subject?.name || '')}
+                      style={{ color: '#dc2626', borderColor: '#fecaca' }}
+                    >
+                      删除
+                    </button>
+                  </div>
                 </div>
                 {f.pros && (
                   <div style={{ marginBottom: 6 }}>
@@ -744,19 +752,9 @@ function ReviewsPanel({ db }: { db: EvalDatabase }) {
                   </div>
                 )}
                 {f.cons && (
-                  <div style={{ marginBottom: 8 }}>
+                  <div>
                     <span className="pill pill-gray" style={{ marginRight: 6, background: '#fef2f2', color: '#dc2626' }}>缺点</span>
                     <span style={{ fontSize: 13, color: 'var(--ink-2)' }}>{f.cons}</span>
-                  </div>
-                )}
-                {filter === 'pending' && (
-                  <div style={{ display: 'flex', gap: 8 }}>
-                    <button className="btn btn-sm btn-primary" disabled={busy} onClick={() => setStatus(f.id, 'approved', subject?.name || '')}>
-                      通过
-                    </button>
-                    <button className="btn btn-sm" disabled={busy} onClick={() => setStatus(f.id, 'rejected', subject?.name || '')}>
-                      驳回
-                    </button>
                   </div>
                 )}
               </div>

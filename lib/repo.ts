@@ -150,7 +150,7 @@ export async function loadDatabase(): Promise<EvalDatabase> {
     })) as unknown as RunItem[],
     judgments: judgments.map((r) => ({ ...r, total_score: Number(r.total_score), confidence: r.confidence === null ? null : Number(r.confidence), scores: scoreMap.get(String(r.id)) || [] })) as unknown as Judgment[],
     review_tasks: review_tasks.map((r) => ({ ...r, note: r.note ?? '', reviewer: r.reviewer ?? '' })) as unknown as ReviewTask[],
-    feedbacks: feedbacks.map((r) => ({ ...r, status: (r.status as SubjectFeedback['status']) || 'pending' })) as unknown as SubjectFeedback[],
+    feedbacks: feedbacks as unknown as SubjectFeedback[],
     audit_logs: audit_logs as unknown as AuditLog[],
   };
 }
@@ -570,13 +570,12 @@ export async function createFeedback(input: {
     nickname: input.nickname,
     pros: input.pros,
     cons: input.cons,
-    status: 'pending',
     created_at: new Date().toISOString().replace('T', ' ').slice(0, 23),
   };
   if (isMySqlEnabled()) {
     await executeSql(
-      'INSERT INTO subject_feedback (id,subject_id,user_id,nickname,pros,cons,status,created_at) VALUES (?,?,?,?,?,?,?,?)',
-      [feedback.id, feedback.subject_id, feedback.user_id, feedback.nickname, feedback.pros, feedback.cons, feedback.status, feedback.created_at]
+      'INSERT INTO subject_feedback (id,subject_id,user_id,nickname,pros,cons,created_at) VALUES (?,?,?,?,?,?,?)',
+      [feedback.id, feedback.subject_id, feedback.user_id, feedback.nickname, feedback.pros, feedback.cons, feedback.created_at]
     );
   } else {
     await mutateDemo((target) => {
@@ -630,15 +629,14 @@ export async function updateSubjectStatus(subjectId: string, status: Subject['st
   }
 }
 
-/* ============================= 反馈审核 ============================= */
+/* ============================= 评论删除 ============================= */
 
-export async function updateFeedbackStatus(feedbackId: string, status: SubjectFeedback['status']): Promise<void> {
+export async function deleteFeedback(feedbackId: string): Promise<void> {
   if (isMySqlEnabled()) {
-    await executeSql('UPDATE subject_feedback SET status = ? WHERE id = ?', [status, feedbackId]);
+    await executeSql('DELETE FROM subject_feedback WHERE id = ?', [feedbackId]);
   } else {
     await mutateDemo((db) => {
-      const f = (db.feedbacks || []).find((x) => x.id === feedbackId);
-      if (f) f.status = status;
+      db.feedbacks = (db.feedbacks || []).filter((f) => f.id !== feedbackId);
     });
   }
 }

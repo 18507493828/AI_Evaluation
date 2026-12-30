@@ -171,10 +171,8 @@ CREATE TABLE IF NOT EXISTS subject_feedback (
   nickname VARCHAR(40) NOT NULL,
   pros TEXT,
   cons TEXT,
-  status ENUM('pending','approved','rejected') NOT NULL DEFAULT 'pending',
   created_at DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
-  INDEX idx_feedback_subject (subject_id, created_at),
-  INDEX idx_feedback_status (status)
+  INDEX idx_feedback_subject (subject_id, created_at)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 CREATE TABLE IF NOT EXISTS audit_log (

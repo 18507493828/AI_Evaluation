@@ -85,8 +85,8 @@ export default async function ReportsPage() {
                             <td><span className={`rank ${i === 0 ? 'r1' : i === 1 ? 'r2' : i === 2 ? 'r3' : ''}`}>{i + 1}</span></td>
                             <td>
                               <div className="subject-cell">
-                                <a href={`/subject/${s.id}`}><SubjectLogo subject={s} size={26} /></a>
-                                <a href={`/subject/${s.id}`} className="subject-name">{s.name}</a>
+                                <Link href={`/subject/${s.id}`}><SubjectLogo subject={s} size={26} /></Link>
+                                <Link href={`/subject/${s.id}`} className="subject-name">{s.name}</Link>
                               </div>
                             </td>
                             <td><b>{r.total_score.toFixed(1)}</b></td>
@@ -111,7 +111,7 @@ export default async function ReportsPage() {
                         const rank = week.findIndex((w) => w.subject_id === r.subject_id) + 1;
                         return (
                           <tr key={r.subject_id}>
-                            <td><a href={`/subject/${s.id}`} className="subject-name">{s.name}</a></td>
+                            <td><Link href={`/subject/${s.id}`} className="subject-name">{s.name}</Link></td>
                             <td><b style={{ color: dir === 'up' ? '#16a34a' : '#dc2626' }}>{dir === 'up' ? `↑${r.rank_delta}` : `↓${-r.rank_delta}`}</b></td>
                             <td style={{ color: 'var(--muted)' }}>#{rank}</td>
                           </tr>

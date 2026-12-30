@@ -1,7 +1,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { weightedTotalScore } from './analytics';
-import { executeSql, isMySqlEnabled, queryRows } from './db';
+import { executeSql, isMySqlEnabled, onSqlWrite, queryRows } from './db';
 export { computeLeaderboard } from './analytics';
 import {
   DIMENSIONS_BY_TYPE,
@@ -28,6 +28,17 @@ const SEED_FILE = path.join(DATA_DIR, 'seed.json');
 const SETTINGS_FILE = path.join(DATA_DIR, 'settings.json');
 
 let writeChain: Promise<unknown> = Promise.resolve();
+
+/** 数据库读缓存：避免每次页面请求全量查询 10 张表 */
+const DB_CACHE_TTL_MS = 30_000;
+let dbCache: { db: EvalDatabase; at: number } | null = null;
+
+export function invalidateDatabaseCache(): void {
+  dbCache = null;
+}
+
+// 任何 SQL 写操作后自动失效缓存，保证数据实时性
+onSqlWrite(invalidateDatabaseCache);
 
 function parseJson<T>(value: unknown, fallback: T): T {
   if (value === null || value === undefined) return fallback;
@@ -114,6 +125,10 @@ export async function loadDatabase(): Promise<EvalDatabase> {
     throw new Error('必须配置数据库环境变量（DB_HOST、DB_NAME、DB_USER）才能运行项目。如需初始化数据库，请运行 npm run db:init');
   }
 
+  if (dbCache && Date.now() - dbCache.at < DB_CACHE_TTL_MS) {
+    return dbCache.db;
+  }
+
   const [subjects, datasets, dataset_items, runs, run_items, judgments, scores, review_tasks, feedbacks, audit_logs] =
     await Promise.all([
       queryRows<Record<string, unknown>>('SELECT * FROM subject'),
@@ -139,7 +154,7 @@ export async function loadDatabase(): Promise<EvalDatabase> {
   // run_item 表不含 subject_id，对象归属存在 eval_run 上，加载时补齐
   const runSubjectById = new Map(runs.map((r) => [String(r.id), String(r.subject_id)]));
 
-  return {
+  const db: EvalDatabase = {
     subjects: subjects.map((r) => ({ ...r, tags: parseJson<string[]>(r.tags, []), status: (r.status as Subject['status']) || 'published' })) as unknown as Subject[],
     datasets: datasets as unknown as EvalDatabase['datasets'],
     dataset_items: dataset_items.map((r) => ({ ...r, dimensions: parseJson<string[]>(r.dimensions, []) })) as unknown as EvalDatabase['dataset_items'],
@@ -153,6 +168,8 @@ export async function loadDatabase(): Promise<EvalDatabase> {
     feedbacks: feedbacks as unknown as SubjectFeedback[],
     audit_logs: audit_logs as unknown as AuditLog[],
   };
+  dbCache = { db, at: Date.now() };
+  return db;
 }
 
 function mutateDemo(fn: (db: EvalDatabase) => void): Promise<void> {

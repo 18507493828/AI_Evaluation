@@ -204,9 +204,9 @@ export function HomeBoard({ db, settings }: { db: EvalDatabase; settings: AppSet
                 {!rows.length && <div className="dash-empty">该周期暂无数据</div>}
               </div>
               <div className="dash-cat-foot">
-                <a href={`/ranking?type=${type}&period=${period}`} className="dash-cat-more">
+                <Link href={`/ranking?type=${type}&period=${period}`} className="dash-cat-more">
                   查看{TYPE_LABELS[type]}完整榜单 →
-                </a>
+                </Link>
               </div>
             </div>
           ))}

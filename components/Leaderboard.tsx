@@ -16,6 +16,7 @@ import {
 } from '@/lib/types';
 import { SubjectLogo } from './Ui';
 import { ToolRepoCompact } from './ToolRepoMeta';
+import Link from 'next/link';
 
 const VIEW_LABELS: Record<SourceType | 'all', string> = {
   all: '综合',
@@ -260,7 +261,7 @@ export function Leaderboard({
                         <div className="subject-cell">
                           <SubjectLogo subject={s} />
                           <div>
-                            <a href={`/subject/${s.id}`} className="subject-name">{s.name}</a>
+                            <Link href={`/subject/${s.id}`} className="subject-name">{s.name}</Link>
                             <span className="subject-vendor">
                               {s.vendor}
                               {source !== 'public' && (s.type === 'tool'
@@ -309,9 +310,9 @@ export function Leaderboard({
                                 {aiSummary?.rationale || '暂无 AI 测评摘要'}
                               </p>
                               <div style={{ display: 'flex', gap: 8, marginTop: 12, flexWrap: 'wrap' }}>
-                                <a href={`/subject/${s.id}`} className="btn btn-sm btn-primary">查看完整评测 →</a>
-                                <a href={`/subject/${s.id}`} className="btn btn-sm">我要评分</a>
-                                <a href={`/compare?track=${s.type}&left=${s.id}`} className="btn btn-sm">加入对比</a>
+                                <Link href={`/subject/${s.id}`} className="btn btn-sm btn-primary">查看完整评测 →</Link>
+                                <Link href={`/subject/${s.id}`} className="btn btn-sm">我要评分</Link>
+                                <Link href={`/compare?track=${s.type}&left=${s.id}`} className="btn btn-sm">加入对比</Link>
                               </div>
                             </div>
                           </div>

@@ -4,6 +4,7 @@ import { useMemo, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { SubjectLogo } from './Ui';
 import { TYPE_LABELS, type EvalDatabase, type SubjectType } from '@/lib/types';
+import Link from 'next/link';
 
 type FormState = {
   name: string;
@@ -68,7 +69,7 @@ export function SubjectManager({ db, embedded = false }: { db: EvalDatabase; emb
         body: JSON.stringify({ status: next }),
       });
       if (!res.ok) throw new Error('操作失败');
-      setTimeout(() => window.location.reload(), 300);
+      router.refresh();
     } catch (e) {
       setErr(e instanceof Error ? e.message : '操作失败');
     }
@@ -138,7 +139,7 @@ export function SubjectManager({ db, embedded = false }: { db: EvalDatabase; emb
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || '添加失败');
-      setTimeout(() => window.location.reload(), 500);
+      router.refresh();
     } catch (e) {
       setErr(e instanceof Error ? e.message : '添加失败');
     } finally {
@@ -227,7 +228,7 @@ export function SubjectManager({ db, embedded = false }: { db: EvalDatabase; emb
                       <div className="subject-cell">
                         <SubjectLogo subject={s} />
                         <div>
-                          <a href={`/subject/${s.id}`} className="subject-name">{s.name}</a>
+                          <Link href={`/subject/${s.id}`} className="subject-name">{s.name}</Link>
                           <span className="subject-vendor">{s.tagline}</span>
                         </div>
                       </div>

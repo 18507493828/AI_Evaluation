@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 
 export function SubjectFeedbackForm({ subjectId, loggedIn }: { subjectId: string; loggedIn: boolean }) {
@@ -14,7 +15,7 @@ export function SubjectFeedbackForm({ subjectId, loggedIn }: { subjectId: string
   if (!loggedIn) {
     return (
       <div className="feedback-login">
-        <a className="btn btn-primary" href={`/login?next=${encodeURIComponent(`/subject/${subjectId}`)}`}>去登录</a>
+        <Link className="btn btn-primary" href={`/login?next=${encodeURIComponent(`/subject/${subjectId}`)}`}>去登录</Link>
       </div>
     );
   }

@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from 'react';
 import type { EvalDatabase, ReviewTask } from '@/lib/types';
+import Link from 'next/link';
 
 const DIFFICULTY_LABELS: Record<string, string> = { easy: '简单', medium: '中等', hard: '困难' };
 
@@ -127,7 +128,7 @@ export function ReviewBoard({ db, defaultReviewer = '' }: { db: EvalDatabase; de
               {msg && <div className="notice notice-success">{msg}</div>}
               {reveal && (
                 <div className="notice notice-info">
-                  方案 A = {leftSubject ? <a href={`/subject/${leftSubject.id}`} className="subject-name">{leftSubject.name}</a> : '未知'}；方案 B = {rightSubject ? <a href={`/subject/${rightSubject.id}`} className="subject-name">{rightSubject.name}</a> : '未知'}；
+                  方案 A = {leftSubject ? <Link href={`/subject/${leftSubject.id}`} className="subject-name">{leftSubject.name}</Link> : '未知'}；方案 B = {rightSubject ? <Link href={`/subject/${rightSubject.id}`} className="subject-name">{rightSubject.name}</Link> : '未知'}；
                   {active.winner === 'left' ? 'A 更好' : active.winner === 'right' ? 'B 更好' : '平局'}（{active.reviewer}）
                 </div>
               )}

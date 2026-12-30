@@ -1,5 +1,7 @@
 import { Nav } from '@/components/Nav';
+import { RouteTransition } from '@/components/RouteTransition';
 import { getCurrentUser } from '@/lib/auth';
+import Link from 'next/link';
 
 export const dynamic = 'force-dynamic';
 
@@ -9,25 +11,25 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
     <>
       <header className="topbar">
         <div className="topbar-inner">
-          <a href="/" className="brand">
+          <Link href="/" className="brand">
             <span className="brand-mark">AI</span>
             <span>
               AI 测评站
               <span className="brand-sub">Agent · 大模型 · 开源工具</span>
             </span>
-          </a>
+          </Link>
           <Nav user={user} />
         </div>
       </header>
-      <main className="container">{children}</main>
+      <RouteTransition>{children}</RouteTransition>
       <footer className="footer">
         <div className="footer-inner">
           <span>AI 测评站</span>
           <span className="footer-links">
-            <a href="/ranking">完整榜单</a>
-            <a href="/community">社区实评</a>
-            <a href="/compare">对象对比</a>
-            <a href="/reports">分析报告</a>
+            <Link href="/ranking">完整榜单</Link>
+            <Link href="/community">社区实评</Link>
+            <Link href="/compare">对象对比</Link>
+            <Link href="/reports">分析报告</Link>
           </span>
         </div>
       </footer>

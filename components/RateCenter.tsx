@@ -12,6 +12,7 @@ import {
   type SubjectType,
 } from '@/lib/types';
 import { SubjectLogo } from './Ui';
+import Link from 'next/link';
 
 type CatFilter = SubjectType | 'all';
 type StatusFilter = 'all' | 'todo' | 'done';
@@ -43,6 +44,20 @@ export function RateCenter({ db, settings, userId }: {
     );
   }, [db.judgments, userId]);
 
+  const scoreBySubject = useMemo(() => {
+    const map = new Map<string, { score: number; sampleCount: number }>();
+    for (const t of ['llm', 'agent', 'tool'] as SubjectType[]) {
+      const rows = computeLeaderboard(db, t, 'ai_auto', {
+        metric: 'overall',
+        weights: settings.dimension_weights?.[t],
+      });
+      for (const r of rows) {
+        map.set(r.subject_id, { score: r.total_score, sampleCount: r.sample_count });
+      }
+    }
+    return map;
+  }, [db, settings]);
+
   const list = useMemo(() => {
     const kw = keyword.trim().toLowerCase();
     return db.subjects
@@ -55,23 +70,19 @@ export function RateCenter({ db, settings, userId }: {
       })
       .filter((s) => !kw || `${s.name} ${s.vendor} ${s.tagline}`.toLowerCase().includes(kw))
       .map((s) => {
-        const rows = computeLeaderboard(db, s.type, 'ai_auto', {
-          metric: 'overall',
-          weights: settings.dimension_weights?.[s.type],
-        });
-        const row = rows.find((r) => r.subject_id === s.id);
+        const stats = scoreBySubject.get(s.id);
         return {
           subject: s,
           rated: myRatedIds.has(s.id),
-          score: row?.total_score ?? 0,
-          sampleCount: row?.sample_count ?? 0,
+          score: stats?.score ?? 0,
+          sampleCount: stats?.sampleCount ?? 0,
         };
       })
       .sort((a, b) => {
         if (a.rated !== b.rated) return a.rated ? 1 : -1;
         return b.score - a.score;
       });
-  }, [db, settings, cat, status, keyword, myRatedIds]);
+  }, [db, cat, status, keyword, myRatedIds, scoreBySubject]);
 
   const progress = useMemo(() => {
     const published = db.subjects.filter((s) => s.status === 'published' || !s.status);
@@ -210,7 +221,7 @@ export function RateCenter({ db, settings, userId }: {
                 <SubjectLogo subject={subject} size={40} />
                 <div style={{ flex: 1, minWidth: 200 }}>
                   <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
-                    <a href={`/subject/${subject.id}`} className="subject-name">{subject.name}</a>
+                    <Link href={`/subject/${subject.id}`} className="subject-name">{subject.name}</Link>
                     <span className="pill pill-gray">{TYPE_LABELS[subject.type]}</span>
                     {rated && <span className="pill pill-teal">已评测</span>}
                   </div>

@@ -10,34 +10,21 @@ declare global {
 }
 
 export function getPool(): mysql.Pool {
-  const fingerprint = `${process.env.DB_HOST}:${process.env.DB_PORT || 3306}:${process.env.DB_NAME}:${process.env.DB_USER}`;
-  const existing = globalThis.__evalMysqlPool as (mysql.Pool & { __fp?: string }) | undefined;
-
-  if (existing && existing.__fp === fingerprint) {
-    return existing;
+  if (!globalThis.__evalMysqlPool) {
+    globalThis.__evalMysqlPool = mysql.createPool({
+      host: process.env.DB_HOST,
+      port: Number(process.env.DB_PORT || 3306),
+      user: process.env.DB_USER,
+      password: process.env.DB_PASSWORD || '',
+      database: process.env.DB_NAME,
+      waitForConnections: true,
+      connectionLimit: 10,
+      charset: 'utf8mb4',
+      dateStrings: true,
+      allowPublicKeyRetrieval: true,
+    });
   }
-
-  if (existing) {
-    void existing.end().catch(() => undefined);
-  }
-
-  const pool = mysql.createPool({
-    host: process.env.DB_HOST,
-    port: Number(process.env.DB_PORT || 3306),
-    user: process.env.DB_USER,
-    password: process.env.DB_PASSWORD || '',
-    database: process.env.DB_NAME,
-    waitForConnections: true,
-    connectionLimit: 10,
-    charset: 'utf8mb4',
-    dateStrings: true,
-    allowPublicKeyRetrieval: true,
-    ssl: { rejectUnauthorized: false },
-  }) as mysql.Pool & { __fp?: string };
-
-  pool.__fp = fingerprint;
-  globalThis.__evalMysqlPool = pool;
-  return pool;
+  return globalThis.__evalMysqlPool;
 }
 
 export async function queryRows<T = Record<string, unknown>>(
@@ -48,6 +35,14 @@ export async function queryRows<T = Record<string, unknown>>(
   return rows as T[];
 }
 
+const writeListeners: Array<() => void> = [];
+
+/** 注册 SQL 写操作后的回调（用于失效读缓存） */
+export function onSqlWrite(fn: () => void): void {
+  writeListeners.push(fn);
+}
+
 export async function executeSql(sql: string, params: unknown[] = []): Promise<void> {
   await getPool().query(sql, params);
+  for (const fn of writeListeners) fn();
 }

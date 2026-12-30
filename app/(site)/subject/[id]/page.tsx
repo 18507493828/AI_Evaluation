@@ -7,6 +7,7 @@ import { ToolRepoCard } from '@/components/ToolRepoMeta';
 import { getCurrentUser } from '@/lib/auth';
 import { loadDatabase } from '@/lib/repo';
 import { DIMENSION_LABELS, DIMENSIONS_BY_TYPE, TYPE_LABELS, type Judgment } from '@/lib/types';
+import Link from 'next/link';
 
 export const dynamic = 'force-dynamic';
 
@@ -85,7 +86,7 @@ export default async function SubjectPage({ params }: { params: Promise<{ id: st
             datasetItemId={datasetItem?.id || null}
             dims={ratingDims}
           />
-          <a className="btn" href={`/compare?track=${subject.type}&left=${subject.id}`}>加入对比</a>
+          <Link className="btn" href={`/compare?track=${subject.type}&left=${subject.id}`}>加入对比</Link>
           {subject.website && <a className="btn btn-primary" href={subject.website} target="_blank" rel="noreferrer">{subject.type === 'tool' ? '访问仓库' : '访问官网'}</a>}
         </div>
       </div>

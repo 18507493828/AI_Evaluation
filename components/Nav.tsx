@@ -1,8 +1,8 @@
 'use client';
 
-import { useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import type { AuthUser } from '@/lib/types';
 
 const links: Array<{ href: string; label: string; adminOnly?: boolean; exact?: boolean }> = [
@@ -14,23 +14,63 @@ const links: Array<{ href: string; label: string; adminOnly?: boolean; exact?: b
 
 export function Nav({ user }: { user: AuthUser | null }) {
   const pathname = usePathname();
+  const router = useRouter();
   const [open, setOpen] = useState(false);
+  const [indicator, setIndicator] = useState<{ left: number; width: number } | null>(null);
+  const navRef = useRef<HTMLElement>(null);
   const isAdmin = user?.role === 'admin';
   const visible = links.filter((l) => !l.adminOnly || isAdmin);
   const isActive = (l: (typeof links)[number]) => (l.exact ? pathname === l.href : pathname === l.href || pathname.startsWith(`${l.href}/`));
 
+  const measure = useCallback(() => {
+    const nav = navRef.current;
+    if (!nav) return;
+    const active = nav.querySelector<HTMLElement>('.nav-link.active');
+    if (!active) {
+      setIndicator(null);
+      return;
+    }
+    // 与原下划线样式一致：左右各留 13px 内边距
+    const next = { left: active.offsetLeft + 13, width: Math.max(0, active.offsetWidth - 26) };
+    setIndicator((prev) => (prev && prev.left === next.left && prev.width === next.width ? prev : next));
+  }, []);
+
+  useEffect(() => {
+    measure();
+    window.addEventListener('resize', measure);
+    const nav = navRef.current;
+    const observer = typeof ResizeObserver !== 'undefined' && nav ? new ResizeObserver(measure) : null;
+    if (observer && nav) observer.observe(nav);
+    return () => {
+      window.removeEventListener('resize', measure);
+      observer?.disconnect();
+    };
+  }, [measure, pathname, visible.length]);
+
+  const logout = async () => {
+    await fetch('/api/auth/logout', { method: 'POST' });
+    router.refresh();
+  };
+
   return (
     <>
-      <nav className="nav">
+      <nav className="nav" ref={navRef}>
         {visible.map((l) => (
-          <Link key={l.href} href={l.href} className={isActive(l) ? 'active' : ''}>
+          <Link key={l.href} href={l.href} className={`nav-link ${isActive(l) ? 'active' : ''}`}>
             {l.label}
           </Link>
         ))}
+        {indicator && (
+          <span
+            className="nav-indicator"
+            aria-hidden="true"
+            style={{ transform: `translateX(${indicator.left}px)`, width: indicator.width }}
+          />
+        )}
         {user ? (
           <span className="nav-user">
             <span className="nav-nick">{user.nickname}</span>
-            <button className="nav-logout" onClick={async () => { await fetch('/api/auth/logout', { method: 'POST' }); window.location.reload(); }}>退出</button>
+            <button className="nav-logout" onClick={logout}>退出</button>
           </span>
         ) : (
           <Link href={`/login?next=${encodeURIComponent(pathname)}`} className="nav-login">登录 / 注册</Link>
@@ -57,7 +97,7 @@ export function Nav({ user }: { user: AuthUser | null }) {
               {user ? (
                 <>
                   <span className="nav-nick">{user.nickname}</span>
-                  <button className="nav-logout" onClick={async () => { await fetch('/api/auth/logout', { method: 'POST' }); window.location.reload(); }}>退出</button>
+                  <button className="nav-logout" onClick={logout}>退出</button>
                 </>
               ) : (
                 <>

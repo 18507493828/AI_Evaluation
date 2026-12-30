@@ -1,11 +1,13 @@
 'use client';
 
 import { useMemo, useRef, useState } from 'react';
+import { useRouter } from 'next/navigation';
 import { computeLeaderboard } from '@/lib/analytics';
 import { DIMENSION_LABELS, DIMENSIONS_BY_TYPE, METRIC_OVERALL, SOURCE_LABELS, TYPE_LABELS, type AppSettings, type EvalDatabase, type SubjectType } from '@/lib/types';
 import { OptionPicker, SubjectPicker, type PickerOption, type PickerSubject } from './SubjectPickerModal';
 import { SourceBadge } from './Ui';
 import { SubjectManager } from './SubjectManager';
+import Link from 'next/link';
 
 type Tab = 'dashboard' | 'subjects' | 'ai' | 'records' | 'reviews' | 'config' | 'audit';
 
@@ -78,6 +80,7 @@ const ADMIN_TABS: Array<{
 ];
 
 export function AdminBoard({ db, settings }: { db: EvalDatabase; settings: AppSettings }) {
+  const router = useRouter();
   const [tab, setTab] = useState<Tab>('dashboard');
   const [err, setErr] = useState('');
   const [busy, setBusy] = useState(false);
@@ -182,7 +185,7 @@ export function AdminBoard({ db, settings }: { db: EvalDatabase; settings: AppSe
       `${stopped ? '已停止' : '测评完成'}：成功 ${ok}/${list.length}` +
       (failed.length ? `，失败 ${failed.length} 个（${failed.slice(0, 3).join('；')}${failed.length > 3 ? '…' : ''}）` : '')
     );
-    if (ok > 0 && !stopped && !failed.length) setTimeout(() => window.location.reload(), 1500);
+    if (ok > 0 && !stopped && !failed.length) setTimeout(() => router.refresh(), 500);
   }
 
   async function saveWeights() {
@@ -196,7 +199,7 @@ export function AdminBoard({ db, settings }: { db: EvalDatabase; settings: AppSe
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || '保存失败');
-      setTimeout(() => window.location.reload(), 500);
+      router.refresh();
     } catch (e) {
       setErr(e instanceof Error ? e.message : '保存失败');
     } finally {
@@ -330,7 +333,7 @@ export function AdminBoard({ db, settings }: { db: EvalDatabase; settings: AppSe
                         <td>
                           {s ? (
                             <>
-                              <a href={`/subject/${s.id}`} className="subject-name rec-ellipsis" title={s.name}>{s.name}</a>
+                              <Link href={`/subject/${s.id}`} className="subject-name rec-ellipsis" title={s.name}>{s.name}</Link>
                               <span className="rec-sub-vendor rec-ellipsis" title={s.vendor}>{s.vendor}</span>
                             </>
                           ) : <b>未知对象</b>}
@@ -500,7 +503,7 @@ function DashboardPanel({ db, settings }: { db: EvalDatabase; settings: AppSetti
                   <tr key={r.subject.id}>
                     <td><span className={`rank ${i === 0 ? 'r1' : i === 1 ? 'r2' : i === 2 ? 'r3' : ''}`}>{i + 1}</span></td>
                     <td>
-                      <a href={`/subject/${r.subject.id}`} className="subject-name">{r.subject.name}</a>
+                      <Link href={`/subject/${r.subject.id}`} className="subject-name">{r.subject.name}</Link>
                     </td>
                     <td style={{ fontSize: 12 }}>{TYPE_LABELS[r.type]}</td>
                     <td><b>{r.score.toFixed(1)}</b></td>
@@ -665,6 +668,7 @@ function AuditPanel({ db }: { db: EvalDatabase }) {
 /* ============================= 内容管理面板 ============================= */
 
 function ReviewsPanel({ db }: { db: EvalDatabase }) {
+  const router = useRouter();
   const [keyword, setKeyword] = useState('');
   const [busy, setBusy] = useState(false);
 
@@ -693,7 +697,7 @@ function ReviewsPanel({ db }: { db: EvalDatabase }) {
         setBusy(false);
         return;
       }
-      setTimeout(() => window.location.reload(), 300);
+      router.refresh();
     } catch {
       setBusy(false);
     }

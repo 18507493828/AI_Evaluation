@@ -96,17 +96,19 @@ b, strong { font-weight: 600; }
   letter-spacing: -0.5px;
 }
 .brand-sub { font-size: 10px; font-weight: 400; color: var(--faint); display: block; margin-top: -2px; letter-spacing: 0; }
-.nav { display: flex; gap: 2px; align-items: center; flex-wrap: wrap; }
+.nav { position: relative; display: flex; gap: 2px; align-items: center; flex-wrap: wrap; }
 .nav a {
   position: relative;
   padding: 19px 13px; font-size: 13px; font-weight: 500;
-  color: var(--muted); transition: color 0.15s;
+  color: var(--muted); transition: color 0.2s ease;
 }
 .nav a:hover { color: var(--ink); }
-.nav a.active { color: var(--accent); font-weight: 600; }
-.nav a.active::after {
-  content: ""; position: absolute; left: 13px; right: 13px; bottom: 0;
+.nav-link.active { color: var(--accent); font-weight: 600; }
+.nav-indicator {
+  position: absolute; left: 0; bottom: 0;
   height: 2px; background: var(--accent); border-radius: 2px 2px 0 0;
+  pointer-events: none;
+  transition: transform 0.3s cubic-bezier(0.22, 0.61, 0.36, 1), width 0.3s cubic-bezier(0.22, 0.61, 0.36, 1);
 }
 
 .nav-user { display: inline-flex; align-items: center; gap: 8px; padding-left: 14px; margin-left: 6px; border-left: 1px solid var(--line); }
@@ -123,6 +125,12 @@ b, strong { font-weight: 600; }
 .nav-login:hover { color: var(--accent); }
 
 .container { max-width: var(--r-maxw); margin: 0 auto; padding: var(--r-content-top) var(--r-gutter) var(--r-content-bottom); }
+@keyframes route-enter { from { opacity: 0; } to { opacity: 1; } }
+.route-enter { animation: route-enter 0.22s cubic-bezier(0.22, 0.61, 0.36, 1) both; }
+@media (prefers-reduced-motion: reduce) {
+  .route-enter, .menu-panel { animation: none; }
+  .nav-indicator { transition: none; }
+}
 body:has(.admin-shell) .container,
 body:has(.admin-shell) .topbar-inner,
 body:has(.admin-shell) .footer-inner { max-width: 1760px; }
@@ -582,7 +590,9 @@ td b { font-variant-numeric: tabular-nums; }
   background: var(--surface); border-bottom: 1px solid var(--line);
   box-shadow: 0 10px 20px rgba(24, 24, 27, 0.08);
   padding: 6px 18px 14px;
+  animation: menu-in 0.18s cubic-bezier(0.22, 0.61, 0.36, 1) both;
 }
+@keyframes menu-in { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
 .menu-panel a.menu-link {
   display: block; padding: 11px 4px; font-size: 14px; font-weight: 500;
   color: var(--ink-2); border-bottom: 1px solid var(--line-soft);

@@ -5,6 +5,7 @@ import { computeLeaderboard } from '@/lib/analytics';
 import { DIMENSION_LABELS, DIMENSIONS_BY_TYPE, METRIC_CODING_INDEX, METRIC_PRICE_OUT, type AppSettings, type EvalDatabase, type SourceType, type SubjectType } from '@/lib/types';
 import { RadarChart } from './RadarChart';
 import { SubjectPicker } from './SubjectPickerModal';
+import Link from 'next/link';
 
 const TYPE_ORDER: SubjectType[] = ['llm', 'agent', 'tool'];
 
@@ -134,7 +135,7 @@ export function CompareBoard({ db, settings }: { db: EvalDatabase; settings?: Ap
         <div className="grid-2" style={{ marginTop: 16 }}>
           <div className="card">
             <h3 className="card-title">维度雷达叠加</h3>
-            <p className="card-desc"><a href={`/subject/${left.id}`} style={{ color: 'var(--blue)' }}><b>{left.name}</b></a> vs <a href={`/subject/${right.id}`} style={{ color: 'var(--teal)' }}><b>{right.name}</b></a></p>
+            <p className="card-desc"><Link href={`/subject/${left.id}`} style={{ color: 'var(--blue)' }}><b>{left.name}</b></Link> vs <Link href={`/subject/${right.id}`} style={{ color: 'var(--teal)' }}><b>{right.name}</b></Link></p>
             {sameType && hasDims ? (
               <RadarChart
                 dimensions={dims}
@@ -154,7 +155,7 @@ export function CompareBoard({ db, settings }: { db: EvalDatabase; settings?: Ap
             {leftView || rightView ? (
               <div className="table-wrap">
                 <table>
-                  <thead><tr><th>指标</th><th><a href={`/subject/${left.id}`} className="subject-name">{left.name}</a></th><th><a href={`/subject/${right.id}`} className="subject-name">{right.name}</a></th></tr></thead>
+                  <thead><tr><th>指标</th><th><Link href={`/subject/${left.id}`} className="subject-name">{left.name}</Link></th><th><Link href={`/subject/${right.id}`} className="subject-name">{right.name}</Link></th></tr></thead>
                   <tbody>
                     <tr><td>综合分</td><td><b>{leftView?.total_score.toFixed(1) ?? '-'}</b></td><td><b>{rightView?.total_score.toFixed(1) ?? '-'}</b></td></tr>
                     {showCoding && (

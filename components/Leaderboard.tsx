@@ -261,7 +261,7 @@ export function Leaderboard({
                         <div className="subject-cell">
                           <SubjectLogo subject={s} />
                           <div>
-                            <Link href={`/subject/${s.id}`} className="subject-name">{s.name}</Link>
+                            <Link href={`/subject/${s.id}`} className="subject-name" prefetch={false}>{s.name}</Link>
                             <span className="subject-vendor">
                               {s.vendor}
                               {source !== 'public' && (s.type === 'tool'
@@ -310,9 +310,9 @@ export function Leaderboard({
                                 {aiSummary?.rationale || '暂无 AI 测评摘要'}
                               </p>
                               <div style={{ display: 'flex', gap: 8, marginTop: 12, flexWrap: 'wrap' }}>
-                                <Link href={`/subject/${s.id}`} className="btn btn-sm btn-primary">查看完整评测 →</Link>
-                                <Link href={`/subject/${s.id}`} className="btn btn-sm">我要评分</Link>
-                                <Link href={`/compare?track=${s.type}&left=${s.id}`} className="btn btn-sm">加入对比</Link>
+                                <Link href={`/subject/${s.id}`} className="btn btn-sm btn-primary" prefetch={false}>查看完整评测 →</Link>
+                                <Link href={`/subject/${s.id}`} className="btn btn-sm" prefetch={false}>我要评分</Link>
+                                <Link href={`/compare?track=${s.type}&left=${s.id}`} className="btn btn-sm" prefetch={false}>加入对比</Link>
                               </div>
                             </div>
                           </div>

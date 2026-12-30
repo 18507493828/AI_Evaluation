@@ -136,7 +136,7 @@ export function HomeBoard({ db, settings }: { db: EvalDatabase; settings: AppSet
           {top3.map((r, i) => {
             const s = subjectsById.get(r.subject_id)!;
             return (
-              <Link key={r.subject_id} href={`/subject/${s.id}`} className={`dash-top-card rank-${i + 1}`}>
+              <Link key={r.subject_id} href={`/subject/${s.id}`} className={`dash-top-card rank-${i + 1}`} prefetch={false}>
                 <div className="dash-top-head">
                   <span className="dash-top-no">NO.{i + 1}</span>
                   <span className="pill pill-blue">{TYPE_LABELS[s.type]}</span>
@@ -187,7 +187,7 @@ export function HomeBoard({ db, settings }: { db: EvalDatabase; settings: AppSet
                 {rows.slice(0, 5).map((r, i) => {
                   const s = subjectsById.get(r.subject_id)!;
                   return (
-                    <Link key={r.subject_id} href={`/subject/${s.id}`} className="dash-cat-row">
+                    <Link key={r.subject_id} href={`/subject/${s.id}`} className="dash-cat-row" prefetch={false}>
                       <span className={`dash-cat-no ${i < 3 ? `medal-${i + 1}` : ''}`}>{i + 1}</span>
                       <SubjectLogo subject={s} size={26} />
                       <div style={{ minWidth: 0, flex: 1 }}>
@@ -204,7 +204,7 @@ export function HomeBoard({ db, settings }: { db: EvalDatabase; settings: AppSet
                 {!rows.length && <div className="dash-empty">该周期暂无数据</div>}
               </div>
               <div className="dash-cat-foot">
-                <Link href={`/ranking?type=${type}&period=${period}`} className="dash-cat-more">
+                <Link href={`/ranking?type=${type}&period=${period}`} className="dash-cat-more" prefetch={false}>
                   查看{TYPE_LABELS[type]}完整榜单 →
                 </Link>
               </div>
@@ -240,7 +240,7 @@ export function HomeBoard({ db, settings }: { db: EvalDatabase; settings: AppSet
                   const v = r.metric_score;
                   return (
                     <li key={r.subject_id}>
-                      <Link href={`/subject/${s.id}`} className="dash-metric-row">
+                      <Link href={`/subject/${s.id}`} className="dash-metric-row" prefetch={false}>
                         <span className="dash-metric-no">{i + 1}</span>
                         <span className="dash-metric-name">{s.name}</span>
                         <span className="dash-metric-val">{formatMetric(metric.key, v)}</span>

@@ -333,7 +333,7 @@ export function AdminBoard({ db, settings }: { db: EvalDatabase; settings: AppSe
                         <td>
                           {s ? (
                             <>
-                              <Link href={`/subject/${s.id}`} className="subject-name rec-ellipsis" title={s.name}>{s.name}</Link>
+                              <Link href={`/subject/${s.id}`} className="subject-name rec-ellipsis" title={s.name} prefetch={false}>{s.name}</Link>
                               <span className="rec-sub-vendor rec-ellipsis" title={s.vendor}>{s.vendor}</span>
                             </>
                           ) : <b>未知对象</b>}
@@ -503,7 +503,7 @@ function DashboardPanel({ db, settings }: { db: EvalDatabase; settings: AppSetti
                   <tr key={r.subject.id}>
                     <td><span className={`rank ${i === 0 ? 'r1' : i === 1 ? 'r2' : i === 2 ? 'r3' : ''}`}>{i + 1}</span></td>
                     <td>
-                      <Link href={`/subject/${r.subject.id}`} className="subject-name">{r.subject.name}</Link>
+                      <Link href={`/subject/${r.subject.id}`} className="subject-name" prefetch={false}>{r.subject.name}</Link>
                     </td>
                     <td style={{ fontSize: 12 }}>{TYPE_LABELS[r.type]}</td>
                     <td><b>{r.score.toFixed(1)}</b></td>

@@ -128,7 +128,7 @@ export function ReviewBoard({ db, defaultReviewer = '' }: { db: EvalDatabase; de
               {msg && <div className="notice notice-success">{msg}</div>}
               {reveal && (
                 <div className="notice notice-info">
-                  方案 A = {leftSubject ? <Link href={`/subject/${leftSubject.id}`} className="subject-name">{leftSubject.name}</Link> : '未知'}；方案 B = {rightSubject ? <Link href={`/subject/${rightSubject.id}`} className="subject-name">{rightSubject.name}</Link> : '未知'}；
+                  方案 A = {leftSubject ? <Link href={`/subject/${leftSubject.id}`} className="subject-name" prefetch={false}>{leftSubject.name}</Link> : '未知'}；方案 B = {rightSubject ? <Link href={`/subject/${rightSubject.id}`} className="subject-name" prefetch={false}>{rightSubject.name}</Link> : '未知'}；
                   {active.winner === 'left' ? 'A 更好' : active.winner === 'right' ? 'B 更好' : '平局'}（{active.reviewer}）
                 </div>
               )}

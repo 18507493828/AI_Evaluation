@@ -86,7 +86,7 @@ export default async function SubjectPage({ params }: { params: Promise<{ id: st
             datasetItemId={datasetItem?.id || null}
             dims={ratingDims}
           />
-          <Link className="btn" href={`/compare?track=${subject.type}&left=${subject.id}`}>加入对比</Link>
+          <Link className="btn" href={`/compare?track=${subject.type}&left=${subject.id}`} prefetch={false}>加入对比</Link>
           {subject.website && <a className="btn btn-primary" href={subject.website} target="_blank" rel="noreferrer">{subject.type === 'tool' ? '访问仓库' : '访问官网'}</a>}
         </div>
       </div>

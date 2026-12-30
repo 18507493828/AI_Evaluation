@@ -221,7 +221,7 @@ export function RateCenter({ db, settings, userId }: {
                 <SubjectLogo subject={subject} size={40} />
                 <div style={{ flex: 1, minWidth: 200 }}>
                   <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
-                    <Link href={`/subject/${subject.id}`} className="subject-name">{subject.name}</Link>
+                    <Link href={`/subject/${subject.id}`} className="subject-name" prefetch={false}>{subject.name}</Link>
                     <span className="pill pill-gray">{TYPE_LABELS[subject.type]}</span>
                     {rated && <span className="pill pill-teal">已评测</span>}
                   </div>

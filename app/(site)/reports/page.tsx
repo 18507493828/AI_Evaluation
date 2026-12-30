@@ -68,7 +68,7 @@ export default async function ReportsPage() {
                 <h3 className="card-title" style={{ marginBottom: 2 }}>{TYPE_LABELS[type]}赛道</h3>
                 <p className="card-desc" style={{ margin: 0 }}>共 {db.subjects.filter((s) => s.type === type).length} 个对象 · {db.judgments.filter((j) => subjectsById.get(j.subject_id)?.type === type).length} 条判分</p>
               </div>
-              <Link className="btn" href={`/?type=${type}`}>查看榜单</Link>
+              <Link className="btn" href={`/?type=${type}`} prefetch={false}>查看榜单</Link>
             </div>
 
             <div className="grid-2" style={{ alignItems: 'start' }}>
@@ -85,8 +85,8 @@ export default async function ReportsPage() {
                             <td><span className={`rank ${i === 0 ? 'r1' : i === 1 ? 'r2' : i === 2 ? 'r3' : ''}`}>{i + 1}</span></td>
                             <td>
                               <div className="subject-cell">
-                                <Link href={`/subject/${s.id}`}><SubjectLogo subject={s} size={26} /></Link>
-                                <Link href={`/subject/${s.id}`} className="subject-name">{s.name}</Link>
+                                <Link href={`/subject/${s.id}`} prefetch={false}><SubjectLogo subject={s} size={26} /></Link>
+                                <Link href={`/subject/${s.id}`} className="subject-name" prefetch={false}>{s.name}</Link>
                               </div>
                             </td>
                             <td><b>{r.total_score.toFixed(1)}</b></td>
@@ -111,7 +111,7 @@ export default async function ReportsPage() {
                         const rank = week.findIndex((w) => w.subject_id === r.subject_id) + 1;
                         return (
                           <tr key={r.subject_id}>
-                            <td><Link href={`/subject/${s.id}`} className="subject-name">{s.name}</Link></td>
+                            <td><Link href={`/subject/${s.id}`} className="subject-name" prefetch={false}>{s.name}</Link></td>
                             <td><b style={{ color: dir === 'up' ? '#16a34a' : '#dc2626' }}>{dir === 'up' ? `↑${r.rank_delta}` : `↓${-r.rank_delta}`}</b></td>
                             <td style={{ color: 'var(--muted)' }}>#{rank}</td>
                           </tr>

@@ -56,7 +56,7 @@ export function Nav({ user }: { user: AuthUser | null }) {
     <>
       <nav className="nav" ref={navRef}>
         {visible.map((l) => (
-          <Link key={l.href} href={l.href} className={`nav-link ${isActive(l) ? 'active' : ''}`}>
+          <Link key={l.href} href={l.href} className={`nav-link ${isActive(l) ? 'active' : ''}`} prefetch={false}>
             {l.label}
           </Link>
         ))}
@@ -73,7 +73,7 @@ export function Nav({ user }: { user: AuthUser | null }) {
             <button className="nav-logout" onClick={logout}>退出</button>
           </span>
         ) : (
-          <Link href={`/login?next=${encodeURIComponent(pathname)}`} className="nav-login">登录 / 注册</Link>
+          <Link href={`/login?next=${encodeURIComponent(pathname)}`} className="nav-login" prefetch={false}>登录 / 注册</Link>
         )}
       </nav>
 
@@ -89,7 +89,7 @@ export function Nav({ user }: { user: AuthUser | null }) {
         {open && (
           <div className="menu-panel">
             {visible.map((l) => (
-              <Link key={l.href} href={l.href} className={`menu-link ${isActive(l) ? 'active' : ''}`} onClick={() => setOpen(false)}>
+              <Link key={l.href} href={l.href} className={`menu-link ${isActive(l) ? 'active' : ''}`} onClick={() => setOpen(false)} prefetch={false}>
                 {l.label}
               </Link>
             ))}
@@ -101,7 +101,7 @@ export function Nav({ user }: { user: AuthUser | null }) {
                 </>
               ) : (
                 <>
-                  <Link href={`/login?next=${encodeURIComponent(pathname)}`} className="nav-login" onClick={() => setOpen(false)}>登录 / 注册</Link>
+                  <Link href={`/login?next=${encodeURIComponent(pathname)}`} className="nav-login" onClick={() => setOpen(false)} prefetch={false}>登录 / 注册</Link>
                 </>
               )}
             </div>

@@ -228,7 +228,7 @@ export function SubjectManager({ db, embedded = false }: { db: EvalDatabase; emb
                       <div className="subject-cell">
                         <SubjectLogo subject={s} />
                         <div>
-                          <Link href={`/subject/${s.id}`} className="subject-name">{s.name}</Link>
+                          <Link href={`/subject/${s.id}`} className="subject-name" prefetch={false}>{s.name}</Link>
                           <span className="subject-vendor">{s.tagline}</span>
                         </div>
                       </div>

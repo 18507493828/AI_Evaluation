@@ -25,8 +25,8 @@ export default async function HomePage() {
           AI 产品<span className="dash-title-accent">排行榜</span>
         </h1>
         <div className="dash-actions">
-          <Link href="/ranking" className="btn btn-primary btn-lg">查看完整榜单</Link>
-          <Link href="/rate" className="btn btn-lg">参与评测</Link>
+          <Link href="/ranking" className="btn btn-primary btn-lg" prefetch={false}>查看完整榜单</Link>
+          <Link href="/rate" className="btn btn-lg" prefetch={false}>参与评测</Link>
         </div>
         <div className="dash-stats">
           <div className="dash-stat"><div className="dash-stat-k">收录对象</div><div className="dash-stat-v">{counts.subjects}</div></div>

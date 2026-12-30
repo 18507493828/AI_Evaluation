@@ -15,7 +15,7 @@ export function SubjectFeedbackForm({ subjectId, loggedIn }: { subjectId: string
   if (!loggedIn) {
     return (
       <div className="feedback-login">
-        <Link className="btn btn-primary" href={`/login?next=${encodeURIComponent(`/subject/${subjectId}`)}`}>去登录</Link>
+        <Link className="btn btn-primary" href={`/login?next=${encodeURIComponent(`/subject/${subjectId}`)}`} prefetch={false}>去登录</Link>
       </div>
     );
   }

@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { createSession, ensureBuiltinAdmin, PHONE_REGEX, validatePassword, verifyPassword } from '@/lib/auth';
+import { createSession, DEV_BLOCK_COOKIE, ensureBuiltinAdmin, PHONE_REGEX, validatePassword, verifyPassword } from '@/lib/auth';
 import { findUserByPhone, findUsersByNickname } from '@/lib/repo';
 
 export const dynamic = 'force-dynamic';
@@ -31,7 +31,9 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: '账号或密码不正确' }, { status: 401 });
     }
     await createSession(user.id);
-    return NextResponse.json({ ok: true, user: { id: user.id, phone: user.phone, nickname: user.nickname, role: user.role } });
+    const res = NextResponse.json({ ok: true, user: { id: user.id, phone: user.phone, nickname: user.nickname, role: user.role } });
+    res.cookies.set(DEV_BLOCK_COOKIE, '', { path: '/', maxAge: 0 });
+    return res;
   } catch (err) {
     return NextResponse.json({ error: err instanceof Error ? err.message : '登录失败' }, { status: 500 });
   }

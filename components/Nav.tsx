@@ -12,7 +12,7 @@ const links: Array<{ href: string; label: string; adminOnly?: boolean; exact?: b
   { href: '/admin', label: '后台管理', adminOnly: true },
 ];
 
-export function Nav({ user }: { user: AuthUser | null }) {
+export function Nav({ user, devLogin = false }: { user: AuthUser | null; devLogin?: boolean }) {
   const pathname = usePathname();
   const router = useRouter();
   const [open, setOpen] = useState(false);
@@ -46,6 +46,20 @@ export function Nav({ user }: { user: AuthUser | null }) {
       observer?.disconnect();
     };
   }, [measure, pathname, visible.length]);
+
+  // 本地开发环境：未登录时自动免密登录（登录态 7 天，远超 24 小时）
+  useEffect(() => {
+    if (!devLogin || user) return;
+    let cancelled = false;
+    fetch('/api/auth/dev-login', { method: 'POST' })
+      .then((res) => {
+        if (res.ok && !cancelled) router.refresh();
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, [devLogin, user, router]);
 
   const logout = async () => {
     await fetch('/api/auth/logout', { method: 'POST' });

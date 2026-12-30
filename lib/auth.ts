@@ -10,6 +10,15 @@ import { NICKNAME_MAX, NICKNAME_MIN, PASSWORD_REGEX, PHONE_REGEX } from './auth-
 const COOKIE_NAME = 'ai_eval_session';
 const SESSION_DAYS = 7;
 
+/** 本地免密登录：仅 next dev 或显式设置 DEV_AUTO_LOGIN=1 时启用，生产环境始终关闭 */
+export function isDevLoginEnabled(): boolean {
+  return process.env.NODE_ENV === 'development' || process.env.DEV_AUTO_LOGIN === '1';
+}
+
+/** 主动退出登录后写入的标记：存在期间禁止自动免密登录，手动登录成功后清除 */
+export const DEV_BLOCK_COOKIE = 'ai_eval_dev_block';
+export const DEV_BLOCK_MAX_AGE = 30 * 24 * 3600;
+
 export function validatePhone(phone: string): string | null {
   if (!PHONE_REGEX.test(phone.trim())) return '手机号需为 11 位中国大陆号码（1 开头，第二位 3-9）';
   return null;

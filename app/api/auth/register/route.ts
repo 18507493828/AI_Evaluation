@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { createSession, hashPassword, validateNickname, validatePassword, validatePhone } from '@/lib/auth';
+import { createSession, DEV_BLOCK_COOKIE, hashPassword, validateNickname, validatePassword, validatePhone } from '@/lib/auth';
 import { countUsers, createUser, findUserByPhone } from '@/lib/repo';
 
 export const dynamic = 'force-dynamic';
@@ -25,10 +25,12 @@ export async function POST(req: Request) {
     const role = (await countUsers()) === 0 ? 'admin' : 'reviewer';
     const user = await createUser({ phone, nickname, password_hash: hashPassword(password), role });
     await createSession(user.id);
-    return NextResponse.json(
+    const res = NextResponse.json(
       { ok: true, user: { id: user.id, phone: user.phone, nickname: user.nickname, role: user.role } },
       { status: 201 }
     );
+    res.cookies.set(DEV_BLOCK_COOKIE, '', { path: '/', maxAge: 0 });
+    return res;
   } catch (err) {
     return NextResponse.json({ error: err instanceof Error ? err.message : '注册失败' }, { status: 500 });
   }

@@ -1,6 +1,6 @@
 import { Nav } from '@/components/Nav';
 import { RouteTransition } from '@/components/RouteTransition';
-import { getCurrentUser } from '@/lib/auth';
+import { getCurrentUser, isDevLoginEnabled } from '@/lib/auth';
 import Link from 'next/link';
 
 export const dynamic = 'force-dynamic';
@@ -18,7 +18,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
               <span className="brand-sub">Agent · 大模型 · 开源工具</span>
             </span>
           </Link>
-          <Nav user={user} />
+          <Nav user={user} devLogin={isDevLoginEnabled()} />
         </div>
       </header>
       <RouteTransition>{children}</RouteTransition>

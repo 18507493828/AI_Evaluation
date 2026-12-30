@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import type { AuthUser } from '@/lib/types';
@@ -11,6 +11,34 @@ const links: Array<{ href: string; label: string; adminOnly?: boolean; exact?: b
   { href: '/method', label: '测评方法' },
   { href: '/admin', label: '后台管理', adminOnly: true },
 ];
+
+/** 悬停/聚焦（用户即将点击）时才完整预取动态路由，命中 300s 客户端缓存，点击秒开不显示 loading */
+function IntentLink({
+  href,
+  className,
+  children,
+  onClick,
+}: {
+  href: string;
+  className?: string;
+  children: ReactNode;
+  onClick?: () => void;
+}) {
+  const [active, setActive] = useState(false);
+  return (
+    <Link
+      href={href}
+      className={className}
+      prefetch={active ? true : false}
+      onMouseEnter={() => setActive(true)}
+      onTouchStart={() => setActive(true)}
+      onFocus={() => setActive(true)}
+      onClick={onClick}
+    >
+      {children}
+    </Link>
+  );
+}
 
 export function Nav({ user, devLogin = false }: { user: AuthUser | null; devLogin?: boolean }) {
   const pathname = usePathname();
@@ -70,9 +98,9 @@ export function Nav({ user, devLogin = false }: { user: AuthUser | null; devLogi
     <>
       <nav className="nav" ref={navRef}>
         {visible.map((l) => (
-          <Link key={l.href} href={l.href} className={`nav-link ${isActive(l) ? 'active' : ''}`} prefetch={false}>
+          <IntentLink key={l.href} href={l.href} className={`nav-link ${isActive(l) ? 'active' : ''}`}>
             {l.label}
-          </Link>
+          </IntentLink>
         ))}
         {indicator && (
           <span
@@ -103,9 +131,9 @@ export function Nav({ user, devLogin = false }: { user: AuthUser | null; devLogi
         {open && (
           <div className="menu-panel">
             {visible.map((l) => (
-              <Link key={l.href} href={l.href} className={`menu-link ${isActive(l) ? 'active' : ''}`} prefetch={false} onClick={() => setOpen(false)}>
+              <IntentLink key={l.href} href={l.href} className={`menu-link ${isActive(l) ? 'active' : ''}`} onClick={() => setOpen(false)}>
                 {l.label}
-              </Link>
+              </IntentLink>
             ))}
             <div className="menu-user">
               {user ? (
